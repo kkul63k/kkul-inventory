@@ -2383,7 +2383,7 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
       <input id="kkulLoginEmail" type="email" placeholder="이메일 주소" autocomplete="email" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
       <button id="kkulLoginSend" type="button" style="margin-top: 12px; width: 100%; height: 44px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">로그인 인증번호 받기</button>
       <div id="kkulOtpArea" style="display: none; margin-top: 30px;">
-        <input id="kkulOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="메일의 인증번호 6자리" autocomplete="one-time-code" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
+        <input id="kkulOtpCode" type="text" inputmode="numeric" maxlength="8" placeholder="메일의 인증번호" autocomplete="one-time-code" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
         <button id="kkulOtpVerify" type="button" style="margin-top: 12px; width: 100%; height: 44px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">인증번호로 로그인</button>
       </div>
       <div id="kkulLoginMsg" style="margin-top: 12px; font-size: 14px; color: #666666; min-height: 20px;"></div>
@@ -28853,7 +28853,7 @@ try { memoMigrate(); } catch (e) { }
     client.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } })
       .then(function (res) {
         if (res.error) { msg.textContent = '인증번호를 보내지 못했습니다. 등록된 이메일인지 확인하고, 잠시 후 다시 시도해 주세요.'; }
-        else { pendingEmail = email; otpArea.style.display = 'block'; msg.textContent = '메일로 받은 6자리 인증번호를 입력해 주세요.'; }
+        else { pendingEmail = email; otpArea.style.display = 'block'; msg.textContent = '메일로 받은 인증번호를 입력해 주세요.'; }
       })
       .catch(function () { msg.textContent = '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'; })
       .then(function () { sendBtn.disabled = false; });
