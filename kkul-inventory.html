@@ -11500,8 +11500,8 @@ function applyKeywordAndCategoryFilter() {
   const oneMonthLater = new Date(today);
   oneMonthLater.setDate(oneMonthLater.getDate() + 30);
 
-  // 상품 목록 카드만 대상 (계산기 페이지의 summary-card는 제외 — 필터가 계산기 카드를 숨기던 문제 방지)
-  const productCards = document.querySelectorAll('.summary-card:not(#calc-prepay-page .summary-card)');
+  // 상품 목록 카드만 대상 (다른 페이지의 summary-card는 건드리지 않음)
+  const productCards = document.querySelectorAll('#productsListContainer .summary-card');
 
   productCards.forEach(card => {
     // data 속성에서 상품명과 은행명, 그룹, 이율, 상품타입, 만기일 가져오기
@@ -11571,7 +11571,7 @@ function applyKeywordAndCategoryFilter() {
   const allProducts = convertSavedProductsToDisplay(savedProducts);
 
   // 현재 표시되는 상품(필터링 반영)만 필터링
-  const visibleCards = document.querySelectorAll('.summary-card[data-maturity-date]:not([style*="display: none"])');
+  const visibleCards = document.querySelectorAll('#productsListContainer .summary-card[data-maturity-date]:not([style*="display: none"])');
   const visibleProductIds = new Set();
 
   visibleCards.forEach(card => {
