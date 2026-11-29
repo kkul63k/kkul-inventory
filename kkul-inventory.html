@@ -28823,6 +28823,115 @@ try { memoMigrate(); } catch (e) { }
   schedule();
 })();
 </script>
+<script>
+(function () {
+  function getUser(c) {
+    return c.auth.getSession().then(function (res) {
+      var user = res && res.data && res.data.session && res.data.session.user;
+      if (!user) throw new Error('로그인이 필요합니다.');
+      return user;
+    });
+  }
+  window.kkulCloudSave = function (payload) {
+    var c = window.kkulSupabase;
+    if (!c) return Promise.reject(new Error('연결이 준비되지 않았습니다.'));
+    return getUser(c).then(function (user) {
+      return c.from('app_data').upsert({ user_id: user.id, payload: payload, updated_at: new Date().toISOString() });
+    }).then(function (res) {
+      if (res.error) throw res.error;
+      return true;
+    });
+  };
+  window.kkulCloudLoad = function () {
+    var c = window.kkulSupabase;
+    if (!c) return Promise.reject(new Error('연결이 준비되지 않았습니다.'));
+    return getUser(c).then(function (user) {
+      return c.from('app_data').select('payload').eq('user_id', user.id).maybeSingle();
+    }).then(function (res) {
+      if (res.error) throw res.error;
+      return res.data ? res.data.payload : null;
+    });
+  };
+})();
+</script>
+<script>
+(function () {
+  var EXCLUDE = /^sb-/;
+  function errText(e) {
+    if (e && (e.message || e.code)) return [e.code, e.message, e.details].filter(Boolean).join(' / ');
+    return String(e);
+  }
+  function showCloudError(text) {
+    try {
+      var box = document.getElementById('kkulCloudErr');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'kkulCloudErr';
+        box.style.cssText = 'position: fixed; left: 8px; right: 8px; bottom: 70px; z-index: 40000; background: #FFFFFF; border: 2px solid #E53935; color: #B71C1C; border-radius: 6px; padding: 10px; font-size: 13px; line-height: 1.5; word-break: break-all;';
+        box.onclick = function () { box.parentNode.removeChild(box); };
+        document.body.appendChild(box);
+      }
+      box.textContent = text + ' (눌러서 닫기)';
+    } catch (err) {}
+  }
+  var origSet = Storage.prototype.setItem;
+  var origRemove = Storage.prototype.removeItem;
+  var timer = null;
+  var started = false;
+  function snapshot() {
+    var out = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!EXCLUDE.test(k)) out[k] = localStorage.getItem(k);
+    }
+    return out;
+  }
+  function scheduleSave() {
+    if (!started) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      window.kkulCloudSave(snapshot()).catch(function (e) { console.warn('클라우드 저장 실패', e); showCloudError('클라우드 저장 실패: ' + errText(e)); });
+    }, 1500);
+  }
+  Storage.prototype.setItem = function (k, v) {
+    origSet.call(this, k, v);
+    if (this === localStorage && !EXCLUDE.test(k)) scheduleSave();
+  };
+  Storage.prototype.removeItem = function (k) {
+    origRemove.call(this, k);
+    if (this === localStorage && !EXCLUDE.test(k)) scheduleSave();
+  };
+  function alreadyApplied() {
+    try { return sessionStorage.getItem('kkulCloudApplied') === '1'; } catch (e) { return false; }
+  }
+  window.kkulStartSync = function () {
+    if (started) return;
+    started = true;
+    window.kkulCloudLoad().then(function (payload) {
+      if (payload && Object.keys(payload).length) {
+        if (alreadyApplied()) return;
+        var same = JSON.stringify(payload) === JSON.stringify(snapshot());
+        if (same) return;
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!EXCLUDE.test(k)) keys.push(k);
+        }
+        keys.forEach(function (k) { origRemove.call(localStorage, k); });
+        Object.keys(payload).forEach(function (k) { origSet.call(localStorage, k, payload[k]); });
+        try { sessionStorage.setItem('kkulCloudApplied', '1'); } catch (e) {}
+        location.reload();
+        return;
+      }
+      return window.kkulCloudSave(snapshot());
+    }).catch(function (e) {
+      started = false;
+      console.warn('클라우드 동기화 실패', e);
+      showCloudError('클라우드 동기화 실패: ' + errText(e));
+    });
+  };
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
@@ -28838,12 +28947,15 @@ try { memoMigrate(); } catch (e) { }
   var pendingEmail = '';
   if (!window.supabase || !gate) return;
   var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.kkulSupabase = client;
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
   client.auth.getSession().then(function (res) {
     showGate(!(res && res.data && res.data.session));
+    if (res && res.data && res.data.session && window.kkulStartSync) window.kkulStartSync();
   }).catch(function () { showGate(true); });
   client.auth.onAuthStateChange(function (event, session) {
     showGate(!session);
+    if (session && window.kkulStartSync) window.kkulStartSync();
   });
   sendBtn.addEventListener('click', function () {
     var email = (emailInput.value || '').trim();
