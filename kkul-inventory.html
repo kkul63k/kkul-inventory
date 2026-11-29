@@ -272,6 +272,15 @@ body {
   display: none !important;
 }
 
+/* 메뉴 페이지: 메일 보내기 버튼 (홈 버튼 왼쪽) */
+.nav-button.mail {
+  display: none;
+}
+
+.app-header.menu-page-header .header-right .nav-button.mail {
+  display: flex !important;
+}
+
 /* ============================================
    메뉴 래퍼 (배경)
    ============================================ */
@@ -335,7 +344,7 @@ body {
 
 /* 메인 메뉴 항목 */
 .main-menu-item {
-  padding: 16px 16px;
+  padding: 10px 16px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   background-color: #ECECEC !important;
@@ -500,6 +509,10 @@ body {
    ============================================ */
 .main-menu-item[data-menu="databackup"] span {
   color: #FF0000 !important;
+}
+
+.main-menu-item[data-menu="logout"] span {
+  color: #FF8A00 !important;
 }
 
 .summary-card {
@@ -2380,6 +2393,7 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
     </div>
     <div class="header-title" id="headerTitle">유동자금일정</div>
     <div class="header-right">
+      <button class="nav-button mail" id="mailButton" title="메일 보내기" onclick="window.location.href='mailto:kkul63k@gmail.com'" style="color: #FF8A00;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg></button>
       <button class="nav-button home" id="homeButton" title="홈"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></button>
       <button class="nav-button menu" id="menuButton" title="메뉴">
         <span class="menu-icon">≡</span>
@@ -7798,28 +7812,27 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
     <!-- 기본설정 페이지 -->
     <div id="databackup-page" class="page-content" style="padding-bottom: 0;">
       <!-- 데이터 관리 -->
-      <div style="margin-bottom: 16px;">
-        <div class="summary-card" style="display: flex; flex-direction: column; gap: 10px; margin-top: 0 !important;">
-          <!-- 새로운: 자동 다운로드/복구 방식 (주력) -->
-          <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center;" onclick="exportMenuDataAsFile()">💾 데이터 파일 저장</button>
+      <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 20px;">
+        <!-- 섹션 1: 데이터 파일 저장 / 가져오기 -->
+        <div class="summary-card" style="display: flex; flex-direction: column; gap: 10px; margin: 0 !important;">
+          <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; border-color: #FF8A00; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center;" onclick="exportMenuDataAsFile()">💾 데이터 파일 저장</button>
           <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center; margin-top: 0;" onclick="document.getElementById(&#39;fileInputAutoRestore&#39;).click()">📂 데이터 파일 가져오기</button>
+        </div>
 
-          <div style="border-top: 2px solid #FF0000; margin: 6px 0; padding: 0;"></div>
-
-          <!-- 두 번째: 10개 백업 저장 / 복구 -->
-          <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center;" onclick="saveBackupToStorageManual()">💾 백업 저장(최근 10개)</button>
+        <!-- 섹션 2: 백업 저장 / 복구 -->
+        <div class="summary-card" style="display: flex; flex-direction: column; gap: 10px; margin: 0 !important;">
+          <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; border-color: #FF8A00; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center;" onclick="saveBackupToStorageManual()">💾 백업 저장(최근 10개)</button>
           <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center; margin-top: 0;" onclick="toggleBackupFold()">🕘 백업 목록 복구(최근 10개)</button>
           <div id="backupFold" style="display: none; flex-direction: column; gap: 10px; background-color: #FFFCF7; border: 1px solid #E0E0E0; border-radius: 8px; padding: 10px;"><div id="backupFoldContainer" style="display: flex; flex-direction: column; gap: 10px;"></div></div>
-          <div style="border-top: 2px solid #FF0000; margin: 6px 0; padding: 0;"></div>
+        </div>
 
-          <!-- 세 번째: 클립보드 복사 / 붙여넣기 복구 -->
-          <button class="form-input" style="background-color: var(--color-gray-light); color: var(--color-gray-dark); cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center; margin-top: 0;" onclick="exportMenuDataLegacy()">📋 클립보드 자동 복사</button>
-          <button class="form-input" style="background-color: var(--color-gray-light); color: var(--color-gray-dark); cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center; margin-top: 0;" onclick="importMenuData()">📥 붙여넣기 복구</button>
-
+        <!-- 섹션 3: 엑셀로 내보내기 -->
+        <div class="summary-card" style="display: flex; flex-direction: column; gap: 10px; margin: 0 !important;">
+          <button class="form-input" style="background-color: #E8F5E9; color: #2E7D32; border-color: #FF8A00; cursor: pointer; font-weight: 700; width: 100%; display: flex; justify-content: flex-start; align-items: center; margin-top: 0;" onclick="exportProductsToExcel()">📊 엑셀로 내보내기</button>
+        </div>
 
           <input type="file" id="fileInput" style="display: none;" accept=".json">
           <input type="file" id="fileInputAutoRestore" style="display: none;" accept=".json" onchange="importMenuDataFromFile(event)">
-        </div>
       </div>
 
       <div id="databackupSpacer" aria-hidden="true" style="height: 51px; flex-shrink: 0;"></div>
@@ -8128,9 +8141,19 @@ let menuStructure = [
     ]
   },
   {
+    id: 'account-management',
+    label: '계정관리',
+    icon: '👤'
+  },
+  {
     id: 'databackup',
     label: '데이터백업',
     icon: '💾'
+  },
+  {
+    id: 'logout',
+    label: '로그아웃',
+    icon: '🚪'
   }
 ];
 
@@ -13035,6 +13058,10 @@ function showSubMenu(menuId) {
 }
 
 function navigateToMenuPage(menuId) {
+  if (menuId === 'account-management' || menuId === 'logout') {
+    showNotification('준비 중입니다', 1500, 'default');
+    return;
+  }
   const pageId = menuId === 'products-list' ? 'products-list-page' :
                  menuId === 'schedule' ? 'schedule-page' :
                  menuId === 'add-product' ? 'add-product-page' :
@@ -25896,9 +25923,19 @@ function resetMenuStructure() {
             ]
           },
           {
+            id: 'account-management',
+            label: '계정관리',
+            icon: '👤'
+          },
+          {
             id: 'databackup',
             label: '데이터백업',
             icon: '💾'
+          },
+          {
+            id: 'logout',
+            label: '로그아웃',
+            icon: '🚪'
           }
         ];
 
@@ -26419,6 +26456,15 @@ function loadMenuData() {
         if (!menuStructure.some(m => m.id === 'databackup')) menuStructure.push({ id: 'databackup', label: '데이터백업', icon: '💾' });
         try { localStorage.setItem('databackupMenuV1', '1'); } catch (e) {}
       }
+      if (!localStorage.getItem('accountLogoutMenuV1')) {
+        if (!menuStructure.some(m => m.id === 'account-management')) {
+          const idx = menuStructure.findIndex(m => m.id === 'databackup');
+          const accItem = { id: 'account-management', label: '계정관리', icon: '👤' };
+          if (idx >= 0) menuStructure.splice(idx, 0, accItem); else menuStructure.push(accItem);
+        }
+        if (!menuStructure.some(m => m.id === 'logout')) menuStructure.push({ id: 'logout', label: '로그아웃', icon: '🚪' });
+        try { localStorage.setItem('accountLogoutMenuV1', '1'); } catch (e) {}
+      }
       menuStructureBackup = JSON.parse(JSON.stringify(menuStructure));
       console.log('✓ loadMenuData() - localStorage에서 로드됨:', menuStructure);
     } catch (e) {
@@ -26468,6 +26514,104 @@ function loadProducts() {
 }
 
 // 백업 대상: 이 앱이 저장하는 모든 항목(적금·주식·카드·유동자금·각종 설정)을 그대로 저장 (백업 목록 자체는 제외)
+// ============================================
+// 엑셀로 내보내기 (데이터 백업 페이지)
+// 시트: 상품목록 / 선납이연납입표 / 일정표
+// ============================================
+function loadSheetJsOnce() {
+  return new Promise((resolve, reject) => {
+    if (window.XLSX) return resolve(window.XLSX);
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    sc.onload = () => resolve(window.XLSX);
+    sc.onerror = () => reject(new Error('엑셀 라이브러리를 불러오지 못했습니다.'));
+    document.head.appendChild(sc);
+  });
+}
+
+async function exportProductsToExcel() {
+  let XLSX;
+  try {
+    XLSX = await loadSheetJsOnce();
+  } catch (e) {
+    showNotification('❌ ' + e.message, 3000, 'save');
+    return;
+  }
+  const readJson = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; } };
+  const asArr = x => Array.isArray(x) ? x : (x && typeof x === 'object' ? [x] : []);
+  const num = v => (v === '' || v === null || v === undefined || isNaN(Number(String(v).replace(/,/g, '')))) ? (v || '') : Number(String(v).replace(/,/g, ''));
+  // 객체 배열을 표로 펼침: 중첩 값은 JSON 문자열로 넣고, 한글 이름이 있으면 그 이름을 씀
+  const LABELS = { id: 'ID', name: '이름', amount: '금액', date: '날짜', title: '제목', body: '내용', at: '작성일시', seq: '순번', cat: '분류', alias: '별칭', subAlias: '세부별칭', issuer: '카드사', kind: '종류', group: '그룹', lastFour: '끝4자리', cardId: '카드ID', time: '시간', merchant: '사용처', deduct: '차감', rate: '이율', label: '이름', type: '구분', status: '상태' };
+  const flat = (arr, labels) => {
+    const out = [];
+    asArr(arr).forEach(o => {
+      if (!o || typeof o !== 'object') return;
+      const r = {};
+      Object.keys(o).forEach(k => {
+        const v = o[k];
+        const col = (labels && labels[k]) || LABELS[k] || k;
+        r[col] = (v !== null && typeof v === 'object') ? JSON.stringify(v) : (v == null ? '' : v);
+      });
+      out.push(r);
+    });
+    return out;
+  };
+  const sheetOf = (rows, emptyMsg) => XLSX.utils.json_to_sheet(rows.length ? rows : [{ '안내': emptyMsg }]);
+
+  const wb = XLSX.utils.book_new();
+  const add = (name, rows, emptyMsg) => XLSX.utils.book_append_sheet(wb, sheetOf(rows, emptyMsg), name);
+
+  // 1) 적금·예금 상품 (선납·일정 배열은 별도 시트)
+  const products = readJson('products', []);
+  const productList = asArr(products).map(p => {
+    const { prepayTable, prepaySchedule, ...rest } = p || {};
+    return flat([rest])[0] || {};
+  });
+  add('상품목록', productList, '저장된 상품이 없습니다.');
+
+  const prepayRows = [];
+  const schedRows = [];
+  asArr(products).forEach(p => {
+    asArr(p && p.prepayTable).forEach(r => prepayRows.push({ '상품명': p.productName || '', '납입구분': r.name || '', '납입일자': r.date || '', '회분': num(r.count), '납입금액': num(r.amount) }));
+    asArr(p && p.prepaySchedule).forEach(it => schedRows.push({ '상품명': p.productName || '', '회차': it.month || '', '기준일자': it.baseDate || '', '실제납입일': it.paymentDate || '', '금액': num(it.customAmount ?? it.amount), '경과일수': it.daysDiff ?? '' }));
+  });
+  add('선납이연납입표', prepayRows, '저장된 선납이연 납입표가 없습니다.');
+  add('일정표', schedRows, '저장된 일정표가 없습니다.');
+
+  // 2) 카드
+  add('카드목록', flat(readJson('cardRegistry', [])), '등록된 카드가 없습니다.');
+  add('카드사용내역', flat(readJson('cardUsage', [])), '카드 사용 내역이 없습니다.');
+
+  // 3) 주식 거래
+  add('주식거래', flat(readJson('stockTrades', [])), '주식 거래 내역이 없습니다.');
+
+  // 4) 유동자금 (계획 한 덩어리를 항목별 시트로 나눔)
+  const cf = readJson('cashflowPlan', {}) || {};
+  add('유동자금_기본', flat(cf.base ? [cf.base] : []), '유동자금 기본 현금 정보가 없습니다.');
+  add('유동자금_고정항목', flat(cf.rules), '고정 항목이 없습니다.');
+  add('유동자금_임시항목', flat(cf.oneoffs), '임시 항목이 없습니다.');
+  add('유동자금_파킹통장', flat(cf.parking), '파킹 통장 정보가 없습니다.');
+  add('유동자금_적금납입', flat(cf.savingsPaid), '적금·예금 납입 정보가 없습니다.');
+
+  // 5) 메모 (분류 + 메모 카드)
+  const cats = readJson('memoCategories', []);
+  add('메모분류', flat(cats, { id: '분류ID', label: '분류명' }), '메모 분류가 없습니다.');
+  const memos = readJson('memoCards', []);
+  const catLabel = {};
+  asArr(cats).forEach(c => { if (c && c.id) catLabel[c.id] = c.label; });
+  const memoRows = asArr(memos).map(m => {
+    const r = flat([m])[0] || {};
+    if (m && m.cat) r['분류명'] = catLabel[m.cat] || m.cat;
+    return r;
+  });
+  add('메모', memoRows, '저장된 메모가 없습니다.');
+
+  const d = new Date();
+  const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  XLSX.writeFile(wb, 'kkul_inventory_data_' + stamp + '.xlsx');
+  showNotification('✓ 엑셀 파일을 만들었습니다', 2000, 'save');
+}
+
 function kkulExtraBackup() {
   const all = {};
   for (let i = 0; i < localStorage.length; i++) {
