@@ -1,22 +1,6 @@
 <!DOCTYPE html>
 <!-- saved from url=(0124)file:///C:/%EB%B3%B4%EA%B4%80/%EA%BF%80%EB%8B%A8%EC%A7%80_%EC%9E%90%EC%82%B0%EA%B4%80%EB%A6%AC_v1_04.html#calc-cashflow-page -->
 <html lang="ko" data-theme="light" style="--font-primary:var(--font-noto-sans);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style>
-html.kkul-loading { background: #FFFFFF; }
-html.kkul-loading body > *:not(#kkulLoadCover) { visibility: hidden !important; }
-html.kkul-loading #kkulLoadCover { display: flex !important; }
-</style>
-<script>
-(function () {
-  try {
-    var pending = /[?&]code=/.test(location.search) || sessionStorage.getItem('kkulCoverPending') === '1';
-    for (var i = 0; !pending && i < localStorage.length; i++) {
-      if (/^sb-.*-auth-token$/.test(localStorage.key(i))) pending = true;
-    }
-    if (pending) document.documentElement.classList.add('kkul-loading');
-  } catch (e) {}
-})();
-</script>
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>꿀단지</title>
@@ -2391,10 +2375,6 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
 <style>.dp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20000;display:flex;align-items:center;justify-content:center;}.dp-box{width:min(88vw,340px);background:#FFFFFF;color:#222222;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.25);}.dp-band{background:#3B8579;color:#FFFFFF;height:84px;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;}.dp-yr{display:inline-block;align-self:flex-start;font-size:20px;font-weight:700;opacity:.95;cursor:pointer;padding:2px 6px;margin-left:-6px;border-radius:6px;}.dp-yr:active{background:rgba(255,255,255,.15);}.dp-big{font-size:20px;font-weight:700;line-height:1.2;margin-top:2px;}.dp-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px;}.dp-nav button{background:none;border:none;font-size:32px;font-weight:700;line-height:1;color:#222222;width:48px;height:48px;cursor:pointer;border-radius:50%;}.dp-nav button:active{background:rgba(59,133,121,.12);}.dp-ym{font-size:15px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px;}.dp-ym:active{background:rgba(59,133,121,.12);}.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:36px;row-gap:4px;padding:6px 10px 10px;text-align:center;}.dp-wk{font-size:12px;color:#888888;padding:4px 0;}.dp-d{width:36px;height:36px;margin:0 auto;border:none;border-radius:50%;background:none;color:#222222;font-size:14px;cursor:pointer;padding:0;}.dp-d.dp-today{color:#3B8579;font-weight:700;}.dp-d.dp-sel{background:#3B8579;color:#FFFFFF;font-weight:700;}.dp-years{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;}.dp-years button{display:block;width:100%;height:44px;border:none;background:none;color:#999999;font-size:18px;cursor:pointer;scroll-snap-align:center;}.dp-years button.dp-cur{color:#3B8579;font-weight:700;font-size:22px;}.dp-foot{display:flex;justify-content:flex-end;gap:4px;padding:6px 10px 12px;}.dp-foot button{border:none;background:none;color:#3B8579;font-size:15px;font-weight:700;padding:10px 14px;cursor:pointer;border-radius:8px;}.dp-foot button:active{background:rgba(59,133,121,.12);}:root[data-theme="dark"] .dp-box{background:#252525;color:#E0E0E0;}:root[data-theme="dark"] .dp-nav button{color:#E0E0E0;}:root[data-theme="dark"] .dp-d{color:#E0E0E0;}:root[data-theme="dark"] .dp-years button{color:#777777;}:root[data-theme="dark"] .dp-years button.dp-cur{color:#3B8579;}</style></head>
 <body onload="initializeRateCalculator();">
   <style>#kkulLoginEmail:focus, #kkulOtpCode:focus { outline: none; border-color: #FF8A00 !important; }</style>
-  <!-- 데이터 불러오는 동안 화면을 가리는 덮개: 클라우드 데이터를 받아 다시 불러오는 동안 중간 화면이 보이지 않게 합니다 -->
-  <div id="kkulLoadCover" style="display: none; position: fixed; inset: 0; z-index: 29999; background: #FFFFFF; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-    <div style="background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 18px 20px; font-size: 15px; font-weight: 700; color: #00A8A8;">데이터를 불러오는 중입니다</div>
-  </div>
   <!-- 로그인 입력창: 로그인 전에만 보입니다 -->
   <div id="kkulLoginGate" style="display: none; position: fixed; inset: 0; z-index: 30000; background: rgba(0, 0, 0, 0.35); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
     <div style="width: min(92vw, 380px); background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 18px 20px; box-sizing: border-box;">
@@ -28929,23 +28909,6 @@ try { memoMigrate(); } catch (e) { }
   function alreadyApplied() {
     try { return sessionStorage.getItem('kkulCloudApplied') === '1'; } catch (e) { return false; }
   }
-  window.kkulShowCover = function () {
-    document.documentElement.classList.add('kkul-loading');
-    var c = document.getElementById('kkulLoadCover');
-    if (c) c.style.display = 'flex';
-  };
-  window.kkulHideCover = function () {
-    document.documentElement.classList.remove('kkul-loading');
-    var c = document.getElementById('kkulLoadCover');
-    if (c) c.style.display = 'none';
-    try { sessionStorage.removeItem('kkulCoverPending'); } catch (e) {}
-  };
-  window.addEventListener('load', function () {
-    if (!window.supabase) window.kkulHideCover();
-  });
-  setTimeout(function () {
-    if (document.documentElement.classList.contains('kkul-loading')) window.kkulHideCover();
-  }, 15000);
   window.kkulSyncStop = function () {
     started = false;
     clearTimeout(timer);
@@ -28953,12 +28916,11 @@ try { memoMigrate(); } catch (e) { }
   window.kkulStartSync = function () {
     if (started) return;
     started = true;
-    window.kkulShowCover();
     window.kkulCloudLoad().then(function (payload) {
       if (payload && Object.keys(payload).length) {
-        if (alreadyApplied()) { window.kkulHideCover(); return; }
+        if (alreadyApplied()) return;
         var same = JSON.stringify(payload) === JSON.stringify(snapshot());
-        if (same) { window.kkulHideCover(); return; }
+        if (same) return;
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
@@ -28967,16 +28929,12 @@ try { memoMigrate(); } catch (e) { }
         keys.forEach(function (k) { origRemove.call(localStorage, k); });
         Object.keys(payload).forEach(function (k) { origSet.call(localStorage, k, payload[k]); });
         try { sessionStorage.setItem('kkulCloudApplied', '1'); } catch (e) {}
-        try { sessionStorage.setItem('kkulCoverPending', '1'); } catch (e) {}
-        window.kkulShowCover();
         location.reload();
         return;
       }
-      window.kkulHideCover();
       return window.kkulCloudSave(snapshot());
     }).catch(function (e) {
       started = false;
-      window.kkulHideCover();
       console.warn('클라우드 동기화 실패', e);
       showCloudError('클라우드 동기화 실패: ' + errText(e));
     });
@@ -29012,13 +28970,11 @@ try { memoMigrate(); } catch (e) { }
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
   client.auth.getSession().then(function (res) {
     showGate(!(res && res.data && res.data.session));
-    if (!(res && res.data && res.data.session)) window.kkulHideCover();
     if (res && res.data && res.data.session && window.kkulStartSync) window.kkulStartSync();
-  }).catch(function () { showGate(true); window.kkulHideCover(); });
+  }).catch(function () { showGate(true); });
   client.auth.onAuthStateChange(function (event, session) {
     if (!session && loggingOut) return;
     showGate(!session);
-    if (!session) window.kkulHideCover();
     if (session && window.kkulStartSync) window.kkulStartSync();
   });
   sendBtn.addEventListener('click', function () {
