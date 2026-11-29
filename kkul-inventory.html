@@ -11781,6 +11781,7 @@ function renderMainMenu() {
   console.log('renderMainMenu() 실행 - 메뉴 구조:', menuStructure.map(m => ({id: m.id, label: m.label})));
 
   menuStructure.forEach(menu => {
+    if (menu.id === 'account-management' && !window.kkulIsAdmin) return;
     const hasSubmenu = menu.submenu && menu.submenu.length > 0;
 
     const menuEl = document.createElement('div');
@@ -28982,6 +28983,8 @@ try { memoMigrate(); } catch (e) { }
   window.kkulSupabase = client;
   window.kkulLogout = function () {
     if (window.kkulSyncStop) window.kkulSyncStop();
+    window.kkulIsAdmin = false;
+    if (typeof renderMenu === 'function') renderMenu();
     loggingOut = true;
     function done() {
       if (typeof showNotification === 'function') showNotification('로그아웃되었습니다', 2000, 'default');
@@ -28990,14 +28993,25 @@ try { memoMigrate(); } catch (e) { }
     client.auth.signOut().then(done).catch(done);
   };
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
+  function checkAdmin() {
+    client.rpc('kkul_is_admin').then(function (res) {
+      window.kkulIsAdmin = !res.error && res.data === true;
+      if (typeof renderMenu === 'function') renderMenu();
+    }).catch(function () {
+      window.kkulIsAdmin = false;
+      if (typeof renderMenu === 'function') renderMenu();
+    });
+  }
   client.auth.getSession().then(function (res) {
     showGate(!(res && res.data && res.data.session));
     if (res && res.data && res.data.session && window.kkulStartSync) window.kkulStartSync();
+    if (res && res.data && res.data.session) checkAdmin();
   }).catch(function () { showGate(true); });
   client.auth.onAuthStateChange(function (event, session) {
     if (!session && loggingOut) return;
     showGate(!session);
     if (session && window.kkulStartSync) window.kkulStartSync();
+    if (session) checkAdmin();
   });
   sendBtn.addEventListener('click', function () {
     var email = (emailInput.value || '').trim();
