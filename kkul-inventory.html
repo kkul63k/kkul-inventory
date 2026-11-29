@@ -1725,6 +1725,12 @@ textarea.add-product-input[data-filled="true"] {
   display: none; /* 기본적으로 숨김 - active 페이지에서만 표시 */
 }
 
+/* 계정관리 저장 버튼: 하단 바 닫기 버튼과 같은 규격 63×30 (색상만 그라데이션) */
+#account-management-page .honeypot-button-save, #account-management-page .honeypot-button-delete { width: 63px; height: 30px; font-size: 14px; font-weight: 700; }
+/* 계정관리 입력칸 높이: 40px (적금등록 입력칸과 같은 규격) */
+#account-management-page .form-input { height: 40px; box-sizing: border-box; }
+/* 계정관리 입력칸 예문: 연한 회색 고정 */
+#account-management-page .form-input::placeholder { color: #AAAAAA; opacity: 1; }
 /* 하단 고정 바의 버튼 규격: 글자 14px 굵기 700, 버튼 63×30 (색상은 기존 그대로) */
 [style*="position: fixed; bottom: 0"] > button,
 [style*="position:fixed;bottom:0"] > button {
@@ -6570,6 +6576,15 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
       </div>
     </div>
 
+    <!-- 계정관리 페이지 (관리자 전용, 메뉴설정과 같은 페이지 구조·헤더·하단 바) -->
+    <div id="account-management-page" class="page-content" style="padding-bottom: 0;">
+      <div id="kkulAccountList"></div>
+      <div aria-hidden="true" style="height: 77px; flex-shrink: 0;"></div>
+      <div style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;">
+        <button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button>
+      </div>
+    </div>
+
     <!-- 메뉴설정 페이지 -->
     <div id="menu-settings-page" class="page-content" style="padding-bottom: 0;">
       <!-- 메뉴 관리 -->
@@ -10104,6 +10119,13 @@ const pageConfig = {
     renderFunctions: [],
     initFunctions: []
   },
+  'account-management-page': {
+    title: '계정관리',
+    showBackButton: true,
+    headerClass: '',
+    renderFunctions: [],
+    initFunctions: []
+  },
   'memo-management-page': {
     title: '메모관리',
     showBackButton: true,
@@ -13080,7 +13102,11 @@ function navigateToMenuPage(menuId) {
     return;
   }
   if (menuId === 'account-management') {
-    showNotification('준비 중입니다', 1500, 'default');
+    if (window.kkulIsAdmin && window.kkulOpenAccountPage) {
+      window.kkulOpenAccountPage();
+    } else {
+      showNotification('준비 중입니다', 1500, 'default');
+    }
     return;
   }
   const pageId = menuId === 'products-list' ? 'products-list-page' :
@@ -28983,6 +29009,7 @@ try { memoMigrate(); } catch (e) { }
   window.kkulSupabase = client;
   window.kkulLogout = function () {
     if (window.kkulSyncStop) window.kkulSyncStop();
+    closeAccountPage();
     window.kkulIsAdmin = false;
     if (typeof renderMenu === 'function') renderMenu();
     loggingOut = true;
@@ -28993,6 +29020,204 @@ try { memoMigrate(); } catch (e) { }
     client.auth.signOut().then(done).catch(done);
   };
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
+  var accountPage = document.getElementById('account-management-page');
+  var accountList = document.getElementById('kkulAccountList');
+  function formatLoginDate(v) {
+    if (!v) return '없음';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return '없음';
+    return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+  // 입력칸 배경: 저장된 값은 흰색, 수정하려고 누르면 회색(기본 클래스 색)
+  function paintField(el, saved) {
+    el.style.backgroundColor = saved ? '#FFFFFF' : '';
+  }
+  function saveNote(uid, name, memo, btn, onSaved) {
+    btn.disabled = true;
+    client.from('app_user_notes').upsert({
+      user_id: uid,
+      name: (name || '').trim(),
+      memo: (memo || '').trim(),
+      updated_at: new Date().toISOString()
+    }).then(function (res) {
+      if (res && res.error) showNotification('저장에 실패했습니다', 2000, 'default', btn);
+      else {
+        showNotification('✓ 저장되었습니다', 2000, 'save', btn);
+        if (onSaved) onSaved();
+      }
+    }).catch(function () {
+      showNotification('저장에 실패했습니다', 2000, 'default', btn);
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+  // 계정 삭제: 확인 두 번 후 Supabase 사용자 삭제 (이름·메모도 함께 삭제됨)
+  function deleteAccount(uid, btn) {
+    showConfirmModal('이 계정을 삭제하시겠습니까?', function () {
+      showConfirmModal('정말 삭제하시겠습니까? 승인이 취소되고 이름과 메모도 함께 삭제됩니다. 되돌릴 수 없습니다.', function () {
+        btn.disabled = true;
+        client.rpc('kkul_delete_user', { target_user_id: uid }).then(function (res) {
+          if (res && res.error) {
+            btn.disabled = false;
+            showNotification('삭제에 실패했습니다', 2000, 'default', btn);
+            return;
+          }
+          showNotification('✓ 삭제되었습니다', 2000, 'delete', btn);
+          openAccountPage();
+        }).catch(function () {
+          btn.disabled = false;
+          showNotification('삭제에 실패했습니다', 2000, 'default', btn);
+        });
+      }, null, '삭제', '#FF0000');
+    }, null, '확인', '#007BFF');
+  }
+  function openAccountPage() {
+    if (!accountPage || !accountList) return;
+    if (currentPage !== 'account-management-page') navigateTo('account-management-page');
+    accountList.textContent = '불러오는 중입니다...';
+    client.rpc('kkul_admin_list').then(function (res) {
+      accountList.textContent = '';
+      if (res.error) { accountList.textContent = '목록을 불러오지 못했습니다.'; return; }
+      var rows = (res.data || []).slice().sort(function (a, b) {
+        // 최근 로그인한 순서로 위에 (로그인 기록이 없는 계정은 맨 아래)
+        var ta = a.last_sign_in_at ? new Date(a.last_sign_in_at).getTime() : -1;
+        var tb = b.last_sign_in_at ? new Date(b.last_sign_in_at).getTime() : -1;
+        return tb - ta;
+      });
+      if (!rows.length) { accountList.textContent = '승인된 이메일이 없습니다.'; return; }
+
+      // 키워드 검색 (접근 목록 페이지와 같은 입력칸 규격, 입력하는 즉시 필터)
+      var search = document.createElement('input');
+      search.type = 'text';
+      search.id = 'accountKeywordSearch';
+      search.placeholder = '키워드 검색';
+      search.style.cssText = 'width: 100%; height: 40px; padding: 10px 50px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;';
+      var searchWrap = document.createElement('div');
+      searchWrap.style.cssText = 'position: relative; display: flex; align-items: center;';
+      var searchBtn = document.createElement('button');
+      searchBtn.type = 'button';
+      searchBtn.textContent = '확인';
+      searchBtn.style.cssText = 'position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 63px; height: 30px; padding: 0; background-color: #FF8C00; color: white; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; z-index: 2; box-sizing: border-box;';
+      searchWrap.appendChild(search);
+      searchWrap.appendChild(searchBtn);
+      accountList.appendChild(searchWrap);
+
+      var cards = [];
+      var total = rows.length;
+      rows.forEach(function (r, idx) {
+        var card = document.createElement('div');
+        card.className = 'summary-card';
+        card.style.cssText = 'padding: 16px !important; margin-top: 20px !important; margin-bottom: 0 !important;';
+
+        var top = document.createElement('div');
+        top.style.cssText = 'display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;';
+        var em = document.createElement('div');
+        em.style.cssText = 'flex: 1; min-width: 0; font-size: 15px; font-weight: 700; color: #000000; word-break: break-all;';
+        em.textContent = r.email || '';
+        var num = document.createElement('div');
+        num.style.cssText = 'flex-shrink: 0; font-weight: 700; color: #00A8A8;';
+        var numLabel = document.createElement('span');
+        numLabel.style.cssText = 'font-size: 12px;';
+        numLabel.textContent = 'No.';
+        var numValue = document.createElement('span');
+        numValue.style.cssText = 'font-size: 13px;';
+        numValue.textContent = ' ' + (total - idx);
+        num.appendChild(numLabel);
+        num.appendChild(numValue);
+        top.appendChild(em);
+        top.appendChild(num);
+        card.appendChild(top);
+
+        var dt = document.createElement('div');
+        dt.style.cssText = 'margin-top: 4px; font-size: 14px; color: #666666;';
+        dt.textContent = '마지막 로그인: ' + formatLoginDate(r.last_sign_in_at);
+        card.appendChild(dt);
+
+        var g1 = document.createElement('div');
+        g1.className = 'form-group';
+        g1.style.marginTop = '12px';
+        var l1 = document.createElement('label');
+        l1.className = 'form-label';
+        l1.textContent = '이름';
+        var nameIn = document.createElement('input');
+        nameIn.type = 'text';
+        nameIn.className = 'form-input';
+        nameIn.style.fontSize = '15px';
+        nameIn.placeholder = '예) 홍길동';
+        nameIn.value = r.name || '';
+        paintField(nameIn, !!r.name);
+        nameIn.addEventListener('focus', function () { paintField(nameIn, false); });
+        g1.appendChild(l1);
+        g1.appendChild(nameIn);
+        card.appendChild(g1);
+
+        var g2 = document.createElement('div');
+        g2.className = 'form-group';
+        var l2 = document.createElement('label');
+        l2.className = 'form-label';
+        l2.textContent = '메모';
+        var memoIn = document.createElement('input');
+        memoIn.type = 'text';
+        memoIn.className = 'form-input';
+        memoIn.style.fontSize = '15px';
+        memoIn.placeholder = '예) 가족, 친구 등';
+        memoIn.value = r.memo || '';
+        paintField(memoIn, !!r.memo);
+        memoIn.addEventListener('focus', function () { paintField(memoIn, false); });
+        g2.appendChild(l2);
+        g2.appendChild(memoIn);
+        card.appendChild(g2);
+
+        // 버튼 배치: 하단 바와 같이 가운데 정렬, 삭제(왼쪽) | 저장(오른쪽), 간격 12px
+        var btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px;';
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'honeypot-button-delete';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', function () {
+          deleteAccount(r.user_id, delBtn);
+        });
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'honeypot-button-save';
+        saveBtn.textContent = '저장';
+        saveBtn.addEventListener('click', function () {
+          saveNote(r.user_id, nameIn.value, memoIn.value, saveBtn, function () {
+            paintField(nameIn, !!nameIn.value.trim());
+            paintField(memoIn, !!memoIn.value.trim());
+          });
+        });
+        btnRow.appendChild(delBtn);
+        btnRow.appendChild(saveBtn);
+        card.appendChild(btnRow);
+
+        accountList.appendChild(card);
+        cards.push({
+          card: card,
+          text: function () { return [r.email || '', nameIn.value, memoIn.value].join(' '); }
+        });
+      });
+
+      function applyAccountSearch() {
+        var q = search.value.trim().toLowerCase();
+        cards.forEach(function (c) {
+          c.card.style.display = (!q || c.text().toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+        });
+        if (typeof kwHighlight === 'function') kwHighlight(accountList, search.value);
+      }
+      search.addEventListener('input', applyAccountSearch);
+      searchBtn.addEventListener('click', applyAccountSearch);
+    }).catch(function () {
+      accountList.textContent = '목록을 불러오지 못했습니다.';
+    });
+  }
+  function closeAccountPage() {
+    if (accountPage && accountPage.classList.contains('active') && typeof goBack === 'function') goBack();
+  }
+  window.kkulOpenAccountPage = function () {
+    if (window.kkulIsAdmin) openAccountPage();
+  };
   function checkAdmin() {
     client.rpc('kkul_is_admin').then(function (res) {
       window.kkulIsAdmin = !res.error && res.data === true;
