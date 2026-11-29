@@ -6507,71 +6507,7 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
             <div style="font-size: 14px; font-weight: 700; color: #FF0000;">📋 선납이연 납입표</div>
             <button type="button" class="honeypot-button-save" onclick="openRegPrepayCalcPage()" style="width: auto; min-width: 120px; padding: 0 14px;">선납이연계산기</button>
           </div>
-          <div style="border: 1px solid #E0E0E0; border-radius: 8px; overflow: hidden; background-color: #FFFFFF;">
-            <div style="display: grid; grid-template-columns: 30px 1.29fr 0.8fr 1.41fr; align-items: center; background-color: #F5F5F5; font-size: 13px; font-weight: 600; color: #000000; text-align: center; padding: 3px 4px;">
-              <div>구분</div>
-              <div style="text-align: center;">납입일자</div>
-              <div>납입<br>회분</div>
-              <div>납입금액</div>
-            </div>
-
-            <!-- 납입1 (파란색, 납입일자는 가입일자 자동입력) -->
-            <div id="prepayRow_0" style="display: grid; grid-template-columns: 30px 1.29fr 0.8fr 1.41fr; align-items: center; gap: 4px; padding: 5.5px 4px; border-top: 1px solid #E0E0E0; color: #000000; font-size: 13px;">
-              <div style="text-align: center; font-weight: 400; line-height: 1;">납입<br>1</div>
-              <div style="min-width: 0;">
-                <div style="position: relative; height: 29px;">
-                  <div id="prepayDateText_0" style="height: 29px; line-height: 27px; padding: 0 30px 0 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; font-weight: 400; color: rgba(0, 0, 0, 0.4); text-align: center; box-sizing: border-box; background-color: #FFFFFF; background-image: url(&quot;data:image/svg+xml;charset=UTF-8,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39; fill=&#39;none&#39; stroke=&#39;%2300A8A8&#39; stroke-width=&#39;2&#39;%3e%3crect x=&#39;3&#39; y=&#39;5&#39; width=&#39;18&#39; height=&#39;16&#39; rx=&#39;2&#39;/%3e%3cpath d=&#39;M3 10h18M8 3v4M16 3v4&#39;/%3e%3c/svg%3e&quot;); background-repeat: no-repeat; background-position: right 5px center; background-size: 20px 20px; white-space: nowrap; overflow: hidden;">선택하세요</div>
-                  <input type="date" disabled id="prepayDate_0" oninput="syncPrepayDateText(0)" onchange="syncPrepayDateText(0)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; margin: 0;">
-                </div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="number" readonly id="prepayCount_0" min="0"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 600; box-sizing: border-box;">
-                
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="text" inputmode="numeric" readonly id="prepayAmount_0"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 400; box-sizing: border-box;">
-                
-              </div>
-            </div>
-
-            <!-- 납입2 (빨간색, 납입일자는 캘린더 선택) -->
-            <div id="prepayRow_1" style="display: grid; grid-template-columns: 30px 1.29fr 0.8fr 1.41fr; align-items: center; gap: 4px; padding: 5.5px 4px; border-top: 1px solid #E0E0E0; color: #000000; font-size: 13px;">
-              <div style="text-align: center; font-weight: 400; line-height: 1;">납입<br>2</div>
-              <div style="min-width: 0;">
-                <div style="position: relative; height: 29px;">
-                  <div id="prepayDateText_1" style="height: 29px; line-height: 27px; padding: 0 30px 0 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; font-weight: 400; color: rgba(0, 0, 0, 0.4); text-align: center; box-sizing: border-box; background-color: #FFFFFF; background-image: url(&quot;data:image/svg+xml;charset=UTF-8,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39; fill=&#39;none&#39; stroke=&#39;%2300A8A8&#39; stroke-width=&#39;2&#39;%3e%3crect x=&#39;3&#39; y=&#39;5&#39; width=&#39;18&#39; height=&#39;16&#39; rx=&#39;2&#39;/%3e%3cpath d=&#39;M3 10h18M8 3v4M16 3v4&#39;/%3e%3c/svg%3e&quot;); background-repeat: no-repeat; background-position: right 5px center; background-size: 20px 20px; white-space: nowrap; overflow: hidden;">선택하세요</div>
-                  <input type="date" disabled id="prepayDate_1" oninput="syncPrepayDateText(1)" onchange="syncPrepayDateText(1)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; margin: 0;">
-                </div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="number" readonly id="prepayCount_1" min="0"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 600; box-sizing: border-box;">
-                
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="text" inputmode="numeric" readonly id="prepayAmount_1"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 400; box-sizing: border-box;">
-                
-              </div>
-            </div>
-
-            <!-- 납입3 (청록색, 1-11 방식 선택 시 숨김) -->
-            <div id="prepayRow_2" style="display: grid; grid-template-columns: 30px 1.29fr 0.8fr 1.41fr; align-items: center; gap: 4px; padding: 5.5px 4px; border-top: 1px solid #E0E0E0; color: #000000; font-size: 13px;">
-              <div style="text-align: center; font-weight: 400; line-height: 1;">납입<br>3</div>
-              <div style="min-width: 0;">
-                <div style="position: relative; height: 29px;">
-                  <div id="prepayDateText_2" style="height: 29px; line-height: 27px; padding: 0 30px 0 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; font-weight: 400; color: rgba(0, 0, 0, 0.4); text-align: center; box-sizing: border-box; background-color: #FFFFFF; background-image: url(&quot;data:image/svg+xml;charset=UTF-8,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39; fill=&#39;none&#39; stroke=&#39;%2300A8A8&#39; stroke-width=&#39;2&#39;%3e%3crect x=&#39;3&#39; y=&#39;5&#39; width=&#39;18&#39; height=&#39;16&#39; rx=&#39;2&#39;/%3e%3cpath d=&#39;M3 10h18M8 3v4M16 3v4&#39;/%3e%3c/svg%3e&quot;); background-repeat: no-repeat; background-position: right 5px center; background-size: 20px 20px; white-space: nowrap; overflow: hidden;">선택하세요</div>
-                  <input type="date" disabled id="prepayDate_2" oninput="syncPrepayDateText(2)" onchange="syncPrepayDateText(2)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; margin: 0;">
-                </div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="number" readonly id="prepayCount_2" min="0"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 600; box-sizing: border-box;">
-                
-              </div>
-              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
-                <input type="text" inputmode="numeric" readonly id="prepayAmount_2"  style="width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; color: #000000; font-weight: 400; box-sizing: border-box;">
-                
-              </div>
-            </div>
-          </div>
+          <div id="prepayRowsContainer" style="border: 1px solid #E0E0E0; border-radius: 8px; overflow: hidden; background-color: #FFFFFF;"></div>
         </div>
 
         <!-- 계좌번호 -->
@@ -11564,7 +11500,8 @@ function applyKeywordAndCategoryFilter() {
   const oneMonthLater = new Date(today);
   oneMonthLater.setDate(oneMonthLater.getDate() + 30);
 
-  const productCards = document.querySelectorAll('.summary-card');
+  // 상품 목록 카드만 대상 (계산기 페이지의 summary-card는 제외 — 필터가 계산기 카드를 숨기던 문제 방지)
+  const productCards = document.querySelectorAll('.summary-card:not(#calc-prepay-page .summary-card)');
 
   productCards.forEach(card => {
     // data 속성에서 상품명과 은행명, 그룹, 이율, 상품타입, 만기일 가져오기
@@ -13892,6 +13829,11 @@ function generatePrepaySchedule() {
   window.prepayCalcSnapshot = JSON.stringify(schedule);
   // 기본(계산 직후) 실제납입일 기록: 이후 날짜가 바뀐 회차를 강조색으로 구분하기 위함
   window.prepayDefaultDates = schedule.map(item => item.paymentDate);
+  // 수정 모드: 저장된 일정(일정 조정 포함)이 있고 계산 조건이 저장 시점과 같으면 저장된 일정을 그대로 표시
+  if (window.prepayEditSaved && window.prepayEditKey === [startDateStr, termMonths, monthlyAmount, patternStr].join('|')) {
+    schedule.splice(0, schedule.length, ...JSON.parse(JSON.stringify(window.prepayEditSaved)));
+    window.prepaySchedule = schedule;
+  }
   console.log('✅ 선납이연 일정 생성:', {
     패턴: patternStr,
     패턴배열: paymentPattern,
@@ -13902,6 +13844,8 @@ function generatePrepaySchedule() {
   // 테이블 렌더링
   generatePrepayInfo(schedule);
   renderPrepayScheduleTable(schedule);
+  // 수정 모드 저장 일정: 계산기 납입표도 납입 N 그룹(조정 회차 기준)으로 다시 그림
+  if (window.prepayEditSaved && window.prepayEditKey === [startDateStr, termMonths, monthlyAmount, patternStr].join('|')) refreshCalcPrepayInfo();
 }
 
 // 전체 선택/해제 토글
@@ -14083,6 +14027,12 @@ function fitCalcScheduleLastCol() {
   });
 }
 window.addEventListener('load', fitCalcResultCards);
+// 조정된 회차 여부: 계산 당시 기본 실제납입일과 다르면 true (회차·실제납입일 마젠타 표시용)
+function isPrepayRowAdjusted(index, item) {
+  const defaults = window.prepayDefaultDates || [];
+  return defaults.length > 0 && defaults[index] !== item.paymentDate;
+}
+
 function renderPrepayScheduleTable(schedule) {
   fitCalcResultCards();
   const container = document.getElementById('prepayScheduleContainer');
@@ -14113,9 +14063,9 @@ function renderPrepayScheduleTable(schedule) {
       <div style="display: flex; align-items: center; margin-bottom: 9px;">
         <div style="font-size: 14px; font-weight: 600; color: #000000;">📅 선납이연일정표</div>
       </div>
-      <div style="overflow-x: auto; border: 1px solid #E0E0E0; border-radius: 8px;">
+      <div style="overflow: visible; border: 1px solid #E0E0E0; border-radius: 8px;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed;">
-          <thead>
+          <thead style="position: sticky; top: -12px; z-index: 2;">
             <tr style="background-color: #F5F5F5; border-bottom: 2px solid #D4D4D4;">
               ${isEditing ? `<th style="padding: 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 600; width: 24px; line-height: 1.3;">
                 <input type="checkbox"
@@ -14173,10 +14123,10 @@ function renderPrepayScheduleTable(schedule) {
                  onchange="togglePrepayRow(${index})"
                  style="cursor: pointer; width: 18px; height: 18px; margin: 0; display: block; margin-left: auto; margin-right: auto;">
         </td>` : ''}
-        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 400; color: ${statusColor}; font-size: 14px;">${item.month}회</td>
+        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 400; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px;">${item.month}회</td>
         <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #000000; font-size: 14px; word-break: break-word; width: 80px;">${item.baseDate}</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${statusColor}; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${item.paymentDate}</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${statusColor}; font-size: 14px; font-weight: 500; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; word-break: break-word; width: 40px;">${statusText}</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${item.paymentDate}</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px; font-weight: 500; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; word-break: break-word; width: 40px;">${statusText}</td>
       </tr>
     `;
   });
@@ -14200,10 +14150,10 @@ function renderPrepayScheduleTable(schedule) {
     html += `
       <tr style="border-bottom: 1px solid #E0E0E0; background-color: #F5F5F5; height: 44px;">
         ${isEditing ? '<td style="padding: 0; text-align: center; border-right: 1px solid #E0E0E0;"></td>' : ''}
-        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 700; color: #E74C3C; font-size: 14px;">만기일</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #E74C3C; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${maturityDateStr}</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #FF00FF; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${adjustedMaturityStr}</td>
-        <td style="padding: 6px 0; text-align: center; color: #FF00FF; font-weight: 700; font-size: 14px; width: 40px;">${maturityDaysDiff}</td>
+        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 700; color: #FF0000; font-size: 14px; line-height: 1.1;">만기<br>일</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #000000; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${maturityDateStr}</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #FF0000; font-size: 14px; font-weight: 700; word-break: break-word; width: 80px;">${adjustedMaturityStr}</td>
+        <td style="padding: 6px 0; text-align: center; color: ${maturityDaysDiff < 0 ? '#007BFF' : '#FF00FF'}; font-weight: 700; font-size: 14px; width: 40px;">${maturityDaysDiff > 0 ? '+' + maturityDaysDiff : maturityDaysDiff}</td>
       </tr>
     `;
   }
@@ -15344,6 +15294,14 @@ function openRegPrepayCalcPage() {
   const cTerm = document.getElementById('prepayTermMonths');
   const cStart = document.getElementById('prepayStartDate');
   navigateTo('calc-prepay-page');
+  // 계산기 입력 칸(선납방식·월 납입금액·기간·가입일자)이 위에서 보이도록 항상 맨 위에서 시작
+  // (수정 화면에서 내려간 스크롤이 남아 있으면 입력 칸이 화면 위로 밀려 안 보임 → 전환 중 여러 시점에서 맨 위로 맞춤)
+  const _resetCalcTop = () => {
+    const pc = document.getElementById('pageContainer');
+    if (pc && document.getElementById('calc-prepay-page')?.classList.contains('active')) pc.scrollTop = 0;
+  };
+  _resetCalcTop();
+  [0, 60, 200, 400, 700, 1000, 1500].forEach(ms => setTimeout(_resetCalcTop, ms));
   window.prepayLinkMode = true; // 등록 화면에서 열린 연동 계산기
   // 페이지 진입 초기화 이후에 값을 넣어야 등록 페이지 값이 유지됩니다.
   if (cAmt && amt) cAmt.value = amt;
@@ -15356,6 +15314,17 @@ function openRegPrepayCalcPage() {
       btn.classList.toggle('active', btn.dataset.pattern === pType);
     });
   }
+  // 수정 모드: 저장된 일정(일정 조정 포함)을 계산기에 바로 표시 (계산 조건이 그대로일 때 계산하기도 같은 일정 유지)
+  window.prepayEditSaved = null;
+  window.prepayEditKey = '';
+  if (currentEditingProductId) {
+    const _prod = (JSON.parse(localStorage.getItem('products') || '[]')).find(p => String(p.id) === String(currentEditingProductId));
+    if (_prod && Array.isArray(_prod.prepaySchedule) && _prod.prepaySchedule.length) {
+      window.prepayEditSaved = _prod.prepaySchedule;
+      window.prepayEditKey = [cStart ? cStart.value : '', String(parseInt(cTerm ? cTerm.value : '') || 0), String(parseFloat(cAmt ? cAmt.value : '') || 0), window.selectedPrepayPattern || '6-1-5'].join('|');
+      generatePrepaySchedule();
+    }
+  }
 }
 
 // 메뉴에서 들어온 계산기는 연동 해제 상태 (등록 화면에서 열었을 때만 연동)
@@ -15366,28 +15335,110 @@ function resetPrepayLinkMode() {
 }
 
 // 계산기 일정 → 등록 화면 납입표 행(납입1·납입2·납입3)으로 요약
-function buildRegPrepayRows(schedule, pattern) {
-  const p = pattern[0] || 0, m = pattern[1] || 0;
-  const amtOf = it => Number(it.customAmount ?? it.amount) || 0;
-  const sum = arr => arr.reduce((a, it) => a + amtOf(it), 0);
-  const startEl = document.getElementById('startDate');
-  const g1 = schedule.slice(0, p);
-  const g2 = schedule.slice(p, p + m);
-  const g3 = schedule.slice(p + m);
-  return [
-    { name: '납입1', date: startEl ? startEl.value : '', count: p, amount: sum(g1) },
-    { name: '납입2', date: g2[0] ? g2[0].paymentDate : '', count: m || '', amount: m ? sum(g2) : '' },
-    { name: '납입3', date: g3[0] ? g3[0].paymentDate : '', count: g3.length, amount: sum(g3) }
+
+// 계산기 일정 → 납입 그룹 행 (실제납입일 기준, 납입 1·2·3… 동적). 조정된 회차가 속한 그룹은 마젠타
+function buildPrepayGroupRows(schedule) {
+  if (!Array.isArray(schedule) || schedule.length === 0) return [];
+  const defaults = window.prepayDefaultDates || [];
+  const pattern = window.currentPrepayPattern || [
+    Math.round(6 * (schedule.length / 12)),
+    Math.round(1 * (schedule.length / 12)),
+    Math.round(5 * (schedule.length / 12))
   ];
+  const p = pattern[0] || 0, m = pattern[1] || 0;
+  const byDate = {};
+  const groups = [];
+  schedule.forEach((item, index) => {
+    const key = item.paymentDate;
+    if (!byDate[key]) {
+      byDate[key] = { date: key, count: 0, amount: 0, firstIndex: index, changed: false };
+      groups.push(byDate[key]);
+    }
+    byDate[key].count += 1;
+    byDate[key].amount += Number(item.customAmount ?? item.amount) || 0;
+    if (defaults.length && defaults[index] !== item.paymentDate) byDate[key].changed = true;
+  });
+  groups.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const colorOf = (idx, changed) => changed ? '#FF00FF' : idx < p ? '#007BFF' : idx < p + m ? '#FF0000' : '#00A8A8';
+  return groups.map((g, i) => ({ name: '납입' + (i + 1), date: g.date, count: g.count, amount: g.amount, color: colorOf(g.firstIndex, g.changed) }));
+}
+
+function buildRegPrepayRows(schedule, pattern) {
+  return buildPrepayGroupRows(schedule);
+}
+
+// 등록 화면 납입표 카드: 입력 칸과 같은 가로 폭 (위치 계산 없이 흐름 그대로 유지)
+// 열 폭은 비율 배분이라 칸 밖으로 넘치지 않음
+function fitPrepayTableSection() {
+  const box = document.getElementById('prepayRowsContainer');
+  if (!box) return;
+  // 열 폭: 날짜 118px · 회분 48px · 금액 120px, 남는 폭은 칸 사이로 배분 (회분 칸은 넓히지 않음)
+  Array.from(box.children).forEach(l => { l.style.gridTemplateColumns = '30px 1.29fr 0.8fr 1.41fr'; l.style.justifyContent = ''; });
+}
+
+// 등록 화면 납입표: 저장된 행 수만큼 납입 N 행을 그림 (행 색상 = 행 데이터 색상)
+function renderRegPrepayRows() {
+  const box = document.getElementById('prepayRowsContainer');
+  if (!box) return;
+  const rows = (Array.isArray(window.regPrepayRows) && window.regPrepayRows.length)
+    ? window.regPrepayRows
+    : PREPAY_TABLE_ROWS.map((r, i) => ({ name: '납입' + (i + 1), date: '', count: '', amount: '', color: r.color }));
+  const grid = 'display: grid; grid-template-columns: 30px 1.29fr 0.8fr 1.41fr; align-items: center; gap: 4px;';
+  const dateBox = 'height: 40px; line-height: 28px; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; font-weight: 400; text-align: center; box-sizing: border-box; background-color: #E8E8E8; white-space: nowrap; overflow: hidden;';
+  const inputStyle = 'width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid #D4D4D4; border-radius: 4px; font-size: 13px; box-sizing: border-box;';
+  const head = `<div style="${grid} background-color: #F5F5F5; font-size: 13px; font-weight: 600; color: #000000; text-align: center; padding: 3px 4px;">
+              <div>구분</div>
+              <div style="text-align: center;">납입일자</div>
+              <div>납입<br>회분</div>
+              <div>납입금액</div>
+            </div>`;
+  box.innerHTML = head + rows.map((r, i) => {
+    const c = r.color || (PREPAY_TABLE_ROWS[i] ? PREPAY_TABLE_ROWS[i].color : '#00A8A8');
+    const hasDate = !!r.date;
+    return `
+            <div id="prepayRow_${i}" data-color="${c}" style="${grid} padding: 5.5px 4px; border-top: 1px solid #E0E0E0; color: ${c}; font-size: 13px;">
+              <div style="text-align: center; font-weight: 700; line-height: 1;">납입<br>${i + 1}</div>
+              <div style="min-width: 0;">
+                <div style="position: relative; height: 40px;">
+                  <div id="prepayDateText_${i}" data-color="${c}" style="${dateBox} color: ${hasDate ? c : 'rgba(0, 0, 0, 0.4)'};">${hasDate ? r.date : '선택하세요'}</div>
+                  <input type="hidden" id="prepayDate_${i}">
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
+                <input type="number" readonly id="prepayCount_${i}" min="0" value="${r.count ?? ''}" style="${inputStyle} color: ${c}; font-weight: 600; text-align: center;">
+              </div>
+              <div style="display: flex; align-items: center; gap: 2px; min-width: 0;">
+                <input type="text" inputmode="numeric" readonly id="prepayAmount_${i}" value="${formatPrepayAmountInput(r.amount)}" style="${inputStyle} color: ${c}; font-weight: 400; text-align: right;">
+              </div>
+            </div>`;
+  }).join('');
+  rows.forEach((r, i) => { const d = document.getElementById('prepayDate_' + i); if (d) d.value = r.date || ''; });
+  fitPrepayTableSection();
 }
 
 // 계산 결과를 등록 화면에 넣고 등록 화면으로 돌아감
+// 계산기 일정표의 이연만기일(빨간 만기일 · 아래 요약의 이연만기일)과 같은 규칙으로 계산
+function computeCalcDeferredDate(schedule) {
+  if (!Array.isArray(schedule) || schedule.length === 0) return '';
+  const first = schedule[0];
+  const origObj = addMonths(parseDate(first.baseDate), schedule.length);
+  const total = schedule.reduce((sum, it) => sum + (it.daysDiff || 0), 0);
+  const deferDays = total > 0 ? Math.ceil(total / Math.max(1, schedule.length)) : 0;
+  const shift = new Date(origObj.getFullYear(), origObj.getMonth(), origObj.getDate() + deferDays);
+  const last = parseDate(schedule[schedule.length - 1].paymentDate);
+  const afterLast = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+  return formatDate(afterLast > shift ? afterLast : shift);
+}
+
 function applyRegPrepayFromCalc(btn) {
   const pattern = window.currentPrepayPattern || [0, 0, 0];
   const rows = buildRegPrepayRows(window.prepaySchedule || [], pattern);
   const form = document.getElementById('productForm');
   const values = {};
   if (form) form.querySelectorAll('input, select, textarea').forEach(el => { if (el.id && !/^prepay(Count|Amount|Date)_\d/.test(el.id)) values[el.id] = el.value; });
+  // 이연만기일: 계산기 일정 조정 결과를 등록 화면 이연만기일 칸에 자동 반영
+  const deferStr = computeCalcDeferredDate(window.prepaySchedule || []);
+  if (deferStr) values.extendedMaturityDate = deferStr;
   window.regReturnState = { values, rows };
   navigateTo('add-product-page');
   restoreRegReturnState();
@@ -15467,10 +15518,44 @@ function cancelCalcEdit(btn) {
   closeCalcEditPopup();
 }
 
+// 계산하기 아래 선납이연 납입표를 수정 페이지 납입표와 같은 그룹·색상으로 다시 그림
+function refreshCalcPrepayInfo() {
+  const schedule = window.prepaySchedule;
+  const container = document.getElementById('prepayInfoContainer');
+  if (!schedule || schedule.length === 0 || !container) return;
+  const defaults = window.prepayDefaultDates || [];
+  const paymentPattern = window.currentPrepayPattern || [
+    Math.round(6 * (schedule.length / 12)),
+    Math.round(1 * (schedule.length / 12)),
+    Math.round(5 * (schedule.length / 12))
+  ];
+  const prepayDuration = paymentPattern[0];
+  const middleMonths = paymentPattern[1];
+  const byDate = {};
+  const groups = [];
+  schedule.forEach((item, index) => {
+    const key = item.paymentDate;
+    if (!byDate[key]) {
+      byDate[key] = { date: key, count: 0, amount: 0, firstIndex: index, changed: false };
+      groups.push(byDate[key]);
+    }
+    byDate[key].count += 1;
+    byDate[key].amount += Number(item.amount) || 0;
+    if (defaults.length && defaults[index] !== item.paymentDate) byDate[key].changed = true;
+  });
+  groups.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const colorOf = (idx, changed) => changed ? '#FF00FF' : idx < prepayDuration ? '#007BFF' : idx < prepayDuration + middleMonths ? '#FF0000' : '#00A8A8';
+  const viewGroups = groups.map((g, i) => ({ name: '납입<br>' + (i + 1), date: g.date, count: g.count, amount: g.amount, color: colorOf(g.firstIndex, g.changed) }));
+  container.innerHTML = buildPrepayTableHTML({ type: '적금', paymentMethod: '선납이연', prepayTable: [] }, { center: true, groups: viewGroups });
+  const table = container.querySelector('table');
+  if (table) fitPrepayTableColumns(table);
+}
+
 // 하단 적용: 수정 내용을 반영하고 닫은 뒤 적용 메시지를 누른 버튼 위에 띄웁니다.
 function applyCalcEdit(btn) {
-  // 수정 내용을 계산하기 아래 일정표에도 반영
+  // 수정 내용을 계산하기 아래 일정표와 납입표에도 반영
   if (window.prepaySchedule) renderPrepayScheduleTable(window.prepaySchedule);
+  refreshCalcPrepayInfo();
   // 버튼이 숨겨지기 전에 메시지 위치를 잡아야 버튼 바로 위에 뜹니다.
   showNotification('✓ 저장되었습니다', 2000, 'apply', btn);
   closeCalcEditPopup();
@@ -15662,10 +15747,10 @@ function renderCalcEditPopup() {
         <td style="padding: 0; text-align: center; border-right: 1px solid #E0E0E0;">
           <input type="checkbox" ${item.isChecked ? 'checked' : ''} onchange="calcEditToggleRow(${index})" style="cursor: pointer; width: 16px; height: 16px; margin: 0; display: block; margin-left: auto; margin-right: auto;">
         </td>
-        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 400; color: ${statusColor}; font-size: 14px; white-space: nowrap;">${item.month}회</td>
+        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 400; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px; white-space: nowrap;">${item.month}회</td>
         <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #000000; font-size: 14px; white-space: nowrap;">${item.baseDate}</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${statusColor}; font-size: 14px; font-weight: 700; white-space: nowrap;">${item.paymentDate}</td>
-        <td style="padding: 6px 0; text-align: center; color: ${statusColor}; font-size: 14px; font-weight: 500; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;">${statusText}</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px; font-weight: 700; white-space: nowrap;">${item.paymentDate}</td>
+        <td style="padding: 6px 0; text-align: center; color: ${isPrepayRowAdjusted(index, item) ? '#FF00FF' : statusColor}; font-size: 14px; font-weight: 500; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;">${statusText}</td>
       </tr>`;
   });
 
@@ -15683,16 +15768,16 @@ function renderCalcEditPopup() {
   rowsHTML += `
       <tr style="border-bottom: 1px solid #E0E0E0; background-color: #F5F5F5; height: 44px;">
         <td style="padding: 0; border-right: 1px solid #E0E0E0;"></td>
-        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 700; color: #E74C3C; font-size: 14px; line-height: 1.1;">만기<br>일</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #E74C3C; font-size: 14px; font-weight: 700;">${maturityStr}</td>
-        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #FF00FF; font-size: 14px; font-weight: 700;">${adjustedMaturityStr}</td>
-        <td style="padding: 6px 0; text-align: center; color: #FF00FF; font-size: 14px; font-weight: 700;">${totalDaysDiff}</td>
+        <td style="padding: 4px 0; text-align: center; border-right: 1px solid #E0E0E0; font-weight: 700; color: #FF0000; font-size: 14px; line-height: 1.1;">만기<br>일</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #000000; font-size: 14px; font-weight: 700;">${maturityStr}</td>
+        <td style="padding: 6px 0; text-align: center; border-right: 1px solid #E0E0E0; color: #FF0000; font-size: 14px; font-weight: 700;">${adjustedMaturityStr}</td>
+        <td style="padding: 6px 0; text-align: center; color: ${totalDaysDiff < 0 ? '#007BFF' : '#FF00FF'}; font-size: 14px; font-weight: 700;">${totalDaysDiff > 0 ? '+' + totalDaysDiff : totalDaysDiff}</td>
       </tr>`;
 
   const scheduleHTML = `
-    <div style="overflow-x: auto; margin: 16px -7px 0 -7px; border: 1px solid #E0E0E0; border-radius: 8px;">
+    <div style="overflow: visible; margin: 16px -7px 0 -7px; border: 1px solid #E0E0E0; border-radius: 8px;">
       <table style="width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed;">
-        <thead>
+        <thead style="position: sticky; top: -1px; z-index: 2;">
           <tr style="background-color: #F5F5F5; border-bottom: 2px solid #D4D4D4;">
             <th style="padding: 0; text-align: center; border-right: 1px solid #E0E0E0; width: 7.81%;">
               <input type="checkbox" id="calc_edit_check_all" ${allChecked ? 'checked' : ''} onchange="calcEditToggleAll(this.checked)" style="cursor: pointer; width: 16px; height: 16px; margin: 0; display: block; margin-left: auto; margin-right: auto;">
@@ -15744,8 +15829,8 @@ function renderCalcEditPopup() {
         <tr style="border-bottom: 1px solid #E0E0E0; height: 38px;">
           <td style="${labelStyle} width: 20%;">원<br>만기일</td>
           <td style="${dateStyle} width: 40%; color: #000000;">${maturityStr}<br>${maturityWeek}</td>
-          <td style="${labelStyle} width: 20%;">선납<br>일수</td>
-          <td style="${valueLastStyle} width: 20%; color: #007BFF; font-weight: 700;">${prepayDaysStr}</td>
+          <td style="${labelStyle} width: 20%;">선납<br>이연</td>
+          <td style="${valueLastStyle} width: 20%; color: ${prepayNet < 0 ? '#007BFF' : '#FF00FF'}; font-weight: 700;">${prepayDaysStr}</td>
         </tr>
         <tr style="height: 38px;">
           <td style="${labelStyle} width: 20%;">이연<br>만기일</td>
@@ -17293,14 +17378,12 @@ function saveProduct() {
   // 선납이연 납입표: 위에서 아래 순서로 빈 칸을 찾아 안내하고 저장을 막음 (납입 1 날짜는 가입일자 자동 표시)
   if (productData.paymentMethod === '선납이연') {
     const prepayChecks = [];
-    [0, 1, 2].forEach(i => {
-      const rowEl = document.getElementById('prepayRow_' + i);
-      if (!rowEl || rowEl.style.display === 'none') return; // 1-11 등 숨김 행 제외
+    for (let i = 0; document.getElementById('prepayCount_' + i); i++) {
       const n = i + 1;
       if (i > 0) prepayChecks.push({ id: 'prepayDate_' + i, msg: `납입 ${n} 납입일자를 입력하세요` });
       prepayChecks.push({ id: 'prepayCount_' + i, msg: `납입 ${n} 회분을 입력하세요` });
       prepayChecks.push({ id: 'prepayAmount_' + i, msg: `납입 ${n} 납입금액을 입력하세요` });
-    });
+    }
     for (const c of prepayChecks) {
       const el = document.getElementById(c.id);
       if (!el || String(el.value || '').trim() === '') {
@@ -17577,6 +17660,7 @@ function calculateMaturityDate() {
     const paymentPeriodInput = document.getElementById('paymentPeriod');
     const maturityDateInput = document.getElementById('maturityDate');
     const extendedMaturityDateInput = document.getElementById('extendedMaturityDate');
+    const _prevMaturityVal = maturityDateInput ? maturityDateInput.value : '';
 
     console.log('필드 찾음:', {
       startDateInput: !!startDateInput,
@@ -17688,7 +17772,8 @@ function calculateMaturityDate() {
     // ================================================
     // 이연만기일도 원만기일과 동일하게 자동입력
     // ================================================
-    if (extendedMaturityDateInput) {
+    // 이연만기일이 비어 있거나 기존 원만기일과 같을 때만 원만기일로 맞춤 (사용자가 정한 이연만기일은 유지)
+    if (extendedMaturityDateInput && (!extendedMaturityDateInput.value || extendedMaturityDateInput.value === _prevMaturityVal)) {
       try {
         // 방법 1: Flatpickr 인스턴스가 있으면 사용
         if (extendedMaturityDateInput._flatpickr) {
@@ -17903,10 +17988,16 @@ function calculateDelayedMaturityDate() {
     }
 
     // 이연만기일 = 원만기일과 동일하게 설정
+    // 단, 이연만기일이 이미 사용자가 정한 날짜(원만기일과 다른 값)이면 그대로 유지 (계산기 반영값, 저장된 값)
     const year = maturityDate.getFullYear();
     const month = String(maturityDate.getMonth() + 1).padStart(2, '0');
     const day = String(maturityDate.getDate()).padStart(2, '0');
-    extendedMaturityInput.value = `${year}-${month}-${day}`;
+    const newMaturityStr = `${year}-${month}-${day}`;
+    const linkedPrev = extendedMaturityInput.dataset.linkedMaturity || '';
+    if (!extendedMaturityInput.value || extendedMaturityInput.value === linkedPrev) {
+      extendedMaturityInput.value = newMaturityStr;
+    }
+    extendedMaturityInput.dataset.linkedMaturity = newMaturityStr;
   } catch (error) {
     console.error('이연만기일 계산 오류:', error);
   }
@@ -18233,7 +18324,10 @@ function populateFormFieldsFromProduct(product) {
   });
 
   // 선납이연 납입표 값 복원 (편집 모드)
-  setPrepayTableValues(product.prepayTable || null);
+  // 수정 화면 납입표: 저장된 일정(일정 조정 결과 포함)이 있으면 그 일정으로 납입 행을 만든다 (저장된 납입표 행이 원래 값으로 남아 있던 경우 방지)
+  const _schedRows = (product.paymentMethod === '선납이연' && Array.isArray(product.prepaySchedule) && product.prepaySchedule.length)
+    ? buildRegPrepayRows(product.prepaySchedule, null) : null;
+  setPrepayTableValues((_schedRows && _schedRows.length) ? _schedRows : (product.prepayTable || null));
 
   // ================================================
   // 예금 상품의 특별 처리: 저장된 데이터를 올바른 필드에 할당
@@ -22826,17 +22920,19 @@ function formatPrepayAmountInput(v) {
 }
 
 // 선납이연 납입표: 금액 = 월 납입액 × 회수 (자동 계산, 직접 수정한 칸은 유지)
+
 function syncPrepayAmounts() {
   const monthly = parseFloat(document.getElementById('subscriptionAmount')?.value || '');
-  PREPAY_TABLE_ROWS.forEach((r, i) => {
+  for (let i = 0; document.getElementById('prepayCount_' + i); i++) {
     const amtEl = document.getElementById('prepayAmount_' + i);
     const cntEl = document.getElementById('prepayCount_' + i);
-    if (!amtEl || !cntEl) return;
-    if (amtEl.dataset.manual === '1') return;
+    if (!amtEl || !cntEl) break;
+    if (amtEl.dataset.manual === '1') continue;
     const cnt = parseFloat(cntEl.value || '');
     amtEl.value = (!isNaN(monthly) && !isNaN(cnt)) ? Math.round(monthly * cnt).toLocaleString('ko-KR') : '';
-  });
+  }
 }
+
 
 function bindPrepayAutoAmount() {
   const monthlyEl = document.getElementById('subscriptionAmount');
@@ -22844,7 +22940,7 @@ function bindPrepayAutoAmount() {
     monthlyEl._prepayBound = true;
     monthlyEl.addEventListener('input', syncPrepayAmounts);
   }
-  [0, 1, 2].forEach(i => {
+  for (let i = 0; document.getElementById('prepayCount_' + i); i++) {
     const cntEl = document.getElementById('prepayCount_' + i);
     const amtEl = document.getElementById('prepayAmount_' + i);
     if (cntEl && !cntEl._prepayBound) {
@@ -22855,8 +22951,9 @@ function bindPrepayAutoAmount() {
       amtEl._prepayBound = true;
       amtEl.addEventListener('input', e => { if (e.isTrusted) { amtEl.value = formatPrepayAmountInput(amtEl.value); amtEl.dataset.manual = amtEl.value === '' ? '' : '1'; } });
     }
-  });
+  }
 }
+
 
 function updatePrepayTableVisibility() {
   const section = document.getElementById('prepayTableSection');
@@ -22867,11 +22964,7 @@ function updatePrepayTableVisibility() {
   const show = productType === '적금' && paymentMethod === '선납이연' && prepaymentType !== '';
   section.style.display = show ? 'block' : 'none';
   if (!show) return;
-
-  // 1-11 방식 선택 시 납입3 행 숨김
-  const row2 = document.getElementById('prepayRow_2');
-  if (row2) row2.style.display = prepaymentType === '1-11' ? 'none' : 'grid';
-
+  fitPrepayTableSection();
 
   // 납입2·납입3 날짜: 네이티브 날짜 선택창 사용 (계산기와 동일, flatpickr 미사용)
   ['prepayDate_1', 'prepayDate_2'].forEach(id => {
@@ -22881,22 +22974,21 @@ function updatePrepayTableVisibility() {
 
   bindPrepayAutoAmount();
   syncPrepayAmounts();
-
 }
 
 // 등록 페이지: 입력값 읽기 (저장용)
+
 function getPrepayTableValues() {
-  const prepaymentType = document.getElementById('prepaymentType')?.value || '';
   const rows = [];
-  PREPAY_TABLE_ROWS.forEach((r, i) => {
-    if (i === 2 && prepaymentType === '1-11') return;
+  for (let i = 0; document.getElementById('prepayCount_' + i); i++) {
     rows.push({
-      name: r.key,
+      name: '납입' + (i + 1),
       date: (document.getElementById('prepayDate_' + i)?.value || ''),
       count: document.getElementById('prepayCount_' + i)?.value || '',
-      amount: (document.getElementById('prepayAmount_' + i)?.value || '').replace(/,/g, '')
+      amount: (document.getElementById('prepayAmount_' + i)?.value || '').replace(/,/g, ''),
+      color: document.getElementById('prepayRow_' + i)?.dataset.color || ''
     });
-  });
+  }
   return rows;
 }
 
@@ -22908,36 +23000,35 @@ function openRegDatePicker(el) {
 }
 
 // 등록 페이지: 납입2·납입3 날짜 표시 글자 동기화 (날짜 미선택 시 '선택하세요')
+
 function syncPrepayDateText(i) {
   const inp = document.getElementById('prepayDate_' + i);
   const txt = document.getElementById('prepayDateText_' + i);
   if (!inp || !txt) return;
   txt.textContent = inp.value || '';
-  txt.style.color = inp.value ? '#000000' : 'rgba(0, 0, 0, 0.4)';
+  txt.style.color = inp.value ? (txt.dataset.color || '#000000') : 'rgba(0, 0, 0, 0.4)';
 }
 
 // 등록 페이지: 저장된 값 채우기 (편집 모드)
+
 function setPrepayTableValues(rows) {
-  const list = Array.isArray(rows) ? rows : [];
-  PREPAY_TABLE_ROWS.forEach((r, i) => {
-    const saved = list.find(x => x.name === r.key) || {};
-    const countEl = document.getElementById('prepayCount_' + i);
-    const amountEl = document.getElementById('prepayAmount_' + i);
-    if (countEl) countEl.value = saved.count ?? '';
-    if (amountEl) amountEl.value = formatPrepayAmountInput(saved.amount ?? '');
-    {
-      const dateEl = document.getElementById('prepayDate_' + i);
-      if (dateEl) { dateEl.value = saved.date || ''; syncPrepayDateText(i); }
-    }
-  });
+  const list = (Array.isArray(rows) ? rows : [])
+    .filter(x => x && x.name)
+    // 1-11 등 구형 데이터의 빈 납입3 행은 표시하지 않음
+    .filter(x => !(x.name === '납입3' && !(parseInt(x.count) > 0)));
+  window.regPrepayRows = list.map((x, i) => ({
+    name: '납입' + (i + 1),
+    date: x.date || '',
+    count: x.count ?? '',
+    amount: x.amount ?? '',
+    color: x.color || (PREPAY_TABLE_ROWS[i] ? PREPAY_TABLE_ROWS[i].color : '#00A8A8')
+  }));
+  renderRegPrepayRows();
   updatePrepayTableVisibility();
   // 저장된 금액은 자동 계산(syncPrepayAmounts) 이후에 최종 반영
-  PREPAY_TABLE_ROWS.forEach((r, i) => {
-    const saved = list.find(x => x.name === r.key);
+  window.regPrepayRows.forEach((r, i) => {
     const amountEl = document.getElementById('prepayAmount_' + i);
-    if (amountEl && saved && saved.amount !== undefined && saved.amount !== '') {
-      amountEl.value = formatPrepayAmountInput(saved.amount);
-    }
+    if (amountEl && r.amount !== undefined && r.amount !== '') amountEl.value = formatPrepayAmountInput(r.amount);
   });
 }
 
@@ -22999,20 +23090,19 @@ function buildPrepayTableHTML(product, opts = {}) {
   const saved = Array.isArray(product.prepayTable) ? product.prepayTable : [];
   const cellStyle = 'padding: 3px 2px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; border-top: 1px solid #E0E0E0;';
   const headStyle = 'padding: 3px 2px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-gray-dark); background-color: #EEEEEE;';
-  const rowsHTML = PREPAY_TABLE_ROWS
-    // 계산기: 회수가 0인 납입3 행(1-11 등)은 아예 만들지 않음 (납입 3 행 없음)
-    .filter(r => !(C && r.key === '납입3' && !(parseInt((saved.find(x => x.name === r.key) || {}).count) > 0)))
-    .map(r => {
-      const d = saved.find(x => x.name === r.key) || {};
-      // 납입3 회수가 0(1-11 등)이면 날짜·회수는 비우고 금액만 0으로 표시
-      const zeroRow = r.key === '납입3' && !(parseInt(d.count) > 0);
-      const date = zeroRow ? '' : (r.key === '납입1' ? (d.date || product.startDate || '') : (d.date || ''));
+  // 납입 행: 저장된 납입표 그대로 (납입 1·2·3… 동적, 행별 색상)
+  const rowsHTML = saved.map((d, i) => {
+      // 납입3 회수가 0(1-11 등 구형 데이터)이면 날짜·회수는 비우고 금액만 0으로 표시
+      const zeroRow = d.name === '납입3' && !(parseInt(d.count) > 0);
+      if (C && zeroRow) return ''; // 계산기: 회수 0인 행은 만들지 않음
+      const color = d.color || (PREPAY_TABLE_ROWS[i] ? PREPAY_TABLE_ROWS[i].color : '#00A8A8');
+      const date = i === 0 ? (d.date || product.startDate || '') : (d.date || '');
       return `
-        <tr style="color: ${r.color};">
-          <td style="${cellStyle} font-weight: 700; color: ${r.color}; text-align: center;">납입<br>${PREPAY_TABLE_ROWS.indexOf(r) + 1}</td>
-          <td class="prepay-date" style="${cellStyle} color: ${r.color}; white-space: nowrap; text-align: left;">${String(date).replace(/\./g, '-')}</td>
-          <td class="prepay-count" style="${cellStyle} color: ${r.color}; white-space: nowrap; text-align: right;">${zeroRow ? '' : formatPrepayCount(d.count)}</td>
-          <td class="amt" style="${cellStyle} padding-right: ${C ? '5px' : '5px'}; color: ${r.color}; white-space: nowrap; text-align: right${r.key === '납입2' ? ' !important' : ''}; font-size: 13px;">${zeroRow ? '' : formatPrepayAmount(d.amount)}</td>
+        <tr style="color: ${color};">
+          <td style="${cellStyle} font-weight: 700; color: ${color}; text-align: center;">납입<br>${i + 1}</td>
+          <td class="prepay-date" style="${cellStyle} color: ${color}; white-space: nowrap; text-align: left;">${zeroRow ? '' : String(date).replace(/\./g, '-')}</td>
+          <td class="prepay-count" style="${cellStyle} color: ${color}; white-space: nowrap; text-align: right;">${zeroRow ? '' : formatPrepayCount(d.count)}</td>
+          <td class="amt" style="${cellStyle} padding-right: 5px; color: ${color}; white-space: nowrap; text-align: right; font-size: 13px;">${zeroRow ? '' : formatPrepayAmount(d.amount)}</td>
         </tr>`;
     }).join('');
   return `
@@ -23029,7 +23119,13 @@ function buildPrepayTableHTML(product, opts = {}) {
             <th style="${headStyle} width: 37%; white-space: nowrap;">납입금액</th>
           </tr>
         </thead>
-        <tbody>${rowsHTML}</tbody>
+        <tbody>${opts.groups ? opts.groups.map(g => `
+        <tr style="color: ${g.color};">
+          <td style="${cellStyle} font-weight: 700; color: ${g.color}; text-align: center;">${g.name}</td>
+          <td class="prepay-date" style="${cellStyle} color: ${g.color}; white-space: nowrap; text-align: left;">${g.date}</td>
+          <td class="prepay-count" style="${cellStyle} color: ${g.color}; white-space: nowrap; text-align: right;">${formatPrepayCount(g.count)}</td>
+          <td class="amt" style="${cellStyle} padding-right: 5px; color: ${g.color}; white-space: nowrap; text-align: right; font-size: 13px;">${formatPrepayAmount(g.amount)}</td>
+        </tr>`).join('') : rowsHTML}</tbody>
       </table>
     </div>`;
 }
@@ -27248,7 +27344,7 @@ function kkulGeneratePaymentDateCards(product, today, hideExpiredSchedule) {
       });
       const totalNo = parseInt(product.paymentCycle) || cumulativeNo;
       const prepayCards = numberedRows
-        .filter(r => r && r.date && !(hideThirdRow && r.name === '납입3'))
+        .filter(r => r && r.date && !(hideThirdRow && r.name === '납입3' && !(parseInt(r.count) > 0)))
         .map(r => {
           const d = new Date(String(r.date).replace(/\./g, '-'));
           d.setHours(0, 0, 0, 0);
