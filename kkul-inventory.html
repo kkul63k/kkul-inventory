@@ -28851,6 +28851,7 @@ try { memoMigrate(); } catch (e) { }
     var c = window.kkulSupabase;
     if (!c) return Promise.reject(new Error('연결이 준비되지 않았습니다.'));
     return getUser(c).then(function (user) {
+      window.kkulCurrentUid = user.id;
       return c.from('app_data').select('payload').eq('user_id', user.id).maybeSingle();
     }).then(function (res) {
       if (res.error) throw res.error;
@@ -28906,32 +28907,53 @@ try { memoMigrate(); } catch (e) { }
     origRemove.call(this, k);
     if (this === localStorage && !EXCLUDE.test(k)) scheduleSave();
   };
-  function alreadyApplied() {
-    try { return sessionStorage.getItem('kkulCloudApplied') === '1'; } catch (e) { return false; }
+  function alreadyApplied(uid) {
+    try { return !!uid && sessionStorage.getItem('kkulCloudApplied') === uid; } catch (e) { return false; }
   }
   window.kkulSyncStop = function () {
     started = false;
     clearTimeout(timer);
   };
+  var LAST_UID_KEY = 'sb-kkul-last-uid';
+  function rememberUid(uid) {
+    if (!uid) return;
+    try { localStorage.setItem(LAST_UID_KEY, uid); } catch (e) {}
+  }
+  function clearLocalData() {
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!EXCLUDE.test(k)) keys.push(k);
+    }
+    keys.forEach(function (k) { origRemove.call(localStorage, k); });
+  }
   window.kkulStartSync = function () {
     if (started) return;
     started = true;
     window.kkulCloudLoad().then(function (payload) {
+      var uid = window.kkulCurrentUid || '';
+      var lastUid = '';
+      try { lastUid = localStorage.getItem(LAST_UID_KEY) || ''; } catch (e) {}
+      var otherAccountHere = !!(lastUid && uid && lastUid !== uid);
       if (payload && Object.keys(payload).length) {
-        if (alreadyApplied()) return;
+        if (alreadyApplied(uid)) { rememberUid(uid); return; }
         var same = JSON.stringify(payload) === JSON.stringify(snapshot());
-        if (same) return;
-        var keys = [];
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (!EXCLUDE.test(k)) keys.push(k);
-        }
-        keys.forEach(function (k) { origRemove.call(localStorage, k); });
+        if (same) { rememberUid(uid); return; }
+        clearLocalData();
         Object.keys(payload).forEach(function (k) { origSet.call(localStorage, k, payload[k]); });
-        try { sessionStorage.setItem('kkulCloudApplied', '1'); } catch (e) {}
+        rememberUid(uid);
+        try { sessionStorage.setItem('kkulCloudApplied', uid); } catch (e) {}
         location.reload();
         return;
       }
+      if (otherAccountHere) {
+        // 이 기기의 데이터는 이전 계정의 것이므로 새 계정에 올리지 않고 비운 뒤 새로 시작합니다.
+        // 이전 계정의 데이터는 클라우드에 그대로 남아 있습니다.
+        clearLocalData();
+        rememberUid(uid);
+        return window.kkulCloudSave({}).then(function () { location.reload(); });
+      }
+      rememberUid(uid);
       return window.kkulCloudSave(snapshot());
     }).catch(function (e) {
       started = false;
