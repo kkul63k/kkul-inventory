@@ -2378,7 +2378,14 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
     }
   });
 </script>
-<style>.dp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20000;display:flex;align-items:center;justify-content:center;}.dp-box{width:min(88vw,340px);background:#FFFFFF;color:#222222;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.25);}.dp-band{background:#3B8579;color:#FFFFFF;height:84px;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;}.dp-yr{display:inline-block;align-self:flex-start;font-size:20px;font-weight:700;opacity:.95;cursor:pointer;padding:2px 6px;margin-left:-6px;border-radius:6px;}.dp-yr:active{background:rgba(255,255,255,.15);}.dp-big{font-size:20px;font-weight:700;line-height:1.2;margin-top:2px;}.dp-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px;}.dp-nav button{background:none;border:none;font-size:32px;font-weight:700;line-height:1;color:#222222;width:48px;height:48px;cursor:pointer;border-radius:50%;}.dp-nav button:active{background:rgba(59,133,121,.12);}.dp-ym{font-size:15px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px;}.dp-ym:active{background:rgba(59,133,121,.12);}.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:36px;row-gap:4px;padding:6px 10px 10px;text-align:center;}.dp-wk{font-size:12px;color:#888888;padding:4px 0;}.dp-d{width:36px;height:36px;margin:0 auto;border:none;border-radius:50%;background:none;color:#222222;font-size:14px;cursor:pointer;padding:0;}.dp-d.dp-today{color:#3B8579;font-weight:700;}.dp-d.dp-sel{background:#3B8579;color:#FFFFFF;font-weight:700;}.dp-years{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;}.dp-years button{display:block;width:100%;height:44px;border:none;background:none;color:#999999;font-size:18px;cursor:pointer;scroll-snap-align:center;}.dp-years button.dp-cur{color:#3B8579;font-weight:700;font-size:22px;}.dp-foot{display:flex;justify-content:flex-end;gap:4px;padding:6px 10px 12px;}.dp-foot button{border:none;background:none;color:#3B8579;font-size:15px;font-weight:700;padding:10px 14px;cursor:pointer;border-radius:8px;}.dp-foot button:active{background:rgba(59,133,121,.12);}:root[data-theme="dark"] .dp-box{background:#252525;color:#E0E0E0;}:root[data-theme="dark"] .dp-nav button{color:#E0E0E0;}:root[data-theme="dark"] .dp-d{color:#E0E0E0;}:root[data-theme="dark"] .dp-years button{color:#777777;}:root[data-theme="dark"] .dp-years button.dp-cur{color:#3B8579;}</style></head>
+<style>.dp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20000;display:flex;align-items:center;justify-content:center;}.dp-box{width:min(88vw,340px);background:#FFFFFF;color:#222222;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.25);}.dp-band{background:#3B8579;color:#FFFFFF;height:84px;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;}.dp-yr{display:inline-block;align-self:flex-start;font-size:20px;font-weight:700;opacity:.95;cursor:pointer;padding:2px 6px;margin-left:-6px;border-radius:6px;}.dp-yr:active{background:rgba(255,255,255,.15);}.dp-big{font-size:20px;font-weight:700;line-height:1.2;margin-top:2px;}.dp-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px;}.dp-nav button{background:none;border:none;font-size:32px;font-weight:700;line-height:1;color:#222222;width:48px;height:48px;cursor:pointer;border-radius:50%;}.dp-nav button:active{background:rgba(59,133,121,.12);}.dp-ym{font-size:15px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px;}.dp-ym:active{background:rgba(59,133,121,.12);}.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:36px;row-gap:4px;padding:6px 10px 10px;text-align:center;}.dp-wk{font-size:12px;color:#888888;padding:4px 0;}.dp-d{width:36px;height:36px;margin:0 auto;border:none;border-radius:50%;background:none;color:#222222;font-size:14px;cursor:pointer;padding:0;}.dp-d.dp-today{color:#3B8579;font-weight:700;}.dp-d.dp-sel{background:#3B8579;color:#FFFFFF;font-weight:700;}.dp-years{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;}.dp-years button{display:block;width:100%;height:44px;border:none;background:none;color:#999999;font-size:18px;cursor:pointer;scroll-snap-align:center;}.dp-years button.dp-cur{color:#3B8579;font-weight:700;font-size:22px;}.dp-foot{display:flex;justify-content:flex-end;gap:4px;padding:6px 10px 12px;}.dp-foot button{border:none;background:none;color:#3B8579;font-size:15px;font-weight:700;padding:10px 14px;cursor:pointer;border-radius:8px;}.dp-foot button:active{background:rgba(59,133,121,.12);}:root[data-theme="dark"] .dp-box{background:#252525;color:#E0E0E0;}:root[data-theme="dark"] .dp-nav button{color:#E0E0E0;}:root[data-theme="dark"] .dp-d{color:#E0E0E0;}:root[data-theme="dark"] .dp-years button{color:#777777;}:root[data-theme="dark"] .dp-years button.dp-cur{color:#3B8579;}</style><style>
+/* 카드 관련 화면은 본인(관리자)에게만 보임 */
+#card2Content { display: none; }
+body.kkul-admin #card2Content { display: block; }
+/* 입력 필드 라벨(앞부분): 회색, 13px, 굵기 400, 필드와 간격 1.5px. 뒤의 괄호·단위 등 별도 지정 글자(인라인 스타일)는 그대로 */
+.form-label { font-size: 13px !important; font-weight: 400 !important; color: #555555 !important; margin-bottom: 1.5px !important; }
+</style>
+</head>
 <body onload="initializeRateCalculator();">
   <style>#kkulLoginEmail:focus, #kkulOtpCode:focus { outline: none; border-color: #FF8A00 !important; }</style>
   <!-- 로그인 입력창: 로그인 전에만 보입니다 -->
@@ -10712,6 +10719,8 @@ function kkulApplyPendingScroll() {
 }
 
 function navigateTo(pageId) {
+  // 카드 관련 화면은 본인(관리자) 외에는 열 수 없음
+  if (['card-usage-page', 'card-registration-page', 'card-detail-page', 'card-field-settings-page'].indexOf(pageId) >= 0 && !window.kkulIsAdmin) return;
   console.log('🔀 navigateTo() 호출 - pageId:', pageId, 'currentPage:', currentPage, 'isMenuOpen:', isMenuOpen);
   console.log('  이전 pageHistory:', JSON.stringify(pageHistory));
 
@@ -11803,7 +11812,8 @@ function renderMainMenu() {
   console.log('renderMainMenu() 실행 - 메뉴 구조:', menuStructure.map(m => ({id: m.id, label: m.label})));
 
   menuStructure.forEach(menu => {
-    if (menu.id === 'account-management' && !window.kkulIsAdmin) return;
+    // 본인(관리자)만 보이는 메뉴: 계정관리, 카드관리 (다른 사람에게는 숨김)
+    if ((menu.id === 'account-management' || menu.id === 'card-management') && !window.kkulIsAdmin) return;
     const hasSubmenu = menu.submenu && menu.submenu.length > 0;
 
     const menuEl = document.createElement('div');
@@ -29011,6 +29021,7 @@ try { memoMigrate(); } catch (e) { }
     if (window.kkulSyncStop) window.kkulSyncStop();
     closeAccountPage();
     window.kkulIsAdmin = false;
+    document.body.classList.remove('kkul-admin');
     if (typeof renderMenu === 'function') renderMenu();
     loggingOut = true;
     function done() {
@@ -29078,8 +29089,13 @@ try { memoMigrate(); } catch (e) { }
     client.rpc('kkul_admin_list').then(function (res) {
       accountList.textContent = '';
       if (res.error) { accountList.textContent = '목록을 불러오지 못했습니다.'; return; }
+      var me = window.kkulCurrentUid || '';
       var rows = (res.data || []).slice().sort(function (a, b) {
-        // 최근 로그인한 순서로 위에 (로그인 기록이 없는 계정은 맨 아래)
+        // 본인 카드는 항상 맨 위 고정
+        var am = a.user_id === me ? 1 : 0;
+        var bm = b.user_id === me ? 1 : 0;
+        if (am !== bm) return bm - am;
+        // 나머지는 최근 로그인한 순서로 위에 (로그인 기록이 없는 계정은 맨 아래)
         var ta = a.last_sign_in_at ? new Date(a.last_sign_in_at).getTime() : -1;
         var tb = b.last_sign_in_at ? new Date(b.last_sign_in_at).getTime() : -1;
         return tb - ta;
@@ -29138,6 +29154,7 @@ try { memoMigrate(); } catch (e) { }
         g1.style.marginTop = '12px';
         var l1 = document.createElement('label');
         l1.className = 'form-label';
+        l1.style.cssText = 'font-size: 13px; color: #555555; margin-bottom: 1.5px;';
         l1.textContent = '이름';
         var nameIn = document.createElement('input');
         nameIn.type = 'text';
@@ -29155,6 +29172,7 @@ try { memoMigrate(); } catch (e) { }
         g2.className = 'form-group';
         var l2 = document.createElement('label');
         l2.className = 'form-label';
+        l2.style.cssText = 'font-size: 13px; color: #555555; margin-bottom: 1.5px;';
         l2.textContent = '메모';
         var memoIn = document.createElement('input');
         memoIn.type = 'text';
@@ -29221,9 +29239,11 @@ try { memoMigrate(); } catch (e) { }
   function checkAdmin() {
     client.rpc('kkul_is_admin').then(function (res) {
       window.kkulIsAdmin = !res.error && res.data === true;
+      document.body.classList.toggle('kkul-admin', window.kkulIsAdmin);
       if (typeof renderMenu === 'function') renderMenu();
     }).catch(function () {
       window.kkulIsAdmin = false;
+      document.body.classList.remove('kkul-admin');
       if (typeof renderMenu === 'function') renderMenu();
     });
   }
