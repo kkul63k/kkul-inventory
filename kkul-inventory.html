@@ -29129,7 +29129,7 @@ try { memoMigrate(); } catch (e) { }
         card.appendChild(top);
 
         var dt = document.createElement('div');
-        dt.style.cssText = 'margin-top: 4px; font-size: 14px; color: #666666;';
+        dt.style.cssText = 'margin-top: 4px; font-size: 13px; color: #666666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;';
         dt.textContent = '마지막 로그인: ' + formatLoginDate(r.last_sign_in_at);
         card.appendChild(dt);
 
