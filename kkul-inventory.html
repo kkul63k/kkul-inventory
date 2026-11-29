@@ -28953,12 +28953,18 @@ try { memoMigrate(); } catch (e) { }
   var otpInput = document.getElementById('kkulOtpCode');
   var verifyBtn = document.getElementById('kkulOtpVerify');
   var pendingEmail = '';
+  var loggingOut = false;
   if (!window.supabase || !gate) return;
   var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   window.kkulSupabase = client;
   window.kkulLogout = function () {
     if (window.kkulSyncStop) window.kkulSyncStop();
-    client.auth.signOut().then(function () { showGate(true); }).catch(function () { showGate(true); });
+    loggingOut = true;
+    function done() {
+      if (typeof showNotification === 'function') showNotification('로그아웃되었습니다', 2000, 'default');
+      setTimeout(function () { loggingOut = false; showGate(true); }, 2000);
+    }
+    client.auth.signOut().then(done).catch(done);
   };
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
   client.auth.getSession().then(function (res) {
@@ -28966,6 +28972,7 @@ try { memoMigrate(); } catch (e) { }
     if (res && res.data && res.data.session && window.kkulStartSync) window.kkulStartSync();
   }).catch(function () { showGate(true); });
   client.auth.onAuthStateChange(function (event, session) {
+    if (!session && loggingOut) return;
     showGate(!session);
     if (session && window.kkulStartSync) window.kkulStartSync();
   });
