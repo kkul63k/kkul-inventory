@@ -13073,7 +13073,11 @@ function showSubMenu(menuId) {
 }
 
 function navigateToMenuPage(menuId) {
-  if (menuId === 'account-management' || menuId === 'logout') {
+  if (menuId === 'logout') {
+    if (window.kkulLogout) window.kkulLogout();
+    return;
+  }
+  if (menuId === 'account-management') {
     showNotification('준비 중입니다', 1500, 'default');
     return;
   }
@@ -28904,6 +28908,10 @@ try { memoMigrate(); } catch (e) { }
   function alreadyApplied() {
     try { return sessionStorage.getItem('kkulCloudApplied') === '1'; } catch (e) { return false; }
   }
+  window.kkulSyncStop = function () {
+    started = false;
+    clearTimeout(timer);
+  };
   window.kkulStartSync = function () {
     if (started) return;
     started = true;
@@ -28948,6 +28956,10 @@ try { memoMigrate(); } catch (e) { }
   if (!window.supabase || !gate) return;
   var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   window.kkulSupabase = client;
+  window.kkulLogout = function () {
+    if (window.kkulSyncStop) window.kkulSyncStop();
+    client.auth.signOut().then(function () { showGate(true); }).catch(function () { showGate(true); });
+  };
   function showGate(show) { gate.style.display = show ? 'flex' : 'none'; }
   client.auth.getSession().then(function (res) {
     showGate(!(res && res.data && res.data.session));
