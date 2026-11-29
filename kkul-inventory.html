@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <!-- saved from url=(0124)file:///C:/%EB%B3%B4%EA%B4%80/%EA%BF%80%EB%8B%A8%EC%A7%80_%EC%9E%90%EC%82%B0%EA%B4%80%EB%A6%AC_v1_04.html#calc-cashflow-page -->
 <html lang="ko" data-theme="light" style="--font-primary:var(--font-noto-sans);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<style>
+html.kkul-loading { background: #FFFFFF; }
+html.kkul-loading body > *:not(#kkulLoadCover) { visibility: hidden !important; }
+html.kkul-loading #kkulLoadCover { display: flex !important; }
+</style>
+<script>
+(function () {
+  try {
+    var pending = /[?&]code=/.test(location.search) || sessionStorage.getItem('kkulCoverPending') === '1';
+    for (var i = 0; !pending && i < localStorage.length; i++) {
+      if (/^sb-.*-auth-token$/.test(localStorage.key(i))) pending = true;
+    }
+    if (pending) document.documentElement.classList.add('kkul-loading');
+  } catch (e) {}
+})();
+</script>
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>꿀단지</title>
@@ -2379,19 +2395,6 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
   <div id="kkulLoadCover" style="display: none; position: fixed; inset: 0; z-index: 29999; background: #FFFFFF; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
     <div style="background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 18px 20px; font-size: 15px; font-weight: 700; color: #00A8A8;">데이터를 불러오는 중입니다</div>
   </div>
-  <script>
-  (function () {
-    try {
-      var c = document.getElementById('kkulLoadCover');
-      var hasSession = false;
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (/^sb-.*-auth-token$/.test(k)) { hasSession = true; break; }
-      }
-      if (c && (hasSession || sessionStorage.getItem('kkulCoverPending') === '1')) c.style.display = 'flex';
-    } catch (e) {}
-  })();
-  </script>
   <!-- 로그인 입력창: 로그인 전에만 보입니다 -->
   <div id="kkulLoginGate" style="display: none; position: fixed; inset: 0; z-index: 30000; background: rgba(0, 0, 0, 0.35); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
     <div style="width: min(92vw, 380px); background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 18px 20px; box-sizing: border-box;">
@@ -28926,14 +28929,23 @@ try { memoMigrate(); } catch (e) { }
   function alreadyApplied() {
     try { return sessionStorage.getItem('kkulCloudApplied') === '1'; } catch (e) { return false; }
   }
+  window.kkulShowCover = function () {
+    document.documentElement.classList.add('kkul-loading');
+    var c = document.getElementById('kkulLoadCover');
+    if (c) c.style.display = 'flex';
+  };
   window.kkulHideCover = function () {
+    document.documentElement.classList.remove('kkul-loading');
     var c = document.getElementById('kkulLoadCover');
     if (c) c.style.display = 'none';
     try { sessionStorage.removeItem('kkulCoverPending'); } catch (e) {}
   };
   window.addEventListener('load', function () {
-    setTimeout(function () { window.kkulHideCover(); }, 300);
+    if (!window.supabase) window.kkulHideCover();
   });
+  setTimeout(function () {
+    if (document.documentElement.classList.contains('kkul-loading')) window.kkulHideCover();
+  }, 15000);
   window.kkulSyncStop = function () {
     started = false;
     clearTimeout(timer);
@@ -28941,6 +28953,7 @@ try { memoMigrate(); } catch (e) { }
   window.kkulStartSync = function () {
     if (started) return;
     started = true;
+    window.kkulShowCover();
     window.kkulCloudLoad().then(function (payload) {
       if (payload && Object.keys(payload).length) {
         if (alreadyApplied()) { window.kkulHideCover(); return; }
@@ -28955,8 +28968,7 @@ try { memoMigrate(); } catch (e) { }
         Object.keys(payload).forEach(function (k) { origSet.call(localStorage, k, payload[k]); });
         try { sessionStorage.setItem('kkulCloudApplied', '1'); } catch (e) {}
         try { sessionStorage.setItem('kkulCoverPending', '1'); } catch (e) {}
-        var cover = document.getElementById('kkulLoadCover');
-        if (cover) cover.style.display = 'flex';
+        window.kkulShowCover();
         location.reload();
         return;
       }
