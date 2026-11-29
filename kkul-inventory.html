@@ -2377,16 +2377,17 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
   <style>#kkulLoginEmail:focus, #kkulOtpCode:focus { outline: none; border-color: #FF8A00 !important; }</style>
   <!-- 로그인 입력창: 로그인 전에만 보입니다 -->
   <div id="kkulLoginGate" style="display: none; position: fixed; inset: 0; z-index: 30000; background: rgba(0, 0, 0, 0.35); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-    <div style="width: min(92vw, 380px); background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 24px 20px; box-sizing: border-box;">
-      <div style="font-size: 18px; font-weight: 700; color: #00A8A8; margin-bottom: 8px;">꿀단지 자산관리 로그인</div>
-      <div style="font-size: 14px; color: #666666; margin-bottom: 16px;">승인된 이메일을 입력하면 인증번호를 보내드립니다.</div>
-      <input id="kkulLoginEmail" type="email" placeholder="이메일 주소" autocomplete="email" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
-      <button id="kkulLoginSend" type="button" style="margin-top: 12px; width: 100%; height: 44px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">로그인 인증번호 받기</button>
-      <div id="kkulOtpArea" style="display: none; margin-top: 30px;">
-        <input id="kkulOtpCode" type="text" inputmode="numeric" maxlength="8" placeholder="메일의 인증번호" autocomplete="one-time-code" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
-        <button id="kkulOtpVerify" type="button" style="margin-top: 12px; width: 100%; height: 44px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">인증번호로 로그인</button>
+    <div style="width: min(92vw, 380px); background: #FFFFFF; border: 2px solid #00A8A8; border-radius: 12px; padding: 18px 20px; box-sizing: border-box;">
+      <div style="font-size: 18px; font-weight: 700; color: #00A8A8; margin-bottom: 6px;">꿀단지 자산관리 로그인</div>
+      <div style="font-size: 14px; color: #666666; margin-bottom: 12px;">승인된 이메일을 입력하면 인증번호를 보내드립니다.</div>
+      <input id="kkulLoginEmail" type="email" placeholder="이메일 주소" autocomplete="email" style="width: 100%; height: 36px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
+      <button id="kkulLoginSend" type="button" style="margin-top: 8px; width: 100%; height: 38px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">로그인 인증번호 받기</button>
+      <button id="kkulGoogleLogin" type="button" style="margin-top: 8px; width: 100%; height: 38px; border: 1px solid #FF8A00; border-radius: 6px; background: #FFFFFF; color: #00A8A8; font-size: 15px; font-weight: 700; cursor: pointer;">구글로 로그인</button>
+      <div id="kkulOtpArea" style="display: none; margin-top: 22px;">
+        <input id="kkulOtpCode" type="text" inputmode="numeric" maxlength="8" placeholder="메일의 인증번호" autocomplete="one-time-code" style="width: 100%; height: 36px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 4px; padding: 0 10px; font-size: 15px; background: #F2F2F2;">
+        <button id="kkulOtpVerify" type="button" style="margin-top: 8px; width: 100%; height: 38px; border: none; border-radius: 6px; background: #00A8A8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">인증번호로 로그인</button>
       </div>
-      <div id="kkulLoginMsg" style="margin-top: 12px; font-size: 14px; color: #666666; min-height: 20px;"></div>
+      <div id="kkulLoginMsg" style="margin-top: 8px; font-size: 14px; color: #666666; min-height: 20px;"></div>
     </div>
   </div>
   <!-- 필터 디버그 콘솔 패널 -->
@@ -28955,7 +28956,7 @@ try { memoMigrate(); } catch (e) { }
   var pendingEmail = '';
   var loggingOut = false;
   if (!window.supabase || !gate) return;
-  var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce' } });
   window.kkulSupabase = client;
   window.kkulLogout = function () {
     if (window.kkulSyncStop) window.kkulSyncStop();
@@ -28988,6 +28989,14 @@ try { memoMigrate(); } catch (e) { }
       })
       .catch(function () { msg.textContent = '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'; })
       .then(function () { sendBtn.disabled = false; });
+  });
+  document.getElementById('kkulGoogleLogin').addEventListener('click', function () {
+    msg.textContent = '구글 로그인 화면으로 이동합니다...';
+    client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+      .then(function (res) {
+        if (res.error) { msg.textContent = '구글 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+      })
+      .catch(function () { msg.textContent = '구글 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'; });
   });
   verifyBtn.addEventListener('click', function () {
     var code = (otpInput.value || '').trim();
