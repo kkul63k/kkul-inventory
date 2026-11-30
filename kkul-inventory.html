@@ -29100,7 +29100,7 @@ try { memoMigrate(); } catch (e) { }
     if (!v) return '없음';
     var d = new Date(v);
     if (isNaN(d.getTime())) return '없음';
-    return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   }
   // 입력칸 배경: 저장된 값은 흰색, 수정하려고 누르면 회색(기본 클래스 색)
   function paintField(el, saved) {
