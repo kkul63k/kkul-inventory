@@ -29066,6 +29066,11 @@ try { memoMigrate(); } catch (e) { }
   }
   // 계정 삭제: 확인 두 번 후 Supabase 사용자 삭제 (이름·메모도 함께 삭제됨)
   function deleteAccount(uid, btn) {
+    // 본인 계정은 확인창 없이 바로 막음
+    if (uid && uid === window.kkulCurrentUid) {
+      showNotification('본인 계정은 삭제할 수 없습니다', 2000, 'default', btn);
+      return;
+    }
     showConfirmModal('이 계정을 삭제하시겠습니까?', function () {
       showConfirmModal('정말 삭제하시겠습니까? 승인이 취소되고 이름과 메모도 함께 삭제됩니다. 되돌릴 수 없습니다.', function () {
         btn.disabled = true;
