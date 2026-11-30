@@ -14081,8 +14081,9 @@ function fitCalcResultCards() {
     const el = document.getElementById(id);
     if (!el || !el.parentElement) return;
     const pl = el.parentElement.getBoundingClientRect().left;
-    el.style.width = (vw - 16) + 'px';
-    el.style.marginLeft = (pcLeft + 8 - pl) + 'px';
+    // 부모(입력 카드 영역) 폭 기준: 좌우 8px씩 바깥으로 늘려 화면 좌우 여백을 같게 맞춤
+    el.style.width = 'calc(100% + 16px)';
+    el.style.marginLeft = '-8px';
     el.style.marginRight = '0px';
   });
 }
