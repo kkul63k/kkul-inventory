@@ -812,7 +812,7 @@ body {
    1. 그룹 배지 (Group Badge)
    ============================================ */
 .badge.group-badge {
-  height: 20px;
+  height: 25px;
   width: 40px;
   padding: 0;
   font-size: 13px;
@@ -5935,9 +5935,9 @@ body.kkul-admin #card2Content { display: block; }
         <!-- 유동자금 두 번째 메인 카드 (첫 카드와 20px 간격) -->
         <div class="summary-card" style="margin-top: 8px !important; margin-bottom: 0 !important; background-color: #FFFFFF; border: none; padding: 16px; box-shadow: var(--shadow-card);">
           <div style="margin-bottom: 8px;"><div style="display: flex; align-items: center; gap: 8px; margin-top: -8px;">
-            <span class="badge group-badge" style="background-color: #E94B3C; color: #FFFFFF;">파킹</span>
+            <span class="badge group-badge" style="background-color: #FF0000; color: #FFFFFF;">파킹</span>
             <span style="font-size: 17px; font-weight: 700; color: #00A8A8; white-space: nowrap;">파킹금액</span>
-            <button class="honeypot-button-save" onclick="cfOpenParking(null)" style="width: auto; margin: 0 0 0 auto; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">+파킹예치</button>
+            <button class="honeypot-button-save" onclick="cfOpenParking(null)" style="width: auto; height: 25px; margin: 0 0 0 auto; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">+파킹예치</button>
           </div></div>
           <div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:2px 6px 0; margin-top:12px;">
             <div id="cfParkingList" class="cf-parking-list" style="margin:0 0 0 0;"><div style="font-size:12px;color:#888;padding:6px 0;">등록된 파킹 통장이 없습니다.</div></div>
@@ -23947,7 +23947,7 @@ function renderProductsList() {
     const groupRankOf = groupOrderRank(selectFieldsConfig.groupName.items);
     Object.keys(groupedProducts).sort((a, b) => groupRankOf(a) - groupRankOf(b)).forEach(group => {
       const data = groupedProducts[group];
-      const badgeColor = group === '본인' ? '#3E34F7' : group === '배우자' ? '#E94B3C' : '#008E56';
+      const badgeColor = group === '본인' ? '#3E34F7' : group === '배우자' ? '#FF0000' : '#008E56';
 
       // ✅ 그룹별 연 평균 수익률 계산
       let groupInterestYield = 0;
