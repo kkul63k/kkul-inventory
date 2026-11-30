@@ -8545,9 +8545,9 @@ function renderCashflowPage() {
   document.querySelectorAll('.cf-parking-first').forEach(function (el) { el.innerHTML = cfHoldingRowHtml(d.holding); });
 
   cfViewRows = [];
-  // 오늘 날짜 행이 없으면, 오늘 이후 가장 가까운 날짜 행을 진하게(cf-today) 표시
+  // 오늘 날짜 행이 없으면, 오늘 이전 가장 가까운(직근 과거) 날짜 행을 진하게(cf-today) 표시
   const cfHasTodayRow = L.rows.some(r => r.date === today && r.date <= viewEnd);
-  const cfBoldDate = cfHasTodayRow ? today : L.rows.filter(r => r.date > today && r.date <= viewEnd).reduce((m, r) => (m === null || r.date < m ? r.date : m), null);
+  const cfBoldDate = cfHasTodayRow ? today : L.rows.filter(r => r.date < today && r.date <= viewEnd).reduce((m, r) => (m === null || r.date > m ? r.date : m), null);
   // 잔액 색: 그 날짜에 지출이 있으면 파란색, 수입만 있으면 빨간색, 없으면 검정 (지출 우선)
   const cfDayDir = {};
   L.rows.forEach(r => {
@@ -8562,7 +8562,8 @@ function renderCashflowPage() {
     const grp = r.group ? (r.group === '본인' ? '● ' : '■ ') : '';
     const dow = cfParse(r.date).getDay();
     const dateCls = (cfIsHoliday(r.date) || dow === 0 || dow === 6) ? 'hol' : '';
-    const rowCls = (cfBoldDate !== null && r.date === cfBoldDate ? 'cf-today ' : '') + (r.date < today ? 'cf-past ' : '') + (r.dir === 'out' ? 'cf-out' : 'cf-in');
+    const isBoldRow = cfBoldDate !== null && r.date === cfBoldDate;
+    const rowCls = (isBoldRow ? 'cf-today ' : '') + (r.date < today && !isBoldRow ? 'cf-past ' : '') + (r.dir === 'out' ? 'cf-out' : 'cf-in');
     h += '<tr class="' + rowCls + '" onclick="cfOpenRowIdx(' + i + ')">'
       + '<td class="' + dateCls + '">' + cfShortDate(r.date) + '</td>'
       + cfMoneyTd(r.bal, 'r' + (r.bal < 0 ? ' neg' : '') + (!r.deleted && r.dir === 'out' ? ' bal-out' : (!r.deleted && r.dir === 'in' ? ' bal-in' : '')))
