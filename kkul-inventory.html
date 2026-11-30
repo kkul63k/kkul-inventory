@@ -25788,8 +25788,8 @@ function renderMenuManager() {
 
   // 메인 메뉴 아이템들 렌더링
   menuStructure.forEach((menu, index) => {
-    // 카드관리 섹션은 본인(관리자)에게만 보임
-    if (menu.id === 'card-management' && !window.kkulIsAdmin) return;
+    // 카드관리, 계정관리 섹션은 본인(관리자)에게만 보임
+    if ((menu.id === 'card-management' || menu.id === 'account-management') && !window.kkulIsAdmin) return;
     html += `
       <div id="menu-section-${index}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <!-- 메뉴명 수정 필드 -->
