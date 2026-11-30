@@ -8548,6 +8548,12 @@ function renderCashflowPage() {
   // 오늘 날짜 행이 없으면, 오늘 이전 가장 가까운(직근 과거) 날짜 행을 진하게(cf-today) 표시
   const cfHasTodayRow = L.rows.some(r => r.date === today && r.date <= viewEnd);
   const cfBoldDate = cfHasTodayRow ? today : L.rows.filter(r => r.date < today && r.date <= viewEnd).reduce((m, r) => (m === null || r.date > m ? r.date : m), null);
+  // 강조 행: 당일이면 당일 줄 전부, 당일이 없어 과거 날짜를 쓰면 그 날짜의 마지막 줄 하나만
+  const cfBoldRows = (function () {
+    if (cfBoldDate === null) return [];
+    const sameDay = L.rows.filter(r => r.date <= viewEnd && r.date === cfBoldDate);
+    return cfHasTodayRow ? sameDay : sameDay.slice(-1);
+  })();
   // 잔액 색: 그 날짜에 지출이 있으면 파란색, 수입만 있으면 빨간색, 없으면 검정 (지출 우선)
   const cfDayDir = {};
   L.rows.forEach(r => {
@@ -8562,7 +8568,7 @@ function renderCashflowPage() {
     const grp = r.group ? (r.group === '본인' ? '● ' : '■ ') : '';
     const dow = cfParse(r.date).getDay();
     const dateCls = (cfIsHoliday(r.date) || dow === 0 || dow === 6) ? 'hol' : '';
-    const isBoldRow = cfBoldDate !== null && r.date === cfBoldDate;
+    const isBoldRow = cfBoldRows.indexOf(r) !== -1;
     const rowCls = (isBoldRow ? 'cf-today ' : '') + (r.date < today && !isBoldRow ? 'cf-past ' : '') + (r.dir === 'out' ? 'cf-out' : 'cf-in');
     h += '<tr class="' + rowCls + '" onclick="cfOpenRowIdx(' + i + ')">'
       + '<td class="' + dateCls + '">' + cfShortDate(r.date) + '</td>'
