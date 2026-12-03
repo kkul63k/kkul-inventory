@@ -2748,17 +2748,20 @@ body.kkul-admin #card2Content { display: block; }
         // 필터(그룹·연도·보유·구분)는 합계와 목록에만 적용: 평균단가는 항상 전체 이력 기준
         var stockFilter = { group: 'all', year: 'all', holding: 'all', tradeType: 'all', keyword: '' };
 
+        // 주식 식별: 그룹명 + 종목코드 + 종목식별 세 가지가 같으면 같은 주식 (종목명은 식별에 쓰지 않음)
+        function stIdKey(o) { return JSON.stringify([o.group || '', o.stockCode || '', o.alias || '']); }
+        function stSelKey(key) { return '[data-key="' + String(key).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]'; }
         function computeStockPositions(trades) {
           var map = {};
           trades.forEach(function (t) {
-            var key = (t.group || '') + '|' + (t.stockCode || '');
+            var key = stIdKey(t);
             (map[key] = map[key] || []).push(t);
           });
           return Object.keys(map).map(function (key) {
             var rows = map[key].slice().sort(function (a, b) {
               return (a.tradeDate || '').localeCompare(b.tradeDate || '') || (a.savedAt || '').localeCompare(b.savedAt || '');
             });
-            var p = { group: rows[0].group, stockCode: rows[0].stockCode, stockName: rows[rows.length - 1].stockName,
+            var p = { idKey: key, group: rows[0].group, stockCode: rows[0].stockCode, stockName: rows[rows.length - 1].stockName,
               alias: (rows.filter(function (r) { return r.alias; }).pop() || {}).alias || '',
               qty: 0, cost: 0, events: [], firstDate: rows[0].tradeDate, lastDate: rows[rows.length - 1].tradeDate,
               buyCount: 0, sellCount: 0, divCount: 0 };
@@ -4061,7 +4064,7 @@ body.kkul-admin #card2Content { display: block; }
           var tightRows = function (html) { return html.replace(/padding:6\.75px 0;/g, 'padding:1px 0;'); };
           // 평가손익 계산용: 같은 종목의 최근 등록값(수수료율·매도세율), 없으면 예시값 0.15 / 0.20
           var sellRatesFor = function (p) {
-            var mine = trades.filter(function (t) { return t.group === p.group && t.stockCode === p.stockCode; })
+            var mine = trades.filter(function (t) { return stIdKey(t) === p.idKey; })
               .sort(function (a, b) { return (b.tradeDate || '').localeCompare(a.tradeDate || '') || (b.savedAt || '').localeCompare(a.savedAt || ''); });
             var fee = null, tax = null;
             mine.forEach(function (t) {
@@ -4126,12 +4129,12 @@ body.kkul-admin #card2Content { display: block; }
                 row('누적 매도세', won(rs.tax)),
                 row('최초 체결일', p.firstDate || '-'),
                 row('최근 체결일', p.lastDate || '-')], 20);
-            return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" onclick="openStockDetailFromCard(this)" style="background-color:#FFFFFF; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
+            return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" data-key="' + cfEsc(p.idKey) + '" onclick="openStockDetailFromCard(this)" style="background-color:#FFFFFF; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               status + '</div>' +
-              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + p.stockCode + ')</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000;">' + (p.alias || '') + '</span></div>' +
+              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:flex-end; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.stockCode + (p.alias ? '/' + p.alias : '')) + '</span></div>' +
               listBody +
               '</div>';
           };
@@ -4174,7 +4177,7 @@ body.kkul-admin #card2Content { display: block; }
             window.stockJustSaved = null;
             // 페이지가 화면에 나타난 뒤에 이동 (숨겨진 상태에서는 스크롤이 되지 않음)
             setTimeout(function () {
-              var hit = results.querySelector('.stock-sub-card[data-group="' + target.group + '"][data-code="' + target.code + '"]');
+              var hit = results.querySelector('.stock-sub-card' + stSelKey(target.key));
               if (hit) hit.scrollIntoView({ block: 'start' });
             }, 150);
           }
@@ -4422,10 +4425,10 @@ body.kkul-admin #card2Content { display: block; }
             try { return JSON.parse(localStorage.getItem('stockTrades') || '[]'); } catch (e) { return []; }
           }
           function stockKeyMatch(t, key) {
-            return key && t.group === key.group && t.stockCode === key.code;
+            return key && stIdKey(t) === key.key;
           }
           function openStockDetailFromCard(el) {
-            window.stockDetailKey = { group: el.getAttribute('data-group') || '', code: el.getAttribute('data-code') || '' };
+            window.stockDetailKey = { key: el.getAttribute('data-key') || '', group: el.getAttribute('data-group') || '', code: el.getAttribute('data-code') || '' };
             window.stockSelectedIndex = null;
             navigateTo('stock-detail-page');
           }
@@ -4456,7 +4459,7 @@ body.kkul-admin #card2Content { display: block; }
             };
 
             // 이동평균 기준 실현손익·보유 현황은 목록과 같은 계산 사용
-            var pos = computeStockPositions(trades).filter(function (p) { return p.group === key.group && p.stockCode === key.code; })[0];
+            var pos = computeStockPositions(trades).filter(function (p) { return p.idKey === key.key; })[0];
             var rs = { realized: 0, dividend: 0, basis: 0, fee: 0, tax: 0 };
             if (pos) pos.events.forEach(function (e) { rs.realized += e.realized; rs.dividend += e.dividend; rs.basis += e.basis; rs.fee += e.fee; rs.tax += e.tax; });
             var name = (pos && pos.stockName) || rows[0].t.stockName || '';
@@ -4508,7 +4511,7 @@ body.kkul-admin #card2Content { display: block; }
             var dPct = function (n) { n = n || 0; return (n > 0 ? '+' : '') + n.toFixed(2) + '%'; };
             var dPENDING = '<span style="color:#888888; font-weight:700;">현재가 연결 후 표시</span>';
             var dSellRates = function (p) {
-              var mine = trades.filter(function (t) { return t.group === p.group && t.stockCode === p.stockCode; })
+              var mine = trades.filter(function (t) { return stIdKey(t) === p.idKey; })
                 .sort(function (a, b) { return (b.tradeDate || '').localeCompare(a.tradeDate || '') || (b.savedAt || '').localeCompare(a.savedAt || ''); });
               var fee = null, tax = null;
               mine.forEach(function (t) {
@@ -4559,7 +4562,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
-              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + key.code + ')</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000;">' + ((pos && pos.alias) || '') + '</span></div>' +
+              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:flex-end; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(key.code + ((pos && pos.alias) ? '/' + pos.alias : '')) + '</span></div>' +
               detailCards + '</div>' + tradeCards;              detailCards + '</div>' + tradeCards;
             stFitNameAlign();
             // 체결 수정 후 돌아왔을 때: 방금 수정한 체결 카드 위치로 스크롤
@@ -4685,20 +4688,20 @@ body.kkul-admin #card2Content { display: block; }
               var held = 0;
               try {
                 JSON.parse(localStorage.getItem('stockTrades') || '[]').forEach(function (t) {
-                  if (t.group !== f.group || t.stockCode !== f.stockCode) return;
+                  if (stIdKey(t) !== stIdKey(f)) return;
                   if (t.tradeType === '매수') held += t.qty;
                   else if (t.tradeType === '매도') held -= t.qty;
                 });
               } catch (e) { held = 0; }
               if (f.qty > held) msg = '보유 수량(' + held + '주)보다 많이 매도할 수 없습니다';
             }
-            if (!msg) {
-              // 종목식별 중복 차단: 같은 문구가 다른 종목코드에 이미 쓰였으면 저장하지 않음
-              var dupe = loadStockTradesSafe().some(function (t) { return t.alias === f.alias && t.stockCode !== f.stockCode; });
-              if (dupe) msg = '이미 사용 중인 종목식별입니다';
-            }
             if (msg) { showNotification(msg, 2000, 'default', btn); return; }
 
+            // 같은 그룹·같은 종목식별의 기존 주식이 있으면 저장된 종목명·종목코드를 우선 사용 (새 체결 저장 시)
+            if (window.stockEditIndex == null) {
+              var exist = loadStockTradesSafe().filter(function (t) { return t.group === f.group && t.stockCode === f.stockCode && t.alias === f.alias; })[0];
+              if (exist) { f.stockName = exist.stockName; }
+            }
             var c = calcStockAmounts(f);
             var rec = {
               id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
@@ -4717,14 +4720,14 @@ body.kkul-admin #card2Content { display: block; }
                 rec.savedAt = old.savedAt || rec.savedAt;
                 editList[window.stockEditIndex] = rec;
                 // 종목 공통값(그룹·종목코드·종목명·종목식별)은 수정 전 같은 종목의 모든 체결에 일률 적용 (체결일·단가·수량 등은 해당 체결만)
-                editList.forEach(function (t) { if (t && t.group === old.group && t.stockCode === old.stockCode) { t.group = rec.group; t.stockCode = rec.stockCode; t.stockName = rec.stockName; t.alias = rec.alias; } });
+                editList.forEach(function (t) { if (t && stIdKey(t) === stIdKey(old)) { t.group = rec.group; t.stockCode = rec.stockCode; t.stockName = rec.stockName; t.alias = rec.alias; } });
                 localStorage.setItem('stockTrades', JSON.stringify(editList));
               } catch (e) {
                 showNotification('수정에 실패했습니다', 2000, 'default', btn);
                 return;
               }
               window.stockEditIndex = null;
-              window.stockDetailKey = { group: rec.group, code: rec.stockCode };
+              window.stockDetailKey = { key: stIdKey(rec), group: rec.group, code: rec.stockCode };
               window.stockScrollToSelected = true;
               showNotification('✓ 수정되었습니다', 2000, 'apply', btn);
               navigateTo('stock-detail-page');
@@ -4747,8 +4750,8 @@ body.kkul-admin #card2Content { display: block; }
             if (typeof applyStockTradeTypeFields === 'function') applyStockTradeTypeFields();
             updateStockPreview();
             // 저장 후 주식목록으로 이동하고, 방금 등록한 종목 카드가 보이도록 이동
-            window.stockJustSaved = { group: rec.group, code: rec.stockCode };
-            window.kkulPendingScroll = '.stock-sub-card[data-group="' + rec.group + '"][data-code="' + rec.stockCode + '"]';
+            window.stockJustSaved = { key: stIdKey(rec) };
+            window.kkulPendingScroll = '.stock-sub-card' + stSelKey(stIdKey(rec));
             navigateTo('stock-list-page');
           }
 
@@ -11393,7 +11396,7 @@ function goBack() {
         if (!anchorSel && leavingPage === 'add-product-page' && selectedProductId) anchorSel = `[data-product-id="${selectedProductId}"]`;
         if (!anchorSel && leavingPage === 'stock-registration-page' && window.stockEditIndex != null) {
           const rec = loadStockTradesSafe()[window.stockEditIndex];
-          if (rec) anchorSel = `.stock-sub-card[data-group="${rec.group}"][data-code="${rec.stockCode}"]`;
+          if (rec) anchorSel = '.stock-sub-card' + stSelKey(stIdKey(rec));
         }
         if (!anchorSel && leavingPage === 'card-registration-page' && window.cardEditingId) anchorSel = `#cardUsageContainer .summary-card[data-card-id="${window.cardEditingId}"]`;
       }
