@@ -2339,7 +2339,7 @@ textarea.add-product-input[data-filled="true"] {
 input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !important; }
 /* 필터·키워드 검색·체크박스 필드: 높이 35px, 내용 가운데 정렬 (적금목록·주식목록·카드사용실적 한정) */
 #products-list-page input#productKeywordSearch,
-#card-usage-page input[placeholder="키워드 검색"],
+#card-usage-page input[placeholder="키워드검색"],
 #stock-list-page input#stockKeywordSearch,
 #products-list-page select#sortAllProductsDropdown,
 #products-list-page select#productTypeFilter,
@@ -2353,12 +2353,12 @@ input#dxTx1, input#dxTx2, input#sxTx1, input#sxTx2 { border-radius: 4px !importa
 #card-usage-page select#cuMonthFilter,
 #stock-list-page #stockFilterBar select { height: 35px !important; }
 /* 35px 필드 안 글자가 잘리지 않도록 위아래 안쪽 여백 0, 세로 가운데 정렬 */
-#products-list-page input#productKeywordSearch, #card-usage-page input[placeholder="키워드 검색"], #stock-list-page input#stockKeywordSearch { padding-top: 0 !important; padding-bottom: 0 !important; line-height: 33px !important; }
+#products-list-page input#productKeywordSearch, #card-usage-page input[placeholder="키워드검색"], #stock-list-page input#stockKeywordSearch { padding-top: 0 !important; padding-bottom: 0 !important; line-height: 33px !important; }
 #products-list-page select, #card-usage-page select { padding-top: 0 !important; padding-bottom: 0 !important; line-height: 33px !important; }
 #stock-list-page #stockFilterBar select { padding-top: 1px !important; padding-bottom: 0 !important; line-height: 33px !important; }
 #stock-list-page #stockFilterBar select { border-radius: 4px !important; }
 /* 필터 필드 글꼴을 본문 글꼴과 동일하게 (기본값 Arial이면 한글 글자 위치가 기기마다 어긋남) */
-#products-list-page input#productKeywordSearch, #card-usage-page input[placeholder="키워드 검색"], #stock-list-page input#stockKeywordSearch, #products-list-page select, #card-usage-page select, #stock-list-page #stockFilterBar select { font-family: "Noto Sans CJK KR", "Segoe UI", sans-serif !important; }
+#products-list-page input#productKeywordSearch, #card-usage-page input[placeholder="키워드검색"], #stock-list-page input#stockKeywordSearch, #products-list-page select, #card-usage-page select, #stock-list-page #stockFilterBar select { font-family: "Noto Sans CJK KR", "Segoe UI", sans-serif !important; }
 #products-list-page div:has(> input#showOneMonthCheckbox),
 #products-list-page div:has(> input#hideExpiredAllCheckbox),
 #card-usage-page div:has(> input#cuShowDeleted) { height: 35px !important; padding: 0 12px !important; box-sizing: border-box; }
@@ -2686,7 +2686,7 @@ body.kkul-admin #card2Content { display: block; }
     <div id="memo-management-page" class="page-content" style="padding-bottom: 41px;">
       <div style="display: flex; gap: 8px;"><div class="summary-card" onclick="memoOpenCatManage()" style="margin: 0 !important; flex: 1 1 0; min-width: 0; padding: 0 14px !important; box-sizing: border-box; height: 40px; border-radius: 6px !important; border: 1px solid #FF0000 !important; background-color: #FFFFFF !important; box-shadow: none !important; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #FF0000; cursor: pointer;">분류관리</div><div class="summary-card" onclick="memoOpenAdd()" style="margin: 0 !important; flex: 1 1 0; min-width: 0; padding: 0 14px !important; box-sizing: border-box; height: 40px; border-radius: 6px !important; border: 1px solid #FF0000 !important; background-color: #FFFFFF !important; box-shadow: none !important; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #FF0000; cursor: pointer;">메모추가</div></div>
       <div id="memoChips" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin-top: 12px;"></div>
-      <div style="position: relative; margin-top: 12px;"><input type="text" id="memoKeywordSearch" placeholder="키워드 검색" oninput="memoKeywordInput(this.value)" onkeydown="if(event.key==='Enter')memoSearchRun()" style="width: 100%; height: 40px; border: 1px solid #FF9800; border-radius: 6px; padding: 0 72px 0 10px; font-size: 15px; box-sizing: border-box; background-color: #FFFFFF; color: #1A1A1A;"><button type="button" onclick="memoSearchRun()" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); height: 30px; min-width: 58px; padding: 0 10px; border: none; border-radius: 6px; background-color: #FF9800; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;">확인</button></div>
+      <div style="position: relative; margin-top: 12px;"><input type="text" id="memoKeywordSearch" placeholder="키워드검색" oninput="memoKeywordInput(this.value)" onkeydown="if(event.key==='Enter')memoSearchRun()" style="width: 100%; height: 40px; border: 1px solid #FF9800; border-radius: 6px; padding: 0 72px 0 10px; font-size: 15px; box-sizing: border-box; background-color: #FFFFFF; color: #1A1A1A;"><button type="button" onclick="memoSearchRun()" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); height: 30px; min-width: 58px; padding: 0 10px; border: none; border-radius: 6px; background-color: #FF9800; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;">확인</button></div>
       <div id="memoCardList" style="display: flex; flex-direction: column; gap: 15px; margin-top: 12px;"></div>
       <div id="memoSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div>
       <!-- 하단 고정 바: 닫기 -->
@@ -2706,11 +2706,13 @@ body.kkul-admin #card2Content { display: block; }
     </div>
 
     <!-- 주식목록 페이지: 총괄 → 그룹별 총괄(본인, 배우자) → 개별 종목 카드 (적금목록과 동일 형식, 예시 데이터) -->
+    <div id="stock-item-manage-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemEdit(null)" style="width: 100%; height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 700;">항목추가</button><div id="stItemList" style="margin-top: 14px;"></div></div><div id="stItemManageSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemManageFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button></div></div><div id="stock-item-edit-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><div class="form-group"><label class="form-label">항목명</label><input type="text" class="form-input" id="stItemNameInput" placeholder="예) 배당락"></div></div><div id="stItemEditSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemEditFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button><button type="button" class="honeypot-button-save" onclick="stSaveItem()">저장</button></div></div>
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
+      <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:10px;"><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목추가</button><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로보기</button></div><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width:100%; height:40px; box-sizing:border-box; padding:10px 12px; border:1px solid #FF9800; border-radius:4px; font-size:13px; font-weight:400; background-color:#FFFFFF; color:#000000; outline:none;"><div id="stTableWrap" style="margin-top:10px; background:#FFFFFF; border-radius:12px; padding:10px; box-sizing:border-box; border:1px solid #00A8A8;"></div></div>
       <div id="stockFilterBar"><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;group&#39;, this.value)"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;year&#39;, this.value)"><option value="all" selected="">년도 전체</option></select></div></div><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;tradeType&#39;, this.value)"><option value="all" selected="">구분 전체</option><option value="매수">매수</option><option value="매도">매도</option><option value="배당">배당</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;holding&#39;, this.value)"><option value="all" selected="">보유 전체</option><option value="holding">보유중</option><option value="closed">정리완료</option></select></div></div></div>
       <!-- 키워드 검색 필드 (필터 아래 일렬, 주황색 테두리) -->
       <div style="position: relative; display: flex; align-items: center; margin-top: 0;">
-        <input type="text" id="stockKeywordSearch" oninput="setStockKeyword(kwLive(this.value))" placeholder="키워드 검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+        <input type="text" id="stockKeywordSearch" oninput="setStockKeyword(kwLive(this.value))" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
         <button type="button" onclick="setStockKeyword(document.getElementById('stockKeywordSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
       </div>
       <div id="stockListContainer" style="margin-top: 0;"><div style="padding:24px 8px; text-align:center; color:#888888; font-size:14px;">등록된 주식이 없습니다. 주식등록에서 체결 내역을 저장해 주세요.</div></div>
@@ -2753,6 +2755,7 @@ body.kkul-admin #card2Content { display: block; }
               return (a.tradeDate || '').localeCompare(b.tradeDate || '') || (a.savedAt || '').localeCompare(b.savedAt || '');
             });
             var p = { group: rows[0].group, stockCode: rows[0].stockCode, stockName: rows[rows.length - 1].stockName,
+              alias: (rows.filter(function (r) { return r.alias; }).pop() || {}).alias || '',
               qty: 0, cost: 0, events: [], firstDate: rows[0].tradeDate, lastDate: rows[rows.length - 1].tradeDate,
               buyCount: 0, sellCount: 0, divCount: 0 };
             rows.forEach(function (r) {
@@ -4124,7 +4127,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + p.stockName + '</span></div>' +
               status + '</div>' +
-              '<div style="margin:-1px 0 0 0; font-size:13.16px; font-weight:500; color:#555555; line-height:normal;">(' + p.stockCode + ')</div>' +
+              '<div style="margin:-1px 0 0 0; font-size:13.16px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + p.stockCode + ')</span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + (p.alias ? '(' + p.alias + ')' : '') + '</span></div>' +
               listBody +
               '</div>';
           };
@@ -4215,6 +4218,12 @@ body.kkul-admin #card2Content { display: block; }
         <div class="add-product-field">
           <label class="add-product-label">종목코드</label>
           <input type="text" inputmode="text" class="add-product-input" id="stockCode" placeholder="예) 005930" data-filled="false">
+        </div>
+
+        <!-- 종목식별 (종목코드 오른쪽, 다른 종목과 중복 불가) -->
+        <div class="add-product-field">
+          <label class="add-product-label">종목식별</label>
+          <input type="text" class="add-product-input" id="stockAlias" placeholder="예) 배당주1" data-filled="false">
         </div>
 
         <!-- 체결구분 (매수/매도/배당): 선택에 따라 입력 칸이 바뀜 -->
@@ -4326,7 +4335,7 @@ body.kkul-admin #card2Content { display: block; }
             var g = v('stockGroupName');
             return {
               group: g,
-              stockName: v('stockName'), stockCode: v('stockCode'),
+              stockName: v('stockName'), stockCode: v('stockCode'), alias: v('stockAlias'),
               tradeType: v('stockTradeType'), tradeDate: v('stockTradeDate'),
               price: num(v('stockTradePrice')), qty: num(v('stockTradeQty')),
               feeRateRaw: v('stockFeeRate'), feeRate: num(v('stockFeeRate')),
@@ -4464,7 +4473,7 @@ body.kkul-admin #card2Content { display: block; }
             var tradeCards = rows.map(function (r, n) {
               var t = r.t;
               var isSel = window.stockSelectedIndex === r.i;
-              var body = row('체결구분', t.tradeType) + row('체결일자', t.tradeDate);
+              var body = row('체결구분', t.tradeType, '#00A8A8') + row('체결일자', t.tradeDate);
               if (t.tradeType === '배당') {
                 body += row('세후 배당금', fmt(t.dividendAmount));
               } else {
@@ -4473,8 +4482,8 @@ body.kkul-admin #card2Content { display: block; }
                 if (t.tradeType === '매도') body += row('매도세', fmt(t.tax));
                 body += row('정산금액', fmt(t.settlement));
               }
-              body += row('증권사', t.broker || '-');
-              if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#666; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:400; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
+              body += row('증권사', t.broker || '-').replace('font-size:14px; font-weight:700; color:#000000;', 'font-size:14px; font-weight:400; color:#000000;');
+              if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#000000; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:400; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
               return '<div class="summary-card" style="margin-top:20px !important; margin-bottom:0 !important;">' + '<div class="stock-trade-card" data-index="' + r.i + '" onclick="selectStockTrade(this)" style="cursor:pointer; background-color:' + (isSel ? '#FFF4E5' : '#F5F5F5') + '; border:' + (isSel ? '3px solid #FF8C00' : '1px solid #E0E0E0') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' +
                 '<div style="font-size:16px; font-weight:700; padding-top:0; padding-bottom:9.6875px; color:#FF0000;">체결 ' + (n + 1) + ' · ' + t.tradeType + ' · ' + t.tradeDate + '</div>' + tradeBodyHTML(body, n) + '</div></div>';
             }).reverse().join('');
@@ -4610,7 +4619,7 @@ body.kkul-admin #card2Content { display: block; }
               ['stockGroupName', 'stockTradeType'].forEach(function (id) {
                 var sel = document.getElementById(id); if (sel && sel.tagName === 'SELECT') sel.selectedIndex = 0;
               });
-              ['stockName', 'stockCode', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
+              ['stockName', 'stockCode', 'stockAlias', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
                 var el = document.getElementById(id); if (el) el.value = '';
               });
               if (typeof applyStockTradeTypeFields === 'function') applyStockTradeTypeFields();
@@ -4624,7 +4633,7 @@ body.kkul-admin #card2Content { display: block; }
             var groupSel = document.getElementById('stockGroupName');
             var hasOpt = groupSel && Array.prototype.some.call(groupSel.options, function (o) { return o.value === rec.group; });
             if (groupSel) groupSel.value = rec.group;
-            set('stockName', rec.stockName); set('stockCode', rec.stockCode);
+            set('stockName', rec.stockName); set('stockCode', rec.stockCode); set('stockAlias', rec.alias);
             set('stockTradeType', rec.tradeType); set('stockTradeDate', rec.tradeDate);
             set('stockTradePrice', rec.price); set('stockTradeQty', rec.qty);
             set('stockFeeRate', rec.feeRate); set('stockSellTaxRate', rec.sellTaxRate);
@@ -4639,6 +4648,7 @@ body.kkul-admin #card2Content { display: block; }
             if (!f.group) msg = '그룹명을 선택해 주세요';
             else if (!f.stockName) msg = '종목명을 입력해 주세요';
             else if (!f.stockCode) msg = '종목코드를 입력해 주세요';
+            else if (!f.alias) msg = '종목식별을 입력해 주세요';
             else if (!f.tradeType) msg = '체결구분을 선택해 주세요';
             else if (!f.tradeDate) msg = '날짜를 입력해 주세요';
             else if (f.tradeType === '배당') {
@@ -4661,12 +4671,17 @@ body.kkul-admin #card2Content { display: block; }
               } catch (e) { held = 0; }
               if (f.qty > held) msg = '보유 수량(' + held + '주)보다 많이 매도할 수 없습니다';
             }
+            if (!msg) {
+              // 종목식별 중복 차단: 같은 문구가 다른 종목코드에 이미 쓰였으면 저장하지 않음
+              var dupe = loadStockTradesSafe().some(function (t) { return t.alias === f.alias && t.stockCode !== f.stockCode; });
+              if (dupe) msg = '이미 사용 중인 종목식별입니다';
+            }
             if (msg) { showNotification(msg, 2000, 'default', btn); return; }
 
             var c = calcStockAmounts(f);
             var rec = {
               id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-              group: f.group, stockName: f.stockName, stockCode: f.stockCode,
+              group: f.group, stockName: f.stockName, stockCode: f.stockCode, alias: f.alias,
               tradeType: f.tradeType, tradeDate: f.tradeDate,
               price: f.price, qty: f.qty, feeRate: f.feeRate, sellTaxRate: f.sellTaxRate,
               dividendAmount: f.dividendAmount, broker: f.broker, memo: f.memo,
@@ -4721,7 +4736,7 @@ body.kkul-admin #card2Content { display: block; }
           }
 
           // 입력이 바뀔 때마다 계산 결과 갱신
-          ['stockGroupName', 'stockName', 'stockCode', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockTradeType', 'stockTradeDate', 'stockBroker'].forEach(function (id) {
+          ['stockGroupName', 'stockName', 'stockCode', 'stockAlias', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockTradeType', 'stockTradeDate', 'stockBroker'].forEach(function (id) {
             var el = document.getElementById(id);
             if (el) { el.addEventListener('input', updateStockPreview); el.addEventListener('change', updateStockPreview); }
           });
@@ -4753,7 +4768,7 @@ body.kkul-admin #card2Content { display: block; }
       <!-- 1행: 키워드 검색 | 그룹 전체 -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; margin-top: 0;">
         <div style="position: relative; display: flex; align-items: center;">
-          <input type="text" id="cuKeywordSearch" placeholder="키워드 검색" oninput="renderCardUsageView()" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+          <input type="text" id="cuKeywordSearch" placeholder="키워드검색" oninput="renderCardUsageView()" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
           <button type="button" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
         <select id="cuGroupFilter" style="width: 100%; height: 40px; padding: 10px 12px; padding-right: 44px; border: 1px solid #00A8A8 !important; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #E8F4F4; cursor: pointer; appearance: none; background-image: url(&#39;data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27%2300A8A8%27%3e%3cpolygon points=%2712,15 6,9 18,9%27%3e%3c/polygon%3e%3c/svg%3e&#39;); background-repeat: no-repeat; background-position: right 8px center; background-size: 30px; min-width: 0; outline: none; box-shadow: none;"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select>
@@ -4863,7 +4878,7 @@ body.kkul-admin #card2Content { display: block; }
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px;">
         <!-- 키워드 검색 (아이콘 제거) -->
         <div style="position: relative; display: flex; align-items: center;">
-          <input type="text" id="productKeywordSearch" placeholder="키워드 검색" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+          <input type="text" id="productKeywordSearch" placeholder="키워드검색" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
           <button type="button" onclick="applyKeywordAndCategoryFilter()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
         <!-- 정렬 드롭다운 (이연만기일) -->
@@ -4947,7 +4962,7 @@ body.kkul-admin #card2Content { display: block; }
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; min-width: 0; max-width: 100%;">
         <!-- 키워드 검색 (아이콘 제거) -->
         <div style="position: relative; display: flex; align-items: center; min-width: 0;">
-          <input type="text" id="interestKeywordSearch" placeholder="키워드 검색" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+          <input type="text" id="interestKeywordSearch" placeholder="키워드검색" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
           <button type="button" onclick="applyInterestKeywordSearch()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
         <!-- 정렬 드롭다운 (이연만기일) -->
@@ -5881,7 +5896,7 @@ body.kkul-admin #card2Content { display: block; }
       <!-- 키워드 검색: 만기지난상품 보기 아래, 한 줄 전체 -->
       <div style="margin-top: 6px;">
         <div style="position: relative; display: flex; align-items: center;">
-          <input type="text" inputmode="text" id="productKeywordSearchEval" placeholder="키워드 검색" oninput="kyungRenderList()" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+          <input type="text" inputmode="text" id="productKeywordSearchEval" placeholder="키워드검색" oninput="kyungRenderList()" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
           <button type="button" onclick="kyungRenderList()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; padding: 0; width: 51px; height: 29px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
       </div>
@@ -6049,7 +6064,7 @@ body.kkul-admin #card2Content { display: block; }
                 <option value="60">5년</option>
                 <option value="120">10년</option>
               </select>
-          <button type="button" class="honeypot-button-save" onclick="cfOpenCalViewer()" style="width:95px; height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로 보기</button>
+          <button type="button" class="honeypot-button-save" onclick="cfOpenCalViewer()" style="width:95px; height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로보기</button>
         </div></div>
         <div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: 0 0 -2px 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
 
@@ -8622,8 +8637,259 @@ function renderCashflowPage() {
 }
 
 // ---------- 일정 달력 (보기 전용) ----------
+// ===== 주식 일정: 항목 목록 · 일정 등록 · 세부 일정표 · 달력 =====
+const ST_ITEMS_KEY = 'stockScheduleItems';
+const ST_SCHED_KEY = 'stockSchedule';
+const ST_ITEMS_DEFAULT = ['배당락', '배당기준일', '배당금입금일', '배당매수'];
+function stItems() {
+  var v = null;
+  try { v = JSON.parse(localStorage.getItem(ST_ITEMS_KEY) || 'null'); } catch (e) { v = null; }
+  if (!Array.isArray(v)) {
+    v = ST_ITEMS_DEFAULT.map(function (n, i) { return { id: 'sti' + (i + 1), label: n }; });
+    try { localStorage.setItem(ST_ITEMS_KEY, JSON.stringify(v)); } catch (e) { }
+  }
+  return v;
+}
+function stSaveItems(list) { try { localStorage.setItem(ST_ITEMS_KEY, JSON.stringify(list)); } catch (e) { } }
+function stItemLabel(id) {
+  var x = stItems().find(function (i) { return i.id === id; });
+  return x ? x.label : '(삭제된 항목)';
+}
+function stSched() {
+  try { var v = JSON.parse(localStorage.getItem(ST_SCHED_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+function stSaveSched(list) { try { localStorage.setItem(ST_SCHED_KEY, JSON.stringify(list)); } catch (e) { } }
+function stStockOptions() {
+  var seen = {}, out = [];
+  loadStockTradesSafe().forEach(function (t) {
+    if (!t || !t.stockCode) return;
+    if (!seen[t.stockCode]) { seen[t.stockCode] = { code: t.stockCode, name: t.stockName || t.stockCode, alias: '' }; out.push(seen[t.stockCode]); }
+    if (t.alias) seen[t.stockCode].alias = t.alias;
+  });
+  return out.map(function (s) { s.alias = s.alias || s.name; return s; });
+}
+// 날짜순, 같은 날짜는 입력한 순서대로
+function stSortedRows() {
+  return stSched().map(function (r, i) { r._i = i; return r; }).sort(function (a, b) {
+    return a.date < b.date ? -1 : a.date > b.date ? 1 : a._i - b._i;
+  });
+}
+function stFmtDate(iso) {
+  var w = ['일', '월', '화', '수', '목', '금', '토'][cfParse(iso).getDay()];
+  return iso.slice(2, 4) + '-' + iso.slice(5, 7) + '-' + iso.slice(8, 10) + '(' + w + ')';
+}
+function stTableHtml() {
+  var rows = stSortedRows();
+  var today = cfTodayISO();
+  var target = null;
+  if (rows.some(function (r) { return r.date === today; })) target = today;
+  else rows.forEach(function (r) { if (r.date > today && (target === null || r.date < target)) target = r.date; });
+  var h = '<table id="stTable"><thead><tr><th style="width:88px;">년월일</th><th style="width:100px;">종목</th><th style="width:92px;">항목</th><th>내용</th></tr></thead><tbody>';
+  if (!rows.length) return h + '<tr><td colspan="4" style="text-align:center; color:#666; padding:18px 0;">등록된 일정이 없습니다.</td></tr></tbody></table>';
+  rows.forEach(function (r) {
+    var cls = (target !== null && r.date === target) ? 'cf-today' : '';
+    h += '<tr class="' + cls + '" data-st-id="' + r.id + '" onclick="stOpenEntry(\'' + r.id + '\')">'
+      + '<td>' + stFmtDate(r.date) + '</td><td>' + cfEsc(r.alias || r.stockName || '') + '</td>'
+      + '<td>' + cfEsc(stItemLabel(r.itemId)) + '</td><td>' + cfEsc(r.content || '') + '</td></tr>';
+  });
+  return h + '</tbody></table>';
+}
+function stRender() {
+  var w = document.getElementById('stTableWrap');
+  if (w) w.innerHTML = stTableHtml();
+}
+function stSearchGo(kw) {
+  kw = (kw || '').trim().toLowerCase();
+  var rows = document.querySelectorAll('#stTable tbody tr[data-st-id]');
+  var first = null;
+  rows.forEach(function (tr) {
+    var hit = !!kw && tr.textContent.toLowerCase().indexOf(kw) >= 0;
+    tr.classList.toggle('st-hit', hit);
+    if (hit && !first) first = tr;
+  });
+  if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+// ----- 일정 등록 (날짜 · 종목 · 항목 · 내용) -----
+function stOpenEntry(arg) {
+  var cur = null, presetDate = '';
+  if (typeof arg === 'string' && /^st/.test(arg)) cur = stSched().find(function (r) { return r.id === arg; }) || null;
+  else if (typeof arg === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(arg)) presetDate = arg;
+  var stockOpts = '<option value="">선택하세요</option>' + stStockOptions().map(function (s) {
+    return '<option value="' + cfEsc(s.code) + '"' + (cur && cur.stockCode === s.code ? ' selected' : '') + '>' + cfEsc(s.alias) + '</option>';
+  }).join('');
+  var itemOpts = '<option value="">선택하세요</option>' + stItems().map(function (it) {
+    return '<option value="' + it.id + '"' + (cur && cur.itemId === it.id ? ' selected' : '') + '>' + cfEsc(it.label) + '</option>';
+  }).join('');
+  var field = function (label, html) { return '<div class="form-group"><label class="form-label">' + label + '</label>' + html + '</div>'; };
+  var body = '<div style="margin: 0 -6px; padding: 7px 0 12px; box-sizing: border-box;">'
+    + field('날짜', '<input type="date" class="form-input" id="stDate" value="' + (cur ? cur.date : presetDate) + '">')
+    + field('종목식별', '<select class="form-select" id="stStock">' + stockOpts + '</select>')
+    + field('항목', '<select class="form-select" id="stItem">' + itemOpts + '</select>')
+    + field('내용', '<input type="text" class="form-input" id="stContent" value="' + cfEsc(cur ? (cur.content || '') : '') + '" placeholder="내용을 입력하세요">')
+    + '</div>';
+  var footer = (cur ? '<button type="button" class="honeypot-button-cancel" style="' + MEMO_BTN_STYLE + ' background-color:#FF0000; color:#FFFFFF;" onclick="stConfirmDelete(\'' + cur.id + '\')">삭제</button>' : '')
+    + '<button type="button" class="honeypot-button-cancel" style="' + MEMO_BTN_STYLE + '" onclick="cfCloseModal()">취소</button>'
+    + '<button type="button" class="honeypot-button-save" style="' + MEMO_BTN_STYLE + '" onclick="stSaveEntry(' + (cur ? '\'' + cur.id + '\'' : 'null') + ')">저장</button>';
+  cfOpenModal(cur ? '일정수정' : '일정추가', body, footer, '#00A8A8');
+}
+function stSaveEntry(id) {
+  var date = (document.getElementById('stDate').value || '').trim();
+  var code = document.getElementById('stStock').value;
+  var item = document.getElementById('stItem').value;
+  var content = (document.getElementById('stContent').value || '').trim();
+  if (!date) { showNotification('날짜를 입력하세요', 1800, 'default'); return; }
+  if (!code) { showNotification('종목을 선택하세요', 1800, 'default'); return; }
+  if (!item) { showNotification('항목을 선택하세요', 1800, 'default'); return; }
+  var stock = stStockOptions().find(function (s) { return s.code === code; });
+  var rec = { id: id || ('st' + Date.now() + Math.floor(Math.random() * 1000)), date: date, stockCode: code, stockName: stock ? stock.name : code, alias: stock ? stock.alias : '', itemId: item, content: content };
+  var list = stSched();
+  var k = id ? list.findIndex(function (r) { return r.id === id; }) : -1;
+  if (k >= 0) list[k] = rec; else list.push(rec);
+  stSaveSched(list);
+  cfCloseModal();
+  stRender();
+  showNotification('✓ 저장되었습니다', 1500, 'save');
+}
+function stConfirmDelete(id) {
+  showConfirmModal('정말로 삭제하시겠습니까?', function () {
+    stSaveSched(stSched().filter(function (r) { return r.id !== id; }));
+    cfCloseModal();
+    stRender();
+    showNotification('✓ 삭제되었습니다', 1500, 'delete');
+  }, null, '삭제', '#FF0000');
+}
+
+// ----- 항목관리 (페이지: 순서 · 추가 · 수정 · 삭제) -----
+function stOpenItemManage() { navigateTo('stock-item-manage-page'); }
+function stRenderItemManage() {
+  var box = document.getElementById('stItemList');
+  if (!box) return;
+  var items = stItems();
+  var sched = stSched();
+  var btn = function (color, label, onclick) {
+    return '<button type="button" onclick="' + onclick + '" style="height: 24px; min-width: 40px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; background-color: #FFFFFF; color: ' + color + '; border: 1px solid ' + color + ';">' + label + '</button>';
+  };
+  var arrow = function (label, onclick) {
+    return '<button type="button" onclick="' + onclick + '" style="background: #999; color: white; border: none; padding: 2px 3px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 10px; min-width: 18px; height: 24px; flex-shrink: 0;">' + label + '</button>';
+  };
+  var blank = '<span style="width: 18px; height: 24px; flex-shrink: 0;"></span>';
+  var rows = items.map(function (it, i) {
+    var n = sched.filter(function (r) { return r.itemId === it.id; }).length;
+    return '<div style="display: flex; align-items: center; gap: 8px; padding: 8px 0;' + (i < items.length - 1 ? ' border-bottom: 1px solid #E0E0E0;' : '') + '">'
+      + '<span style="font-size: 14px; font-weight: 400; color: #000000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + cfEsc(it.label) + '</span>'
+      + '<span style="margin-left: auto; margin-right: 2px; font-size: 13px; font-weight: 400; color: #888888; white-space: nowrap;">' + n + '건</span>'
+      + '<span style="display: flex; gap: 6px;">'
+      + (i === 0 ? blank : arrow('↑', "stMoveItem('" + it.id + "', -1)"))
+      + (i === items.length - 1 ? blank : arrow('↓', "stMoveItem('" + it.id + "', 1)"))
+      + btn('#00A8A8', '수정', "stOpenItemEdit('" + it.id + "')")
+      + btn('#FF0000', '삭제', "stConfirmItemDelete('" + it.id + "')")
+      + '</span></div>';
+  }).join('');
+  box.innerHTML = rows
+    ? '<div style="margin: 0 -6px; padding: 7px 5px 12px; box-sizing: border-box; border: 1px solid #00A8A8; border-radius: 12px; background-color: #FFFCF7;">' + rows + '</div>'
+    : '<div style="text-align: center; color: #666; font-size: 14px; padding: 24px 0;">항목이 없습니다.</div>';
+}
+function stMoveItem(id, dir) {
+  var list = stItems();
+  var i = list.findIndex(function (x) { return x.id === id; });
+  var j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  var t = list[i]; list[i] = list[j]; list[j] = t;
+  stSaveItems(list);
+  stRenderItemManage();
+  stRender();
+}
+function stOpenItemEdit(id) {
+  window.stItemEditId = id || null;
+  navigateTo('stock-item-edit-page');
+}
+// 항목 수정 페이지 진입 시 값 채우기
+function stPrepareItemEdit() {
+  var cur = window.stItemEditId ? stItems().find(function (x) { return x.id === window.stItemEditId; }) : null;
+  var input = document.getElementById('stItemNameInput');
+  if (input) input.value = cur ? cur.label : '';
+  var title = document.getElementById('headerTitle');
+  if (title) title.textContent = cur ? '항목수정' : '항목추가';
+}
+function stSaveItem() {
+  var name = (document.getElementById('stItemNameInput').value || '').trim();
+  if (!name) { showNotification('항목명을 입력하세요', 1800, 'default'); return; }
+  var id = window.stItemEditId;
+  var list = stItems();
+  if (list.some(function (x) { return x.id !== id && x.label === name; })) { showNotification('이미 있는 항목입니다', 1800, 'default'); return; }
+  var k = id ? list.findIndex(function (x) { return x.id === id; }) : -1;
+  if (k >= 0) list[k].label = name;
+  else list.push({ id: 'sti' + Date.now() + Math.floor(Math.random() * 1000), label: name });
+  stSaveItems(list);
+  window.stItemEditId = null;
+  stRender();
+  goBack();
+}
+function stConfirmItemDelete(id) {
+  showConfirmModal('정말로 삭제하시겠습니까?', function () {
+    stSaveItems(stItems().filter(function (x) { return x.id !== id; }));
+    stRenderItemManage();
+    stRender();
+  }, null, '삭제', '#FF0000');
+}
+
+// ----- 달력 (유동자금 달력과 같은 화면, 데이터만 주식 일정) -----
+function stOpenCal() {
+  window.cfCalSourceLock = true;
+  window.cfCalSource = 'stock';
+  cfOpenCalViewer();
+}
+function stCalDay(iso) { stOpenEntry(iso); }
+
+// 화면 스타일 (세부 일정표 표 · 강조 줄)
+(function stInitStyle() {
+  if (document.getElementById('stStyle')) return;
+  var s = document.createElement('style');
+  s.id = 'stStyle';
+  s.textContent = '#stTable { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }'
+    + '#stTable th { background:#E8E8E8; font-size:13px; font-weight:700; padding:8px 4px; border:1px solid #CFCFCF; text-align:center; }'
+    + '#stTable td { font-size:13px; font-weight:400; color:#000000; padding:7px 5px; border:1px solid #E0E0E0; text-align:left; word-break:break-all; }'
+    + '#stTable tbody tr { cursor:pointer; }'
+    + '#stTable tr.cf-today td { background-color:#FFFF00; font-weight:700; }'
+    + '#stTable tr.st-hit td { background-color:#FF0000 !important; color:#FFFFFF !important; font-weight:700; }';
+  document.head.appendChild(s);
+})();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stRender);
+else stRender();
+
+function stCalPaneHtml(y, m) {
+  const L = { rows: stSortedRows().map(function (r) { return { date: r.date, deleted: false, dir: 'x', name: (r.alias || r.stockName || '') + ' ' + stItemLabel(r.itemId) }; }) };
+  const byDate = {};
+  L.rows.forEach(r => { if (!r.deleted) (byDate[r.date] = byDate[r.date] || []).push(r); });
+  const today = cfTodayISO();
+  const first = new Date(y, m - 1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<div class="cfc-cell cfc-empty"></div>';
+  for (let d = 1; d <= days; d++) {
+    const iso = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const dw = new Date(y, m - 1, d).getDay();
+    const numColor = (cfIsHoliday(iso) || dw === 0) ? '#E60012' : (dw === 6 ? '#007BFF' : '#000000');
+    const list = byDate[iso] || [];
+    // 일정 1개: 전체 이름을 줄 바꿔서 표시 / 2개 이상: 한 줄씩 표시하고 뒤는 잘림
+    const one = list.length === 1;
+    let items = list.slice(0, 3).map(r => {
+      const c = '#00A8A8';
+      return '<div class="cfc-item' + (one ? ' cfc-one' : '') + '"><span class="cfc-dot" style="background:' + c + ';"></span><span class="cfc-name' + (one ? ' cfc-wrap' : '') + '" style="color:' + c + ';">' + cfEsc(String(r.name)) + '</span></div>';
+    }).join('');
+    if (list.length > 3) items += '<div class="cfc-more">+' + (list.length - 3) + '</div>';
+    const cls = 'cfc-cell' + (iso === today ? ' cfc-today' : '');
+    cells += '<div class="' + cls + '" onclick="stCalDay(\'' + iso + '\')"><div class="cfc-num" style="color:' + numColor + ';">' + d + '<span class="cfc-lunar">' + cfLunarLabel(y, m, d) + '</span></div>' + items + '</div>';
+  }
+  const dow = ['일', '월', '화', '수', '목', '금', '토'];
+  return '<div class="cfc-week">' + dow.map((w, i) => '<div style="color:' + (i === 0 ? '#E60012' : i === 6 ? '#007BFF' : '#333333') + ';">' + w + '</div>').join('') + '</div><div class="cfc-grid">' + cells + '</div>';
+}
+
 let cfCalViewerYM = null;
 function cfOpenCalViewer() {
+  if (!window.cfCalSourceLock) window.cfCalSource = 'cash';
+  window.cfCalSourceLock = false;
   if (!cfCalViewerYM) cfCalViewerYM = cfTodayISO().slice(0, 7);
   if (!document.getElementById('cfCalViewer')) {
     const ov = document.createElement('div');
@@ -8752,6 +9018,7 @@ function cfLunarLabel(y, m, d) {
 }
 // 한 달치 요일 줄 + 날짜 칸 HTML (현재 달과 옆 달 페이지에 공통 사용)
 function cfCalPaneHtml(y, m) {
+  if (window.cfCalSource === 'stock') return stCalPaneHtml(y, m);
   const L = cfCurrentLedger();
   const byDate = {};
   L.rows.forEach(r => { if (!r.deleted) (byDate[r.date] = byDate[r.date] || []).push(r); });
@@ -10460,6 +10727,20 @@ const pageConfig = {
     renderFunctions: ['renderStockDetail'],
     initFunctions: []
   },
+  'stock-item-manage-page': {
+    title: '항목관리',
+    showBackButton: true,
+    headerClass: '',
+    renderFunctions: ['stRenderItemManage'],
+    initFunctions: []
+  },
+  'stock-item-edit-page': {
+    title: '항목추가',
+    showBackButton: true,
+    headerClass: '',
+    renderFunctions: ['stPrepareItemEdit'],
+    initFunctions: []
+  },
   'stock-registration-page': {
     title: '주식등록',
     showBackButton: true,
@@ -10627,6 +10908,8 @@ const FIXED_BAR_PAGES = [
   { page: 'calc-prepay-page', footer: 'calcPrepayFooter', spacer: 'cpSpacer' },
   { page: 'add-product-page', footer: 'addProductFooter', spacer: 'apSpacer' },
   { page: 'stock-registration-page', footer: 'stockRegFooter', spacer: 'srSpacer', gap: 20 },
+  { page: 'stock-item-manage-page', footer: 'stItemManageFooter', spacer: 'stItemManageSpacer' },
+  { page: 'stock-item-edit-page', footer: 'stItemEditFooter', spacer: 'stItemEditSpacer' },
   { page: 'stock-detail-page', footer: 'stockDetailFooter', spacer: 'sdSpacer', gap: 20 },
   { page: 'card-detail-page', footer: 'cardDetailFooter', spacer: 'crdSpacer', gap: 40 },
   { page: 'cashflow-items-page', footer: 'cfItemsFooter', spacer: 'cfItemsSpacer' },
@@ -28444,7 +28727,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <style>
 /* 메모관리: 조건·메모 입력칸은 입력한 줄 수만큼 자동으로 늘어남 */
-input[placeholder="키워드 검색"]:focus, input#memoKeywordSearch:focus, input#productKeywordSearchEval:focus { border-color: #00A8A8 !important; outline: none !important; }
+input[placeholder="키워드검색"]:focus, input#memoKeywordSearch:focus, input#productKeywordSearchEval:focus { border-color: #00A8A8 !important; outline: none !important; }
 /* 메모관리 키워드 검색: 클릭(포커스) 시에도 청록 테두리 1px */
 input#memoKeywordSearch:focus, input#memoKeywordSearch:focus-visible { border: 1px solid #00A8A8 !important; box-shadow: none !important; outline: none !important; }
 /* 키워드 검색 강조: 일치하는 글자는 빨간 배경·흰 글자, 해당 카드(청록 테두리 안쪽)는 연한 빨간 배경 */
