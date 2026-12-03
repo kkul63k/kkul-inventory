@@ -4161,9 +4161,9 @@ body.kkul-admin #card2Content { display: block; }
             cardHtml += list.map(stockCard).join('');
           });
           if (cardHtml) {
-            html += '<div style="margin-top:30px; display:flex; flex-direction:column; gap:13px;">' +
-              '<div style="margin-bottom:3px; display:flex; align-items:center; gap:8px;"><span class="badge group-badge" style="background-color:#450909; color:#FFFFFF;">목록</span><span style="font-size:17px; font-weight:700; color:#000000;">주식목록</span></div>' +
-              '<div style="display: flex; align-items: flex-start; font-size: 13px; font-weight: 400; color: #FF0000; padding: 0 12px; line-height: 1.2; margin-top: -11px; margin-bottom: -3px;"><span style="flex-shrink: 0; width: 22px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span><div>아래의 상품카드를 선택하면,<br>상품 상세페이지를 볼 수 있습니다<br>(수정/삭제 가능)</div></div>' +
+            html += '<div style="margin-top:15px; display:flex; flex-direction:column; gap:13px;">' +
+              '<div style="margin-bottom:3px; display:flex; align-items:center; gap:15px;"><span class="badge group-badge" style="background-color:#450909; color:#FFFFFF;">목록</span><span style="font-size:17px; font-weight:700; color:#000000;">주식목록</span></div>' +
+              '<div style="display: flex; align-items: flex-start; font-size: 13px; font-weight: 400; color: #FF0000; padding: 0 12px; line-height: 1.2; margin-top: -11px; margin-bottom: -5px;"><span style="flex-shrink: 0; width: 22px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span><div>아래의 상품카드를 선택하면,<br>상품 상세페이지를 볼 수 있습니다<br>(수정/삭제 가능)</div></div>' +
               '</div>' + cardHtml;
           }
           results.innerHTML = html;
@@ -4459,7 +4459,7 @@ body.kkul-admin #card2Content { display: block; }
             var pos = computeStockPositions(trades).filter(function (p) { return p.group === key.group && p.stockCode === key.code; })[0];
             var rs = { realized: 0, dividend: 0, basis: 0, fee: 0, tax: 0 };
             if (pos) pos.events.forEach(function (e) { rs.realized += e.realized; rs.dividend += e.dividend; rs.basis += e.basis; rs.fee += e.fee; rs.tax += e.tax; });
-            var name = rows[0].t.stockName || '';
+            var name = (pos && pos.stockName) || rows[0].t.stockName || '';
             var holdBody = pos ? tightRows(row('보유수량', fmt(pos.qty) + '주') + row('평균단가', pos.holding ? fmt(pos.avgPrice) : '-') + row('매수금액(보유분)', pos.holding ? fmt(pos.cost) : '-') + row('배당받은 횟수', pos.divCount + '회') + row('최초 체결일', pos.firstDate || '-') + row('최근 체결일', pos.lastDate || '-')) : '';
 
 
@@ -4716,6 +4716,8 @@ body.kkul-admin #card2Content { display: block; }
                 rec.id = old.id || rec.id;
                 rec.savedAt = old.savedAt || rec.savedAt;
                 editList[window.stockEditIndex] = rec;
+                // 종목 공통값(그룹·종목코드·종목명·종목식별)은 수정 전 같은 종목의 모든 체결에 일률 적용 (체결일·단가·수량 등은 해당 체결만)
+                editList.forEach(function (t) { if (t && t.group === old.group && t.stockCode === old.stockCode) { t.group = rec.group; t.stockCode = rec.stockCode; t.stockName = rec.stockName; t.alias = rec.alias; } });
                 localStorage.setItem('stockTrades', JSON.stringify(editList));
               } catch (e) {
                 showNotification('수정에 실패했습니다', 2000, 'default', btn);
