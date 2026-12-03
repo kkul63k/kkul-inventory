@@ -2763,6 +2763,7 @@ body.kkul-admin #card2Content { display: block; }
             });
             var p = { idKey: key, group: rows[0].group, stockCode: rows[0].stockCode, stockName: rows[rows.length - 1].stockName,
               alias: (rows.filter(function (r) { return r.alias; }).pop() || {}).alias || '',
+              market: (rows.filter(function (r) { return r.market; }).pop() || {}).market || '',
               qty: 0, cost: 0, events: [], firstDate: rows[0].tradeDate, lastDate: rows[rows.length - 1].tradeDate,
               buyCount: 0, sellCount: 0, divCount: 0 };
             rows.forEach(function (r) {
@@ -2820,14 +2821,14 @@ body.kkul-admin #card2Content { display: block; }
           var sel = function (key, label, options) {
             return '<div style="flex:1; min-width:0;">' +
               '<select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:' + (stockFilter[key] !== 'all' ? '2px solid #FF9800' : '1px solid #00A8A8') + ' !important;" onchange="setStockFilter(\'' + key + '\', this.value)">' +
-              options.map(function (o) { return '<option value="' + o[0] + '"' + (stockFilter[key] === o[0] ? ' selected' : '') + '>' + (o[0] === 'all' ? label + ' 전체' : o[1]) + '</option>'; }).join('') +
+              options.map(function (o) { return '<option value="' + o[0] + '"' + (stockFilter[key] === o[0] ? ' selected' : '') + '>' + (o[0] === 'all' ? (o[1] || label + ' 전체') : o[1]) + '</option>'; }).join('') +
               '</select></div>';
           };
           box.innerHTML = '<div style="display:flex; gap:12px; margin-bottom:6px;">' +
             sel('group', '그룹', [['all', '']].concat(groups.map(function (g) { return [g, g]; }))) +
             sel('year', '년도', [['all', '']].concat(years.map(function (y) { return [y, y + '년']; }))) +
             '</div><div style="display:flex; gap:12px; margin-bottom:6px;">' +
-            sel('tradeType', '구분', [['all', ''], ['매수', '매수'], ['매도', '매도'], ['배당', '배당']]) +
+            sel('tradeType', '체결', [['all', '체결 전체'], ['매수', '매수'], ['매도', '매도'], ['배당', '배당']]) +
             sel('holding', '보유', [['all', ''], ['holding', '보유중'], ['closed', '정리완료']]) +
             '</div>';
         }
@@ -4132,9 +4133,11 @@ body.kkul-admin #card2Content { display: block; }
             return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" data-key="' + cfEsc(p.idKey) + '" onclick="openStockDetailFromCard(this)" style="background-color:#FFFFFF; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
-              '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
+              '<div style="flex:1; min-width:0;"></div>' +
+              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:4px;">' + p.market + '</span>' : '') +
               status + '</div>' +
-              '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:flex-end; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.stockCode + (p.alias ? '/' + p.alias : '')) + '</span></div>' +
+              '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
+              '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
               listBody +
               '</div>';
           };
@@ -4214,6 +4217,16 @@ body.kkul-admin #card2Content { display: block; }
               <option value="배우자">배우자</option>
             </select>
           </div>
+        </div>
+
+        <!-- 국내외구분 (그룹명 오른쪽) -->
+        <div class="add-product-field">
+          <label class="add-product-label">국내외구분</label>
+          <select class="add-product-input" id="stockMarket" data-filled="false" data-placeholder="true">
+            <option value="">선택하세요</option>
+            <option value="국내">국내</option>
+            <option value="외국">외국</option>
+          </select>
         </div>
 
         <!-- 종목명 (예시는 흐리게) -->
@@ -4354,6 +4367,7 @@ body.kkul-admin #card2Content { display: block; }
             var g = v('stockGroupName');
             return {
               group: g,
+              market: v('stockMarket'),
               stockName: v('stockName'), stockCode: v('stockCode'), alias: v('stockAlias'),
               tradeType: v('stockTradeType'), tradeDate: v('stockTradeDate'),
               price: num(v('stockTradePrice')), qty: num(v('stockTradeQty')),
@@ -4560,9 +4574,11 @@ body.kkul-admin #card2Content { display: block; }
             box.innerHTML = '<div class="summary-card" style="margin-top:0 !important; margin-bottom:0 !important;">' +
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
-              '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
+              '<div style="flex:1; min-width:0;"></div>' +
+              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:4px;">' + pos.market + '</span>' : '') +
               (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
-              '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:flex-end; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(key.code + ((pos && pos.alias) ? '/' + pos.alias : '')) + '</span></div>' +
+              '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
+              '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(key.code) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc((pos && pos.alias) || '') + '</span></div>' +
               detailCards + '</div>' + tradeCards;              detailCards + '</div>' + tradeCards;
             stFitNameAlign();
             // 체결 수정 후 돌아왔을 때: 방금 수정한 체결 카드 위치로 스크롤
@@ -4636,7 +4652,7 @@ body.kkul-admin #card2Content { display: block; }
             if (!window.stockEditPending) {
               // 새 등록: 이전에 입력하거나 저장한 값이 남지 않도록 모든 입력칸을 비움
               window.stockEditIndex = null;
-              ['stockGroupName', 'stockTradeType'].forEach(function (id) {
+              ['stockGroupName', 'stockMarket', 'stockTradeType'].forEach(function (id) {
                 var sel = document.getElementById(id); if (sel && sel.tagName === 'SELECT') sel.selectedIndex = 0;
               });
               ['stockName', 'stockCode', 'stockAlias', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
@@ -4657,6 +4673,7 @@ body.kkul-admin #card2Content { display: block; }
             var groupSel = document.getElementById('stockGroupName');
             var hasOpt = groupSel && Array.prototype.some.call(groupSel.options, function (o) { return o.value === rec.group; });
             if (groupSel) groupSel.value = rec.group;
+            var mkSel = document.getElementById('stockMarket'); if (mkSel) mkSel.value = rec.market || '';
             set('stockName', rec.stockName); set('stockCode', rec.stockCode); set('stockAlias', rec.alias);
             set('stockTradeType', rec.tradeType); set('stockTradeDate', rec.tradeDate);
             set('stockTradePrice', rec.price); set('stockTradeQty', rec.qty);
@@ -4705,7 +4722,7 @@ body.kkul-admin #card2Content { display: block; }
             var c = calcStockAmounts(f);
             var rec = {
               id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-              group: f.group, stockName: f.stockName, stockCode: f.stockCode, alias: f.alias,
+              group: f.group, market: f.market, stockName: f.stockName, stockCode: f.stockCode, alias: f.alias,
               tradeType: f.tradeType, tradeDate: f.tradeDate,
               price: f.price, qty: f.qty, feeRate: f.feeRate, sellTaxRate: f.sellTaxRate,
               dividendAmount: f.dividendAmount, broker: f.broker, memo: f.memo,
@@ -8565,8 +8582,20 @@ function stFitAliasCards() {
     if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
   });
 }
+// 주식 카드 종목명: 14px에서 넘치면 0.5px씩 줄여 12px까지, 그래도 넘치면 줄바꿈
+function stFitNameRows() {
+  document.querySelectorAll('.stNameRow').forEach(function (el) {
+    if (el.offsetParent === null) return;
+    el.style.whiteSpace = 'nowrap';
+    var fs = 14;
+    el.style.fontSize = fs + 'px';
+    while (el.scrollWidth > el.clientWidth && fs > 12) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
+  });
+}
 function stFitNameAlign() {
   stFitAliasCards();
+  stFitNameRows();
   document.querySelectorAll('.stNameFit').forEach(function (el) {
     if (el.offsetParent === null) return; // 화면에 없는 페이지는 보일 때 다시 계산
     const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
@@ -8766,7 +8795,7 @@ function stTableHtml() {
   var target = null;
   if (rows.some(function (r) { return r.date === today; })) target = today;
   else rows.forEach(function (r) { if (r.date > today && (target === null || r.date < target)) target = r.date; });
-  var h = '<table id="stTable"><thead><tr><th style="width:88px;">년월일</th><th style="width:100px;">종목</th><th style="width:92px;">항목</th><th>내용</th></tr></thead><tbody>';
+  var h = '<table id="stTable"><thead><tr><th style="width:88px;">년월일</th><th style="width:100px;">종목식별</th><th style="width:92px;">항목</th><th>내용</th></tr></thead><tbody>';
   if (!rows.length) return h + '<tr><td colspan="4" style="text-align:center; color:#666; padding:18px 0;">등록된 일정이 없습니다.</td></tr></tbody></table>';
   rows.forEach(function (r) {
     var cls = (target !== null && r.date === target) ? 'cf-today' : '';
@@ -8972,7 +9001,7 @@ function stCalDayEdit(id) {
   var s = document.createElement('style');
   s.id = 'stStyle';
   s.textContent = '#stTable { width:487px; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:14px; line-height:1.2; }'
-    + '#stTable th { background:#F5F5F5; color:#333; font-size:15px; font-weight:700; padding:4px 3px; border:1px solid #D9D9D9; text-align:center; white-space:nowrap; }'
+    + '#stTable th { background:#F5F5F5; color:#333; font-size:14px; font-weight:700; padding:4px 3px; border:1px solid #D9D9D9; text-align:center; white-space:nowrap; }'
     + '#stTable td { font-size:14px; font-weight:400; color:#000000; padding:5px 4px; border:1px solid #E6E6E6; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }'
     + '#stTable tbody td:first-child { text-align:center; }'
     + '#stTable th { position:sticky; top:0; }'
@@ -19546,6 +19575,7 @@ function showSettingToast(message) {
 // ============================================
 const STOCK_FIELD_DEFAULTS = {
   groupName:  { label: '그룹명', control: 'stockGroupName', items: ['본인', '배우자'] },
+  market:     { label: '국내외구분', control: 'stockMarket', items: ['국내', '외국'] },
   stockName:  { label: '종목명', control: 'stockName' },
   stockCode:  { label: '종목코드', control: 'stockCode' },
   stockAlias: { label: '종목식별', control: 'stockAlias' },
@@ -19577,6 +19607,7 @@ function loadStockFieldsConfig() {
     if (cfg.fields[id]) return;
     const d = STOCK_FIELD_DEFAULTS[id];
     cfg.fields[id] = { label: d.label, items: d.items ? [...d.items] : undefined };
+    if (id === 'market') { const ag = cfg.order.indexOf('groupName'); if (ag >= 0) { cfg.order.splice(ag + 1, 0, id); return; } }
     const afterCode = id === 'stockAlias' ? cfg.order.indexOf('stockCode') : -1;
     if (afterCode >= 0) { cfg.order.splice(afterCode + 1, 0, id); return; }
     const at = cfg.order.indexOf('memo');
