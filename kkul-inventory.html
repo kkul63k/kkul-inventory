@@ -4061,7 +4061,7 @@ body.kkul-admin #card2Content { display: block; }
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             return '<div class="stock-summary-body">' +
-              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유종목</span>' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">종목</span></div>',
+              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#00A8A8;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">종목</span></span></div>',
                 row('매수금액(보유분)', won(t.holdCost)),
                 row('평가금액', sAmt),
                 row('평가손익', sPL, allPriced && t.holdCount > 0 ? plColor(t.valPL) : undefined),
@@ -4132,7 +4132,7 @@ body.kkul-admin #card2Content { display: block; }
               row('평가금액', valAmt !== null ? won(valAmt) : NA),
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined),
               row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined)];
-            var listBody = sect([row('보유수량', fmt(p.qty) + '주'), row('평균단가', p.holding ? won(p.avgPrice) : '-')].concat(curRows), 0) +
+            var listBody = sect([stQtyRow(fmt(p.qty)), row('평균단가', p.holding ? won(p.avgPrice) : '-')].concat(curRows), 0) +
               sect([row('매수금액(보유분)', p.holding ? won(p.cost) : '-')].concat(evalRowsArr), 20) +
               sect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', pct(rate), plColor(rate)),
@@ -4571,7 +4571,7 @@ body.kkul-admin #card2Content { display: block; }
               row('평가손익', dValPL !== null ? pl(dValPL) : dNA, dValPL !== null ? plColor(dValPL) : undefined),
               row('평가수익률', dValPct !== null ? dPct(dValPct) : dNA, dValPct !== null ? plColor(dValPct) : undefined)];
             var detailCards = pos ? (
-              dSect([row('보유수량', fmt(dp.qty) + '주'), row('평균단가', dp.holding ? fmt(dp.avgPrice) : '-')].concat(dCurRows), 0) +
+              dSect([stQtyRow(fmt(dp.qty)), row('평균단가', dp.holding ? fmt(dp.avgPrice) : '-')].concat(dCurRows), 0) +
               dSect([row('매수금액(보유분)', dp.holding ? fmt(dp.cost) : '-')].concat(dEvalArr), 20) +
               dSect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', dPct(dRate), plColor(dRate)),
@@ -8595,6 +8595,12 @@ function stFitAliasCards() {
     if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
   });
 }
+// 주식 카드 보유수량 줄: 제목·숫자 청록 굵게, '주'는 12px 굵게, 숫자 바로 뒤 오른쪽 정렬 (목록·상세 공통)
+function stQtyRow(n) {
+  return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
+    '<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유수량</span>' +
+    '<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#00A8A8;">' + n + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">주</span></span></div>';
+}
 // 주식 카드 종목명: 14px에서 넘치면 0.5px씩 줄여 12px까지, 그래도 넘치면 줄바꿈
 function stFitNameRows() {
   document.querySelectorAll('.stNameRow').forEach(function (el) {
@@ -9046,11 +9052,10 @@ function stCalPaneHtml(y, m) {
     const dw = new Date(y, m - 1, d).getDay();
     const numColor = (cfIsHoliday(iso) || dw === 0) ? '#E60012' : (dw === 6 ? '#007BFF' : '#000000');
     const list = byDate[iso] || [];
-    // 일정 1개: 전체 이름을 줄 바꿔서 표시 / 2개 이상: 한 줄씩 표시하고 뒤는 잘림
-    const one = list.length === 1;
+    // 주식 달력 칸: 1건은 칸 전체(최대 4줄), 2건은 각 2줄, 3건 이상은 한 줄씩 / 글자 11px, 넘치면 9px까지 줄이고 나머지는 …
+    const kind = list.length === 1 ? 'stc-clamp5' : (list.length === 2 ? 'stc-clamp2' : 'stc-line');
     let items = list.slice(0, 3).map(r => {
-      const c = '#FF00FF';
-      return '<div class="cfc-item' + (one ? ' cfc-one' : '') + '"><span class="cfc-dot" style="background:' + c + ';"></span><span class="cfc-name' + (one ? ' cfc-wrap' : '') + '" style="color:#FF00FF;">' + cfEsc(String(r.name)) + '</span></div>';
+      return '<div class="stc-item ' + kind + '"><span class="stc-txt"><span class="cfc-dot" style="background:#FF00FF;"></span>' + cfEsc(String(r.name)) + '</span></div>';
     }).join('');
     if (list.length > 3) items += '<div class="cfc-more">+' + (list.length - 3) + '</div>';
     const cls = 'cfc-cell' + (iso === today ? ' cfc-today' : '');
@@ -9060,6 +9065,19 @@ function stCalPaneHtml(y, m) {
   return '<div class="cfc-week">' + dow.map((w, i) => '<div style="color:' + (i === 0 ? '#E60012' : i === 6 ? '#007BFF' : '#333333') + ';">' + w + '</div>').join('') + '</div><div class="cfc-grid">' + cells + '</div>';
 }
 
+// 주식 달력 칸 글자: 11px에서 넘치면 0.5px씩 줄여 9px까지, 그래도 넘치면 … 으로 줄임
+function stCalFitItems(root) {
+  root.querySelectorAll('.stc-item').forEach(function (it) {
+    var txt = it.querySelector('.stc-txt');
+    if (!txt) return;
+    var size = 11;
+    var apply = function (v) { it.style.fontSize = v + 'px'; it.style.lineHeight = (v * 1.1) + 'px'; };
+    apply(size);
+    var cell = it.closest('.cfc-cell');
+    var over = function () { return it.classList.contains('stc-line') ? (txt.scrollWidth > txt.clientWidth + 1) : (cell.scrollHeight > cell.clientHeight + 1 || it.scrollHeight > it.clientHeight + 2); };
+    while (over() && size > 9) { size = Math.max(9, size - 0.5); apply(size); }
+  });
+}
 let cfCalViewerYM = null;
 function cfOpenCalViewer() {
   if (!window.cfCalSourceLock) window.cfCalSource = 'cash';
@@ -9221,6 +9239,7 @@ function cfCalPaneHtml(y, m) {
 }
 // 일정 1개인 칸: 칸 안에 다 들어가면 그대로, 넘치면 글자를 0.5px씩 자동으로 줄임 (칸 높이는 고정)
 function cfCalFitOneItems(root) {
+  stCalFitItems(root);
   root.querySelectorAll('.cfc-cell .cfc-name.cfc-wrap').forEach(el => {
     const cell = el.closest('.cfc-cell');
     // 줄 상자(부모)의 기본 줄 높이가 글자보다 커서 줄 간격이 벌어짐 → 부모도 같은 크기로 맞추고 줄 높이를 글자의 약 1.17배(기존 간격의 절반)로
@@ -9265,6 +9284,13 @@ function cfRenderCalViewer() {
     #cfCalViewer .cfc-item.cfc-one .cfc-dot { display:inline-block; vertical-align:-1px; margin-right:3px; }
     #cfCalViewer .cfc-name.cfc-wrap { display:inline; flex:none; white-space:normal; word-break:break-all; line-height:1; }
     #cfCalViewer .cfc-more { font-size:11px; color:#666; }
+    #cfCalViewer .stc-item { font-size:11px; line-height:1.1; color:#FF00FF; }
+    #cfCalViewer .stc-item.stc-clamp5 { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
+    #cfCalViewer .stc-item.stc-clamp2 { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin-bottom:2px; }
+    #cfCalViewer .stc-item.stc-line { display:block; }
+    #cfCalViewer .stc-item.stc-line .stc-txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #cfCalViewer .stc-txt { display:block; word-break:break-all; }
+    #cfCalViewer .stc-item .cfc-dot { display:inline-block; width:4px; height:4px; vertical-align:middle; margin-right:3px; }
     #cfCalDay { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; }
     #cfCalDay .cfc-box { background:#FFFFFF; border-radius:12px; width:calc(100% - 28px); max-width:424px; max-height:70vh; overflow-y:auto; padding:14px; }
   </style>
