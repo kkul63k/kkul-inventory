@@ -2715,10 +2715,10 @@ body.kkul-admin #card2Content { display: block; }
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stockFilterBar"><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;group&#39;, this.value)"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;year&#39;, this.value)"><option value="all" selected="">년도 전체</option></select></div></div><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;tradeType&#39;, this.value)"><option value="all" selected="">구분 전체</option><option value="매수">매수</option><option value="매도">매도</option><option value="배당">배당</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;holding&#39;, this.value)"><option value="all" selected="">보유 전체</option><option value="holding">보유중</option><option value="closed">정리완료</option></select></div></div></div>
       <!-- 키워드 검색 필드 (필터 아래 일렬, 주황색 테두리) -->
-      <div style="position: relative; display: flex; align-items: center; margin-top: 0;">
-        <input type="text" id="stockKeywordSearch" oninput="setStockKeyword(kwLive(this.value))" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
-        <button type="button" onclick="setStockKeyword(document.getElementById('stockKeywordSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
-      </div>
+      <div id="stockKwHolder" style="display:none;"><div id="stockKwWrap" style="position: relative; display: flex; align-items: center; margin-top: 0;">
+        <input type="text" id="stockKeywordSearch" oninput="setStockKeyword(kwLive(this.value))" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 50px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+        <button type="button" onclick="setStockKeyword(document.getElementById('stockKeywordSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: auto; height: 28px; padding: 0 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
+      </div></div>
       <div id="stockListContainer" style="margin-top: 0;"><div style="padding:24px 8px; text-align:center; color:#888888; font-size:14px;">등록된 주식이 없습니다. 주식등록에서 체결 내역을 저장해 주세요.</div></div>
 
       <script>
@@ -2746,7 +2746,7 @@ body.kkul-admin #card2Content { display: block; }
         // ===== 주식목록 =====
         // 취득가 = 매수 금액 + 매수 수수료 누적, 평균단가 = 이동평균법 (전체 체결 이력으로 계산)
         // 필터(그룹·연도·보유·구분)는 합계와 목록에만 적용: 평균단가는 항상 전체 이력 기준
-        var stockFilter = { group: 'all', year: 'all', holding: 'all', tradeType: 'all', keyword: '' };
+        var stockFilter = { group: 'all', year: 'all', holding: 'all', market: 'all', tradeType: 'all', keyword: '' };
 
         // 주식 식별: 그룹명 + 종목코드 + 종목식별 세 가지가 같으면 같은 주식 (종목명은 식별에 쓰지 않음)
         function stIdKey(o) { return JSON.stringify([o.group || '', o.stockCode || '', o.alias || '']); }
@@ -2798,6 +2798,7 @@ body.kkul-admin #card2Content { display: block; }
 
         function passesPosition(p, f) {
           if (f.group !== 'all' && p.group !== f.group) return false;
+          if (f.market && f.market !== 'all' && p.market !== f.market) return false;
           var kw = String(f.keyword || '').trim().toLowerCase();
           if (kw && (String(p.stockName || '') + ' ' + String(p.stockCode || '') + ' ' + String(p.group || '')).toLowerCase().indexOf(kw) < 0) return false;
           if (f.holding === 'holding' && !p.holding) return false;
@@ -2824,13 +2825,25 @@ body.kkul-admin #card2Content { display: block; }
               options.map(function (o) { return '<option value="' + o[0] + '"' + (stockFilter[key] === o[0] ? ' selected' : '') + '>' + (o[0] === 'all' ? (o[1] || label + ' 전체') : o[1]) + '</option>'; }).join('') +
               '</select></div>';
           };
-          box.innerHTML = '<div style="display:flex; gap:12px; margin-bottom:6px;">' +
+          var sigHtml = '<div style="display:flex; gap:12px; margin-bottom:6px;">' +
             sel('group', '그룹', [['all', '']].concat(groups.map(function (g) { return [g, g]; }))) +
             sel('year', '년도', [['all', '']].concat(years.map(function (y) { return [y, y + '년']; }))) +
             '</div><div style="display:flex; gap:12px; margin-bottom:6px;">' +
             sel('tradeType', '체결', [['all', '체결 전체'], ['매수', '매수'], ['매도', '매도'], ['배당', '배당']]) +
+            sel('market', '국내외', [['all', ''], ['국내', '국내'], ['외국', '외국']]) +
+            '</div><div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:0;">' +
             sel('holding', '보유', [['all', ''], ['holding', '보유중'], ['closed', '정리완료']]) +
+            '<div id="stockKwSlot" style="position:relative; min-width:0;"></div>' +
             '</div>';
+          // 내용이 같으면 다시 그리지 않음 (키워드 입력 중 입력칸이 포커스를 잃지 않게)
+          if (box.getAttribute('data-sig') === sigHtml) return;
+          var kwWrap = document.getElementById('stockKwWrap');
+          var kwHolder = document.getElementById('stockKwHolder');
+          if (kwWrap && kwHolder) kwHolder.appendChild(kwWrap);
+          box.innerHTML = sigHtml;
+          box.setAttribute('data-sig', sigHtml);
+          var kwSlot = document.getElementById('stockKwSlot');
+          if (kwWrap && kwSlot) kwSlot.appendChild(kwWrap);
         }
 
         // 주식 현재가·등락률: 구글 시트(stock_link)를 스크립트 방식(JSONP)으로 읽음 (휴대폰 파일 열기에서도 차단되지 않음)
@@ -4048,7 +4061,7 @@ body.kkul-admin #card2Content { display: block; }
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             return '<div class="stock-summary-body">' +
-              sect([row('보유종목', t.holdCount + '종목'),
+              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유종목</span>' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">종목</span></div>',
                 row('매수금액(보유분)', won(t.holdCost)),
                 row('평가금액', sAmt),
                 row('평가손익', sPL, allPriced && t.holdCount > 0 ? plColor(t.valPL) : undefined),
@@ -4134,7 +4147,7 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:4px;">' + p.market + '</span>' : '') +
+              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
               status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
@@ -4575,7 +4588,7 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:4px;">' + pos.market + '</span>' : '') +
+              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
               (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(key.code) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc((pos && pos.alias) || '') + '</span></div>' +
@@ -4921,7 +4934,7 @@ body.kkul-admin #card2Content { display: block; }
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px;">
         <!-- 키워드 검색 (아이콘 제거) -->
         <div style="position: relative; display: flex; align-items: center;">
-          <input type="text" id="productKeywordSearch" placeholder="키워드검색" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
+          <input type="text" id="productKeywordSearch" placeholder="키워드검색" oninput="applyKeywordAndCategoryFilter()" style="width: 100%; padding: 10px 12px; padding-right: 50px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;">
           <button type="button" onclick="applyKeywordAndCategoryFilter()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
         <!-- 정렬 드롭다운 (이연만기일) -->
@@ -22297,7 +22310,7 @@ function renderMainPageSummaryCards() {
     try {
       // 메인 주식요약은 목록 필터와 무관하게 전체 총괄을 보여준다 (필터 잠시 해제 후 복원)
       var savedStockFilter = Object.assign({}, stockFilter);
-      stockFilter = { group: 'all', year: 'all', holding: 'all', tradeType: 'all', keyword: '' };
+      stockFilter = { group: 'all', year: 'all', holding: 'all', market: 'all', tradeType: 'all', keyword: '' };
       renderStockList();
       var stockFirst = document.getElementById('stockListContainer') && document.getElementById('stockListContainer').firstElementChild;
       var slot = document.getElementById('stockSummarySlot');
