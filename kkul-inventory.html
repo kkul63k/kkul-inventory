@@ -2707,8 +2707,11 @@ body.kkul-admin #card2Content { display: block; }
 
     <!-- 주식목록 페이지: 총괄 → 그룹별 총괄(본인, 배우자) → 개별 종목 카드 (적금목록과 동일 형식, 예시 데이터) -->
     <div id="stock-item-manage-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemEdit(null)" style="width: 100%; height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 700;">항목추가</button><div id="stItemList" style="margin-top: 14px;"></div></div><div id="stItemManageSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemManageFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button></div></div><div id="stock-item-edit-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><div class="form-group"><label class="form-label">항목명</label><input type="text" class="form-input" id="stItemNameInput" placeholder="예) 배당락"></div></div><div id="stItemEditSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemEditFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button><button type="button" class="honeypot-button-save" onclick="stSaveItem()">저장</button></div></div>
-    <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
+    <div id="stock-schedule-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:10px;"><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목추가</button><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로보기</button></div><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width:100%; height:40px; box-sizing:border-box; padding:10px 12px; border:1px solid #FF9800; border-radius:4px; font-size:13px; font-weight:400; background-color:#FFFFFF; color:#000000; outline:none;"><div id="stTableWrap" style="margin-top:10px; background:#FFFFFF; border-radius:12px; padding:10px; box-sizing:border-box; border:1px solid #00A8A8;"></div></div>
+    </div>
+
+    <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stockFilterBar"><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;group&#39;, this.value)"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;year&#39;, this.value)"><option value="all" selected="">년도 전체</option></select></div></div><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;tradeType&#39;, this.value)"><option value="all" selected="">구분 전체</option><option value="매수">매수</option><option value="매도">매도</option><option value="배당">배당</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;holding&#39;, this.value)"><option value="all" selected="">보유 전체</option><option value="holding">보유중</option><option value="closed">정리완료</option></select></div></div></div>
       <!-- 키워드 검색 필드 (필터 아래 일렬, 주황색 테두리) -->
       <div style="position: relative; display: flex; align-items: center; margin-top: 0;">
@@ -4297,6 +4300,17 @@ body.kkul-admin #card2Content { display: block; }
             show('stockSellTaxField', t === '매도');
             show('stockDividendField', isDiv);
             show('stockPreviewBox', !isDiv, 'block');  // 배당 선택 시 계산 미리보기 숨김
+            stFixBrokerRow();
+          }
+          // 2열 배치에서 증권사가 혼자 남는 줄이면 한 줄 전체를 차지
+          function stFixBrokerRow() {
+            var b = document.getElementById('stockBrokerField');
+            if (!b) return;
+            var vis = [].filter.call(document.querySelectorAll('#stockRegForm .add-product-field'), function (el) {
+              return !el.querySelector('#stockMemo') && getComputedStyle(el).display !== 'none';
+            });
+            var alone = vis.length % 2 === 1 && vis[vis.length - 1] === b;
+            b.style.gridColumn = alone ? '1 / -1' : '';
           }
           document.addEventListener('DOMContentLoaded', applyStockTradeTypeFields);
           applyStockTradeTypeFields();
@@ -4622,6 +4636,10 @@ body.kkul-admin #card2Content { display: block; }
               ['stockName', 'stockCode', 'stockAlias', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
                 var el = document.getElementById(id); if (el) el.value = '';
               });
+              // 체결일자는 오늘 날짜로 자동 입력 (서울 기준)
+              var tdEl = document.getElementById('stockTradeDate');
+              if (tdEl && typeof cfTodayISO === 'function') tdEl.value = cfTodayISO();
+              if (typeof stSyncTradeDateText === 'function') stSyncTradeDateText();
               if (typeof applyStockTradeTypeFields === 'function') applyStockTradeTypeFields();
               updateStockPreview();
               return;
@@ -8159,6 +8177,7 @@ const i18n = {
       'menu-settings': '메뉴설정',
       'product-field-settings': '적금등록필드설정',
       'stock-list': '주식목록',
+      'stock-schedule': '주식일정',
       'stock-registration': '주식등록',
       'stock-field-settings': '주식등록필드설정',
       'card-field-settings': '카드등록필드설정',
@@ -8217,6 +8236,7 @@ let menuStructure = [
     icon: '📈',
     submenu: [
       { id: 'stock-list', label: '주식목록' },
+      { id: 'stock-schedule', label: '주식일정' },
       { id: 'stock-registration', label: '주식등록' },
       { id: 'stock-field-settings', label: '주식등록필드설정' }
     ]
@@ -10718,6 +10738,13 @@ const pageConfig = {
     showBackButton: true,
     headerClass: '',
     renderFunctions: ['renderStockList'],
+    initFunctions: []
+  },
+  'stock-schedule-page': {
+    title: '주식일정',
+    showBackButton: true,
+    headerClass: '',
+    renderFunctions: ['stRender'],
     initFunctions: []
   },
   'stock-detail-page': {
@@ -13624,6 +13651,7 @@ function navigateToSubmenu(submenuId) {
                  submenuId === 'stock-field-settings' ? 'stock-field-settings-page' :
                  submenuId === 'card-field-settings' ? 'card-field-settings-page' :
                  submenuId === 'stock-list' ? 'stock-list-page' :
+                 submenuId === 'stock-schedule' ? 'stock-schedule-page' :
                  submenuId === 'stock-registration' ? 'stock-registration-page' :
                  submenuId === 'basic-settings' ? 'basic-settings-page' :
                  submenuId === 'interest-total' ? 'interest-total-page' :
@@ -19408,6 +19436,7 @@ const STOCK_FIELD_DEFAULTS = {
   groupName:  { label: '그룹명', control: 'stockGroupName', items: ['본인', '배우자'] },
   stockName:  { label: '종목명', control: 'stockName' },
   stockCode:  { label: '종목코드', control: 'stockCode' },
+  stockAlias: { label: '종목식별', control: 'stockAlias' },
   tradeType:  { label: '체결구분', control: 'stockTradeType', items: ['매수', '매도', '배당'] },
   tradeDate:  { label: '체결일자', control: 'stockTradeDate' },
   tradePrice: { label: '체결가격', control: 'stockTradePrice' },
@@ -19436,6 +19465,8 @@ function loadStockFieldsConfig() {
     if (cfg.fields[id]) return;
     const d = STOCK_FIELD_DEFAULTS[id];
     cfg.fields[id] = { label: d.label, items: d.items ? [...d.items] : undefined };
+    const afterCode = id === 'stockAlias' ? cfg.order.indexOf('stockCode') : -1;
+    if (afterCode >= 0) { cfg.order.splice(afterCode + 1, 0, id); return; }
     const at = cfg.order.indexOf('memo');
     if (at >= 0) cfg.order.splice(at, 0, id); else cfg.order.push(id);
   });
@@ -26312,6 +26343,7 @@ function resetMenuStructure() {
             icon: '📈',
             submenu: [
               { id: 'stock-list', label: '주식목록' },
+              { id: 'stock-schedule', label: '주식일정' },
               { id: 'stock-registration', label: '주식등록' },
               { id: 'stock-field-settings', label: '주식등록필드설정' }
             ]
@@ -26873,6 +26905,14 @@ function loadMenuData() {
           if (tgt && Array.isArray(tgt.submenu) && !tgt.submenu.some(x => x.id === mv.fid)) tgt.submenu.push(mv.item);
         });
         try { localStorage.setItem('fieldSettingsMoveV1', '1'); } catch (e) {}
+      }
+      if (!localStorage.getItem('stockSchedMenuV1')) {
+        const stM = menuStructure.find(m => m.id === 'stock-management');
+        if (stM && Array.isArray(stM.submenu) && !stM.submenu.some(x => x.id === 'stock-schedule')) {
+          const li = stM.submenu.findIndex(x => x.id === 'stock-list');
+          stM.submenu.splice(li >= 0 ? li + 1 : stM.submenu.length, 0, { id: 'stock-schedule', label: '주식일정' });
+        }
+        try { localStorage.setItem('stockSchedMenuV1', '1'); } catch (e) {}
       }
       if (!localStorage.getItem('databackupMenuV1')) {
         if (!menuStructure.some(m => m.id === 'databackup')) menuStructure.push({ id: 'databackup', label: '데이터백업', icon: '💾' });
