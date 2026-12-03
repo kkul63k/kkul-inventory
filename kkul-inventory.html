@@ -2708,7 +2708,7 @@ body.kkul-admin #card2Content { display: block; }
     <!-- 주식목록 페이지: 총괄 → 그룹별 총괄(본인, 배우자) → 개별 종목 카드 (적금목록과 동일 형식, 예시 데이터) -->
     <div id="stock-item-manage-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemEdit(null)" style="width: 100%; height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 700;">항목추가</button><div id="stItemList" style="margin-top: 14px;"></div></div><div id="stItemManageSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemManageFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button></div></div><div id="stock-item-edit-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><div class="form-group"><label class="form-label">항목명</label><input type="text" class="form-input" id="stItemNameInput" placeholder="예) 배당락"></div></div><div id="stItemEditSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemEditFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button><button type="button" class="honeypot-button-save" onclick="stSaveItem()">저장</button></div></div>
     <div id="stock-schedule-page" class="page-content" style="padding-bottom: 41px;">
-      <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:5px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#FFFFFF; border:1px solid #FF0000; color:#FF0000; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">일정추가</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로<br>보기</button></div><div style="position: relative; display: flex; align-items: center; margin-top: 0;"><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;"><button type="button" onclick="stSearchGo(document.getElementById('stSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button></div><div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: 5px 0 0 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
+      <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:7px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#FFFFFF; border:1px solid #FF0000; color:#FF0000; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">일정추가</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로<br>보기</button></div><div style="position: relative; display: flex; align-items: center; margin-top: 0;"><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;"><button type="button" onclick="stSearchGo(document.getElementById('stSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button></div><div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: 5px 0 0 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
         <div class="summary-card" style="padding: 10px 10px 20px 10px !important; margin: 5px 0 0 0 !important; overflow: hidden; background-color: #FFFFFF;"><div id="stTableWrap" style="overflow: auto; max-height: 426px;"></div></div></div>
     </div>
 
@@ -4131,7 +4131,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               status + '</div>' +
-              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + p.stockCode + ')</span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#FF0000;">' + (p.alias || '') + '</span></div>' +
+              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + p.stockCode + ')</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000;">' + (p.alias || '') + '</span></div>' +
               listBody +
               '</div>';
           };
@@ -4163,7 +4163,7 @@ body.kkul-admin #card2Content { display: block; }
           if (cardHtml) {
             html += '<div style="margin-top:15px; display:flex; flex-direction:column; gap:13px;">' +
               '<div style="margin-bottom:3px; display:flex; align-items:center; gap:15px;"><span class="badge group-badge" style="background-color:#450909; color:#FFFFFF;">목록</span><span style="font-size:17px; font-weight:700; color:#000000;">주식목록</span></div>' +
-              '<div style="display: flex; align-items: flex-start; font-size: 13px; font-weight: 400; color: #FF0000; padding: 0 12px; line-height: 1.2; margin-top: -11px; margin-bottom: -5px;"><span style="flex-shrink: 0; width: 22px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span><div>아래의 상품카드를 선택하면,<br>상품 상세페이지를 볼 수 있습니다<br>(수정/삭제 가능)</div></div>' +
+              '<div style="display: flex; align-items: flex-start; font-size: 13px; font-weight: 400; color: #FF0000; padding: 0 12px; line-height: 1.2; margin-top: -11px; margin-bottom: -23px;"><span style="flex-shrink: 0; width: 22px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span><div>아래의 상품카드를 선택하면,<br>상품 상세페이지를 볼 수 있습니다<br>(수정/삭제 가능)</div></div>' +
               '</div>' + cardHtml;
           }
           results.innerHTML = html;
@@ -4559,7 +4559,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1A1A1A;"><span class="stNameFit" style="min-width:0; text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
-              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + key.code + ')</span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#FF0000;">' + ((pos && pos.alias) || '') + '</span></div>' +
+              '<div style="margin:-1px 0 0 0; font-size:13px; font-weight:500; color:#555555; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>(' + key.code + ')</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000;">' + ((pos && pos.alias) || '') + '</span></div>' +
               detailCards + '</div>' + tradeCards;              detailCards + '</div>' + tradeCards;
             stFitNameAlign();
             // 체결 수정 후 돌아왔을 때: 방금 수정한 체결 카드 위치로 스크롤
@@ -8551,7 +8551,19 @@ function cfSortedRules(rules) {
   });
 }
 // 종목명: 한 줄이면 가운데, 두 줄로 넘어가 줄바꿈되면 왼쪽 정렬 (목록·상세 카드)
+// 목록·상세 카드 종목식별: 13px에서 10px까지 줄이고, 그래도 넘치면 자동 줄바꿈 (줄간격 1.1)
+function stFitAliasCards() {
+  document.querySelectorAll('.stAliasCard').forEach(function (el) {
+    if (el.offsetParent === null) return;
+    el.style.fontSize = '';
+    el.style.whiteSpace = 'nowrap';
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 13;
+    while (el.scrollWidth > el.clientWidth && fs > 10) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
+  });
+}
 function stFitNameAlign() {
+  stFitAliasCards();
   document.querySelectorAll('.stNameFit').forEach(function (el) {
     if (el.offsetParent === null) return; // 화면에 없는 페이지는 보일 때 다시 계산
     const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
@@ -8756,7 +8768,7 @@ function stTableHtml() {
   rows.forEach(function (r) {
     var cls = (target !== null && r.date === target) ? 'cf-today' : '';
     h += '<tr class="' + cls + '" data-st-id="' + r.id + '" onclick="stOpenEntry(\'' + r.id + '\')">'
-      + '<td>' + stFmtDate(r.date) + '</td><td>' + cfEsc(r.alias || r.stockName || '') + '</td>'
+      + '<td>' + stFmtDate(r.date) + '</td><td><span class="stAliasFit" style="display:block; white-space:nowrap; word-break:break-all; line-height:1.1;">' + cfEsc(r.alias || r.stockName || '') + '</span></td>'
       + '<td>' + cfEsc(stItemLabel(r.itemId)) + '</td><td>' + cfEsc(r.content || '') + '</td></tr>';
   });
   return h + '</tbody></table>';
@@ -8764,7 +8776,21 @@ function stTableHtml() {
 function stRender() {
   var w = document.getElementById('stTableWrap');
   if (w) w.innerHTML = stTableHtml();
+  stFitAliasCells();
 }
+// 종목 칸: 종목식별이 칸을 넘치면 글자 크기를 10px까지 줄이고, 그래도 넘치면 자동 줄바꿈 (줄간격 거의 없음, 행 높이가 늘어나 전부 표시)
+function stFitAliasCells() {
+  document.querySelectorAll('#stTable .stAliasFit').forEach(function (el) {
+    var td = el.parentElement;
+    if (!td || td.offsetParent === null) return;
+    el.style.fontSize = '';
+    el.style.whiteSpace = 'nowrap';
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 14;
+    while (el.scrollWidth > el.clientWidth && fs > 10) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
+  });
+}
+window.addEventListener('resize', function () { stFitAliasCells(); });
 function stSearchGo(kw) {
   kw = (kw || '').trim().toLowerCase();
   var rows = document.querySelectorAll('#stTable tbody tr[data-st-id]');
@@ -8907,7 +8933,33 @@ function stOpenCal() {
   window.cfCalSource = 'stock';
   cfOpenCalViewer();
 }
-function stCalDay(iso) { stOpenEntry(iso); }
+// 주식일정 달력: 날짜를 누르면 그날 일정 팝업 (유동자금 세부 일정 팝업과 동일 행 구조), 항목을 누르면 수정
+function stCalDay(iso) {
+  var list = stSched().filter(function (r) { return r.date === iso; });
+  var old = document.getElementById('stCalDayPop');
+  if (old) old.remove();
+  var ov = document.createElement('div');
+  ov.id = 'stCalDayPop';
+  ov.setAttribute('style', 'position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center;');
+  ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+  var rows = list.length ? list.map(function (r) {
+    return '<div onclick="stCalDayEdit(\'' + r.id + '\')" style="display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #EEEEEE; cursor:pointer;">'
+      + '<span style="min-width:0; font-size:14px; color:#FF00FF; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + cfEsc(r.alias || r.stockName || '') + '</span>'
+      + '<span style="font-size:14px; font-weight:700; color:#FF00FF; flex-shrink:0;">' + cfEsc(stItemLabel(r.itemId)) + '</span>'
+      + '<span style="font-size:14px; color:#FF00FF; text-align:right; max-width:45%; word-break:break-all;">' + cfEsc(r.content || '') + '</span></div>';
+  }).join('') : '<div style="font-size:14px; color:#888; padding:10px 0;">일정이 없습니다.</div>';
+  ov.innerHTML = '<div style="background:#FFFFFF; border-radius:12px; width:calc(100% - 28px); max-width:424px; max-height:70vh; overflow-y:auto; padding:14px; box-sizing:border-box;">'
+    + '<div style="font-size:16px; font-weight:700; color:#00A8A8; margin-bottom:8px;">' + iso + '</div>'
+    + rows
+    + '<div style="display:flex; justify-content:center; margin-top:12px;"><button type="button" class="honeypot-button-cancel" onclick="document.getElementById(\'stCalDayPop\').remove()">닫기</button></div>'
+    + '</div>';
+  document.body.appendChild(ov);
+}
+function stCalDayEdit(id) {
+  var pop = document.getElementById('stCalDayPop');
+  if (pop) pop.remove();
+  stOpenEntry(id);
+}
 
 // 화면 스타일 (세부 일정표 표 · 강조 줄)
 (function stInitStyle() {
