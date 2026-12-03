@@ -2708,7 +2708,7 @@ body.kkul-admin #card2Content { display: block; }
     <!-- 주식목록 페이지: 총괄 → 그룹별 총괄(본인, 배우자) → 개별 종목 카드 (적금목록과 동일 형식, 예시 데이터) -->
     <div id="stock-item-manage-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemEdit(null)" style="width: 100%; height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 700;">항목추가</button><div id="stItemList" style="margin-top: 14px;"></div></div><div id="stItemManageSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemManageFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button></div></div><div id="stock-item-edit-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><div class="form-group"><label class="form-label">항목명</label><input type="text" class="form-input" id="stItemNameInput" placeholder="예) 배당락"></div></div><div id="stItemEditSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stItemEditFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button><button type="button" class="honeypot-button-save" onclick="stSaveItem()">저장</button></div></div>
     <div id="stock-schedule-page" class="page-content" style="padding-bottom: 41px;">
-      <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:10px;"><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목추가</button><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로보기</button></div><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width:100%; height:40px; box-sizing:border-box; padding:10px 12px; border:1px solid #FF9800; border-radius:4px; font-size:13px; font-weight:400; background-color:#FFFFFF; color:#000000; outline:none;"><div id="stTableWrap" style="margin-top:10px; background:#FFFFFF; border-radius:12px; padding:10px; box-sizing:border-box; border:1px solid #00A8A8;"></div></div>
+      <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:10px;"><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">일정추가</button><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로보기</button></div><div style="position: relative; display: flex; align-items: center; margin-top: 0;"><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;"><button type="button" onclick="stSearchGo(document.getElementById('stSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button></div><div id="stTableWrap" style="margin-top:10px; overflow:auto; background:#FFFFFF; border-radius:12px; padding:10px; box-sizing:border-box; border:1px solid #00A8A8;"></div></div>
     </div>
 
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
@@ -8732,7 +8732,7 @@ function stSearchGo(kw) {
 
 // ----- 일정 등록 (날짜 · 종목 · 항목 · 내용) -----
 function stOpenEntry(arg) {
-  var cur = null, presetDate = '';
+  var cur = null, presetDate = cfTodayISO();
   if (typeof arg === 'string' && /^st/.test(arg)) cur = stSched().find(function (r) { return r.id === arg; }) || null;
   else if (typeof arg === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(arg)) presetDate = arg;
   var stockOpts = '<option value="">선택하세요</option>' + stStockOptions().map(function (s) {
@@ -8743,7 +8743,7 @@ function stOpenEntry(arg) {
   }).join('');
   var field = function (label, html) { return '<div class="form-group"><label class="form-label">' + label + '</label>' + html + '</div>'; };
   var body = '<div style="margin: 0 -6px; padding: 7px 0 12px; box-sizing: border-box;">'
-    + field('날짜', '<input type="date" class="form-input" id="stDate" value="' + (cur ? cur.date : presetDate) + '">')
+    + field('날짜', '<input type="date" class="form-input" id="stDate" value="' + (cur ? cur.date : presetDate) + '" onclick="try{this.showPicker()}catch(e){}" style="cursor:pointer;">')
     + field('종목식별', '<select class="form-select" id="stStock">' + stockOpts + '</select>')
     + field('항목', '<select class="form-select" id="stItem">' + itemOpts + '</select>')
     + field('내용', '<input type="text" class="form-input" id="stContent" value="' + cfEsc(cur ? (cur.content || '') : '') + '" placeholder="내용을 입력하세요">')
@@ -8867,7 +8867,7 @@ function stCalDay(iso) { stOpenEntry(iso); }
   if (document.getElementById('stStyle')) return;
   var s = document.createElement('style');
   s.id = 'stStyle';
-  s.textContent = '#stTable { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }'
+  s.textContent = '#stTable { width:487px; border-collapse:collapse; table-layout:fixed; font-size:13px; }'
     + '#stTable th { background:#E8E8E8; font-size:13px; font-weight:700; padding:8px 4px; border:1px solid #CFCFCF; text-align:center; }'
     + '#stTable td { font-size:13px; font-weight:400; color:#000000; padding:7px 5px; border:1px solid #E0E0E0; text-align:left; word-break:break-all; }'
     + '#stTable tbody tr { cursor:pointer; }'
@@ -28170,6 +28170,84 @@ function checkCfAlert() {
   try { localStorage.setItem(alertedKey, 'true'); } catch (e) {}
 }
 
+// ---------- 주식 일정 알림 (오늘 ~ 3일 후 일정, 하루 한 번, 유동자금 알림과 같은 창) ----------
+function showStAlertModal(r, idx) {
+  const parts = String(r.date).split('-').map(Number);
+  const dateStr = parts[1] + '월 ' + parts[2] + '일';
+  const modalId = 'stAlertModal_' + idx;
+  const label = cfEsc(String(r.alias || r.stockName || '')) + ' ' + cfEsc(stItemLabel(r.itemId));
+  const modalHTML = `
+    <div id="${modalId}" style="
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10001;
+    ">
+      <div style="
+        background-color: #FFFFFF;
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 90%;
+        width: 320px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        position: relative;
+      ">
+        <button onclick="document.getElementById('${modalId}').remove();" style="
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          width: 32px;
+          height: 32px;
+          border: none;
+          background: none;
+          color: #FF0000;
+          font-size: 28px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0;
+          line-height: 1;
+        ">✕</button>
+        <div style="font-size: 48px; margin-bottom: 16px;">🔔</div>
+        <h2 style="
+          margin: 0 0 12px 0;
+          font-size: 18px;
+          font-weight: 700;
+          color: #00A8A8;
+          font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
+        ">주식 일정 알림</h2>
+        <div style="margin-bottom: 24px; line-height: 1.8;">
+          <p style="
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333333;
+            text-align: center;
+            font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
+          "><strong style="color: #00A8A8;">${dateStr}</strong>은<br>${label}<br>일정입니다</p>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+}
+
+function checkStAlert() {
+  const today = cfTodayISO();
+  const alertedKey = 'stAlerted_' + today;
+  try { if (localStorage.getItem(alertedKey)) return; } catch (e) {}
+  const limit = cfAddDays(today, 3);
+  const rows = stSortedRows().filter(r => r.date >= today && r.date <= limit);
+  if (rows.length === 0) return;
+  rows.forEach((r, i) => showStAlertModal(r, i));
+  try { localStorage.setItem(alertedKey, 'true'); } catch (e) {}
+}
+
 // 아래는 더 이상 필요 없음 - DOMContentLoaded에서 handleFileImport가 이미 등록됨
 
 // ============================================
@@ -28270,6 +28348,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     checkAndShowDdayAlert();
     try { checkCfAlert(); } catch (e) { console.warn('유동자금 알림 오류', e); }
+    try { checkStAlert(); } catch (e) { console.warn('주식 일정 알림 오류', e); }
   }, 500);
 
   console.log('꿀단지 예적금관리 - v9 로드 완료 (메뉴 시스템 완전 재작성)');
