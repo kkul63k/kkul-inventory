@@ -2330,7 +2330,6 @@ textarea.add-product-input[data-filled="true"] {
 /* 주식등록 입력 필드 규격 (적금등록과 동일): 높이 40px, 안쪽 여백 위·아래 5px·좌우 7px, 라벨-필드 3px, 필드 아래~다음 라벨 17px, 메모 45px */
 #stock-registration-page .add-product-input { height: 40px !important; padding: 5px 7px !important; box-sizing: border-box; }
 #stock-registration-page textarea.add-product-input#stockMemo { height: auto !important; min-height: 45px; }
-#stock-registration-page textarea.add-product-input#stockMemo, #stock-registration-page #stockMemo { font-weight: 400 !important; }
 /* 조건/메모 입력칸: 입력된 줄 수만큼 높이가 자동으로 늘어남 (목록 메모 3종은 제외, 기존 유지) */
 #rtCond, #cfP_memo, #cfH_memo, #memo, #stockMemo { field-sizing: content; height: auto !important; }
 
@@ -4475,7 +4474,7 @@ body.kkul-admin #card2Content { display: block; }
                 body += row('정산금액', fmt(t.settlement));
               }
               body += row('증권사', t.broker || '-');
-              if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#666; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:700; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
+              if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#666; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:400; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
               return '<div class="summary-card" style="margin-top:20px !important; margin-bottom:0 !important;">' + '<div class="stock-trade-card" data-index="' + r.i + '" onclick="selectStockTrade(this)" style="cursor:pointer; background-color:' + (isSel ? '#FFF4E5' : '#F5F5F5') + '; border:' + (isSel ? '3px solid #FF8C00' : '1px solid #E0E0E0') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' +
                 '<div style="font-size:16px; font-weight:700; padding-top:0; padding-bottom:9.6875px; color:#FF0000;">체결 ' + (n + 1) + ' · ' + t.tradeType + ' · ' + t.tradeDate + '</div>' + tradeBodyHTML(body, n) + '</div></div>';
             }).reverse().join('');
