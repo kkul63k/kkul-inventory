@@ -4604,7 +4604,19 @@ body.kkul-admin #card2Content { display: block; }
 
           // 주식등록 페이지 진입 시: 수정 흐름이면 해당 체결 값을 채우고, 일반 진입이면 수정 상태 해제
           function prepareStockRegistration() {
-            if (!window.stockEditPending) { window.stockEditIndex = null; return; }
+            if (!window.stockEditPending) {
+              // 새 등록: 이전에 입력하거나 저장한 값이 남지 않도록 모든 입력칸을 비움
+              window.stockEditIndex = null;
+              ['stockGroupName', 'stockTradeType'].forEach(function (id) {
+                var sel = document.getElementById(id); if (sel && sel.tagName === 'SELECT') sel.selectedIndex = 0;
+              });
+              ['stockName', 'stockCode', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
+                var el = document.getElementById(id); if (el) el.value = '';
+              });
+              if (typeof applyStockTradeTypeFields === 'function') applyStockTradeTypeFields();
+              updateStockPreview();
+              return;
+            }
             window.stockEditPending = false;
             var rec = loadStockTradesSafe()[window.stockEditIndex];
             if (!rec) { window.stockEditIndex = null; return; }
