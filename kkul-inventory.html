@@ -2869,6 +2869,15 @@ body.kkul-admin #card2Content { display: block; }
           if (i >= 0) t = t.slice(i + 1);
           return t.trim().toUpperCase();
         }
+        // 외국 주식: 시세(달러) × 보유수량 × 실시간 환율(시트 kkul_price의 USDKRW 행) = 원화 평가금액
+        function stIsForeign(p) { return !!(p && p.market === '외국'); }
+        function stValueKRW(p, px) {
+          if (!px) return null;
+          if (!stIsForeign(p)) return px.price * p.qty;
+          var fx = (stockPriceMap && stockPriceMap['USDKRW']) ? stockPriceMap['USDKRW'].price : null;
+          return fx === null ? null : px.price * p.qty * fx;
+        }
+        function stPriceUSD(v) { return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         var stockPriceMap = null;
         var stockPriceLoading = false;
         var stockPriceError = null; // [진단용] 시세 불러오기 실패 사유
@@ -4055,8 +4064,9 @@ body.kkul-admin #card2Content { display: block; }
               if (p.holding) {
                 t.holdCount++; t.holdCost += p.cost;
                 var spx = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
-                if (spx) {
-                  var sva = spx.price * p.qty, ssr = sellRatesFor(p);
+                var sva = stValueKRW(p, spx);
+                if (sva !== null) {
+                  var ssr = sellRatesFor(p);
                   t.pricedCount++; t.valAmt += sva; t.valCost += p.cost;
                   t.valPL += sva - p.cost - sva * (ssr.fee + ssr.tax) / 100;
                 }
@@ -4129,7 +4139,7 @@ body.kkul-admin #card2Content { display: block; }
               row('최초 체결일', p.firstDate || '-') +
               row('최근 체결일', p.lastDate || '-');
             var px = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
-            var valAmt = (px && p.holding) ? px.price * p.qty : null;
+            var valAmt = (px && p.holding) ? stValueKRW(p, px) : null;
             var valPL = null;
             if (valAmt !== null) {
               var sr = sellRatesFor(p);
@@ -4138,7 +4148,7 @@ body.kkul-admin #card2Content { display: block; }
             var valPct = (valPL !== null && p.cost > 0) ? (valPL / p.cost) * 100 : null;
             var NA = px ? '-' : PENDING;
             var priceBody = (px
-                ? row('현재가', won(px.price)) + row('당일 등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + '%'), px.rate === null ? '#000000' : plColor(px.rate))
+                ? row('현재가', stIsForeign(p) ? stPriceUSD(px.price) : won(px.price)) + row('당일 등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + '%'), px.rate === null ? '#000000' : plColor(px.rate))
                 : row('현재가', PENDING) + row('당일 등락률', PENDING)) +
               row('평가금액', valAmt !== null ? won(valAmt) : NA) +
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined) +
@@ -4150,7 +4160,7 @@ body.kkul-admin #card2Content { display: block; }
               row('누적 수수료', won(rs.fee)) +
               row('누적 매도세', won(rs.tax));
             var curRows = px
-              ? [row('현재가격', won(px.price)), row('당일등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + '%'), px.rate === null ? '#000000' : plColor(px.rate))]
+              ? [row('현재가격', stIsForeign(p) ? stPriceUSD(px.price) : won(px.price)), row('당일등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + '%'), px.rate === null ? '#000000' : plColor(px.rate))]
               : [row('현재가격', PENDING), row('당일등락률', PENDING)];
             var sect = function (arr, mt) {
               var h = arr.map(function (x, i) { return i === arr.length - 1 ? x.replace('border-bottom:1px solid #E0E0E0;', '') : x; }).join('');
@@ -4603,7 +4613,7 @@ body.kkul-admin #card2Content { display: block; }
             };
             var dp = pos || { qty: 0, holding: false, cost: 0, avgPrice: 0, divCount: 0, firstDate: '', lastDate: '' };
             var dpx = stockPriceMap ? stockPriceMap[stNormCode(key.code)] : null;
-            var dValAmt = (dpx && dp.holding) ? dpx.price * dp.qty : null;
+            var dValAmt = (dpx && dp.holding) ? stValueKRW(dp, dpx) : null;
             var dValPL = null;
             if (dValAmt !== null) {
               var dsr = dSellRates(dp);
@@ -4614,7 +4624,7 @@ body.kkul-admin #card2Content { display: block; }
             var dRate = rs.basis > 0 ? (rs.realized / rs.basis) * 100 : 0;
             var dTotal = rs.realized + rs.dividend;
             var dCurRows = dpx
-              ? [row('현재가격', fmt(dpx.price)), row('당일등락률', dpx.rate === null ? '-' : ((dpx.rate > 0 ? '+' : '') + dpx.rate.toFixed(2) + '%'), dpx.rate === null ? '#000000' : plColor(dpx.rate))]
+              ? [row('현재가격', stIsForeign(dp) ? stPriceUSD(dpx.price) : fmt(dpx.price)), row('당일등락률', dpx.rate === null ? '-' : ((dpx.rate > 0 ? '+' : '') + dpx.rate.toFixed(2) + '%'), dpx.rate === null ? '#000000' : plColor(dpx.rate))]
               : [row('현재가격', dPENDING), row('당일등락률', dPENDING)];
             var dSect = function (arr, mt) {
               var h = arr.map(function (x, i) { return i === arr.length - 1 ? x.replace('border-bottom:1px solid #E0E0E0;', '') : x; }).join('');
