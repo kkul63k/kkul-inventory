@@ -4068,12 +4068,13 @@ body.kkul-admin #card2Content { display: block; }
 
           // 필터된 체결 줄 기준 합계 (투자금은 현재 보유분 기준)
           var sumOf = function (list) {
-            var t = { count: list.length, holdCount: 0, holdCost: 0, buyAmount: 0, sellAmount: 0, realized: 0, basis: 0, dividend: 0, fee: 0, tax: 0, pricedCount: 0, valAmt: 0, valCost: 0, valPL: 0, sellCost: 0 };
+            var t = { count: list.length, holdCount: 0, holdCost: 0, buyAmount: 0, sellAmount: 0, realized: 0, basis: 0, dividend: 0, fee: 0, tax: 0, pricedCount: 0, valAmt: 0, valCost: 0, valPL: 0, sellCost: 0, missing: [] };
             list.forEach(function (p) {
               if (p.holding) {
                 t.holdCount++; t.holdCost += p.cost;
                 var spx = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
                 var sva = stValueKRW(p, spx);
+                if (sva === null) t.missing.push(stNormCode(p.stockCode) || p.stockCode);
                 if (sva !== null) {
                   var ssr = sellRatesFor(p);
                   var sc = sva * (ssr.fee + ssr.tax) / 100;
@@ -4092,7 +4093,8 @@ body.kkul-admin #card2Content { display: block; }
           };
 
           var summaryBody = function (t) {
-            var sumPend = '<span style="color:#888888; font-weight:700;">현재가 연결 후 표시</span>';
+            // [진단] 시세가 없는 종목 코드와 시세 목록 상태를 함께 표시
+            var sumPend = '<span style="color:#888888; font-weight:700;">현재가 연결 후 표시</span>' + (t.missing && t.missing.length ? '<br><span style="font-size:11px; color:#FF0000; font-weight:400;">미연결 ' + t.missing.join(', ') + ' · 시세 ' + (stockPriceMap ? Object.keys(stockPriceMap).length : 0) + '개 · USDKRW ' + (stockPriceMap && stockPriceMap['USDKRW'] ? 'O' : 'X') + '</span>' : '');
             var allPriced = t.holdCount === 0 || t.pricedCount === t.holdCount;
             var sAmt = t.holdCount === 0 ? '-' : (allPriced ? fmt(t.valAmt) : sumPend);
             var sCost = t.holdCount === 0 ? '-' : (allPriced ? fmt(t.sellCost) : sumPend);
