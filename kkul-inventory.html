@@ -2722,6 +2722,9 @@ body.kkul-admin #card2Content { display: block; }
     <div id="stock-schedule-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stSchedSection" style="margin: 0 0 14px;"><div style="display:flex; gap:8px; margin-bottom:7px;"><button type="button" class="honeypot-button-save" onclick="stOpenItemManage()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">항목관리</button><button type="button" class="honeypot-button-save" onclick="stOpenEntry(null)" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#FFFFFF; border:1px solid #FF0000; color:#FF0000; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">일정추가</button><button type="button" class="honeypot-button-save" onclick="stOpenCal()" style="width:calc((100% - 16px) / 3); height:33px; box-sizing:border-box; padding:0; font-size:13px; line-height:1; white-space:normal; word-break:keep-all; background:#00A8A8; border-color:#00A8A8; color:#FFFFFF; box-shadow:0px 2px 6px rgba(0,0,0,0.25);">달력으로<br>보기</button></div><div style="position: relative; display: flex; align-items: center; margin-top: 0;"><input type="text" id="stSearch" oninput="stSearchGo(this.value)" placeholder="키워드검색" style="width: 100%; height: 40px; padding: 10px 60px 10px 12px; border: 1px solid #FF9800; border-radius: 4px; font-size: 13px; font-weight: 400; color: var(--color-gray-dark); background-color: #FFFFFF; cursor: text; box-sizing: border-box;"><button type="button" onclick="stSearchGo(document.getElementById('stSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button></div><div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: 5px 0 0 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
         <div class="summary-card" style="padding: 10px 10px 20px 10px !important; margin: 5px 0 0 0 !important; overflow: hidden; background-color: #FFFFFF;"><div id="stTableWrap" style="overflow: auto; max-height: 426px;"></div></div></div>
+      <div style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;">
+        <button type="button" class="honeypot-button-cancel" onclick="goBack()">닫기</button>
+      </div>
     </div>
 
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
@@ -28277,7 +28280,7 @@ function showDdayAlertModal(product, kind = 'payment') {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: #FF0000;">${monthDateStr}</strong>${kind === 'maturity' ? `/${bankLabel}/${productLabel}/ <span style="color: #FF0000;">만기일</span><span style="color: #000000;">입니다</span>` : `은<br>${bankLabel}<br>${productLabel}<br><strong style="color: #FF0000;">${amountStr}</strong> <span style="color: #FF0000;">납입일</span><span style="color: #000000;">입니다</span>`}</p>
+          "><strong style="color: #FF0000;">${monthDateStr}</strong>${kind === 'maturity' ? `/${bankLabel}/${productLabel}/ <span style="color: #FF0000; font-weight: 700;">만기일</span><span style="color: #000000;">입니다</span>` : `은<br>${bankLabel}<br>${productLabel}<br><strong style="color: #FF0000;">${amountStr}</strong> <span style="color: #FF0000; font-weight: 700;">납입일</span><span style="color: #000000;">입니다</span>`}</p>
         </div>
       </div>
     </div>
@@ -28534,7 +28537,7 @@ function showCfAlertModal(r, idx) {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: ${hl};">${dateStr}</strong>은<br>${cfEsc(String(r.name))}<br><strong style="color: ${hl};">${amountStr}</strong> <span style="color: ${hl};">${suffixWord}</span><span style="color: #000000;">입니다</span></p>
+          "><strong style="color: ${hl};">${dateStr}</strong>은<br>${cfEsc(String(r.name))}<br><strong style="color: ${hl};">${amountStr}</strong> <span style="color: ${hl}; font-weight: 700;">${suffixWord}</span><span style="color: #000000;">입니다</span></p>
         </div>
       </div>
     </div>
@@ -28613,7 +28616,7 @@ function showStAlertModal(r, idx) {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: #00A8A8;">${dateStr}</strong>은<br>${aliasTxt} <span style="color: #FF0000;">${eventTxt}</span><br><span style="color: #000000;">입니다</span></p>
+          "><strong style="color: #00A8A8;">${dateStr}</strong>은<br>${aliasTxt} <span style="color: #FF0000; font-weight: 700;">${eventTxt}</span><br><span style="color: #000000;">입니다</span></p>
         </div>
       </div>
     </div>
