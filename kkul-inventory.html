@@ -2764,6 +2764,7 @@ body.kkul-admin #card2Content { display: block; }
             var p = { idKey: key, group: rows[0].group, stockCode: rows[0].stockCode, stockName: rows[rows.length - 1].stockName,
               alias: (rows.filter(function (r) { return r.alias; }).pop() || {}).alias || '',
               market: (rows.filter(function (r) { return r.market; }).pop() || {}).market || '',
+              dividendCycle: (rows.filter(function (r) { return r.dividendCycle; }).pop() || {}).dividendCycle || '',
               qty: 0, cost: 0, events: [], firstDate: rows[0].tradeDate, lastDate: rows[rows.length - 1].tradeDate,
               buyCount: 0, sellCount: 0, divCount: 0 };
             rows.forEach(function (r) {
@@ -2799,8 +2800,8 @@ body.kkul-admin #card2Content { display: block; }
         function passesPosition(p, f) {
           if (f.group !== 'all' && p.group !== f.group) return false;
           if (f.market && f.market !== 'all' && p.market !== f.market) return false;
-          var kw = String(f.keyword || '').trim().toLowerCase();
-          if (kw && (String(p.stockName || '') + ' ' + String(p.stockCode || '') + ' ' + String(p.group || '')).toLowerCase().indexOf(kw) < 0) return false;
+          var kw = String(f.keyword || '').replace(/\s+/g, '').toLowerCase();
+          if (kw && (String(p.stockName || '') + String(p.stockCode || '') + String(p.group || '') + String(p.alias || '') + String(p.dividendCycle || '') + String(p.market || '') + (p.holding ? '보유중' : '정리완료')).replace(/\s+/g, '').toLowerCase().indexOf(kw) < 0) return false;
           if (f.holding === 'holding' && !p.holding) return false;
           if (f.holding === 'closed' && p.holding) return false;
           return eventsFor(p, f).length > 0;
@@ -4087,6 +4088,13 @@ body.kkul-admin #card2Content { display: block; }
             });
             return { fee: fee === null ? 0.15 : fee, tax: tax === null ? 0.20 : tax };
           };
+          // 배당주기 배지: 보유중 배지 바로 왼쪽에 표시 (주배당·월배당·분기배당·반기배당·년배당·배당없음)
+          window.stDivCycleBadge = function (c) {
+            if (!c) return '';
+            var bg = { '주배당': '#FFE0B2', '월배당': '#FFEB3B', '분기배당': '#BBDEFB', '반기배당': '#C8E6C9', '년배당': '#F3E5F5', '배당없음': '#FFFFFF' }[c] || '#FFFFFF';
+            var fs = c.length >= 4 ? 9 : 11;
+            return '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; box-sizing:border-box; font-size:' + fs + 'px; font-weight:700; background-color:' + bg + '; color:#000000; border:1px solid #000000; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + c + '</span>';
+          };
           var stockCard = function (p) {
             var ev = eventsFor(p, f);
             var rs = { realized: 0, basis: 0, dividend: 0, fee: 0, tax: 0 };
@@ -4148,7 +4156,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
               (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
-              status + '</div>' +
+              (window.stDivCycleBadge(p.dividendCycle) || '') + status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
               listBody +
@@ -4260,6 +4268,20 @@ body.kkul-admin #card2Content { display: block; }
           <input type="text" class="add-product-input" id="stockAlias" placeholder="예) 배당주1" data-filled="false">
         </div>
 
+        <!-- 배당주기 (종목식별 오른쪽) -->
+        <div class="add-product-field">
+          <label class="add-product-label">배당주기</label>
+          <select class="add-product-input" id="stockDividendCycle" data-filled="false" data-placeholder="true">
+            <option value="">선택하세요</option>
+            <option value="주배당">주배당</option>
+            <option value="월배당">월배당</option>
+            <option value="분기배당">분기배당</option>
+            <option value="반기배당">반기배당</option>
+            <option value="년배당">년배당</option>
+            <option value="배당없음">배당없음</option>
+          </select>
+        </div>
+
         <!-- 체결구분 (매수/매도/배당): 선택에 따라 입력 칸이 바뀜 -->
         <div class="add-product-field">
           <label class="add-product-label">체결구분</label>
@@ -4335,13 +4357,13 @@ body.kkul-admin #card2Content { display: block; }
           }
           // 2열 배치에서 증권사가 혼자 남는 줄이면 한 줄 전체를 차지
           function stFixBrokerRow() {
-            var b = document.getElementById('stockBrokerField');
-            if (!b) return;
-            var vis = [].filter.call(document.querySelectorAll('#stockRegForm .add-product-field'), function (el) {
+            // 2열 배치: 보이는 칸이 홀수면 마지막 칸(메모 제외)을 한 줄 전체로 늘림
+            var all = [].slice.call(document.querySelectorAll('#stockRegForm .add-product-field'));
+            all.forEach(function (el) { el.style.gridColumn = ''; });
+            var vis = all.filter(function (el) {
               return !el.querySelector('#stockMemo') && getComputedStyle(el).display !== 'none';
             });
-            var alone = vis.length % 2 === 1 && vis[vis.length - 1] === b;
-            b.style.gridColumn = alone ? '1 / -1' : '';
+            if (vis.length % 2 === 1) vis[vis.length - 1].style.gridColumn = '1 / -1';
           }
           document.addEventListener('DOMContentLoaded', applyStockTradeTypeFields);
           applyStockTradeTypeFields();
@@ -4381,6 +4403,7 @@ body.kkul-admin #card2Content { display: block; }
             return {
               group: g,
               market: v('stockMarket'),
+              dividendCycle: v('stockDividendCycle'),
               stockName: v('stockName'), stockCode: v('stockCode'), alias: v('stockAlias'),
               tradeType: v('stockTradeType'), tradeDate: v('stockTradeDate'),
               price: num(v('stockTradePrice')), qty: num(v('stockTradeQty')),
@@ -4596,7 +4619,7 @@ body.kkul-admin #card2Content { display: block; }
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
               (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
-              (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
+              (pos ? window.stDivCycleBadge(pos.dividendCycle) : '') + (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(key.code) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc((pos && pos.alias) || '') + '</span></div>' +
               detailCards + '</div>' + tradeCards;              detailCards + '</div>' + tradeCards;
@@ -4672,7 +4695,7 @@ body.kkul-admin #card2Content { display: block; }
             if (!window.stockEditPending) {
               // 새 등록: 이전에 입력하거나 저장한 값이 남지 않도록 모든 입력칸을 비움
               window.stockEditIndex = null;
-              ['stockGroupName', 'stockMarket', 'stockTradeType'].forEach(function (id) {
+              ['stockGroupName', 'stockMarket', 'stockDividendCycle', 'stockTradeType'].forEach(function (id) {
                 var sel = document.getElementById(id); if (sel && sel.tagName === 'SELECT') sel.selectedIndex = 0;
               });
               ['stockName', 'stockCode', 'stockAlias', 'stockTradeDate', 'stockTradePrice', 'stockTradeQty', 'stockFeeRate', 'stockSellTaxRate', 'stockDividendAmount', 'stockBroker', 'stockMemo'].forEach(function (id) {
@@ -4694,6 +4717,7 @@ body.kkul-admin #card2Content { display: block; }
             var hasOpt = groupSel && Array.prototype.some.call(groupSel.options, function (o) { return o.value === rec.group; });
             if (groupSel) groupSel.value = rec.group;
             var mkSel = document.getElementById('stockMarket'); if (mkSel) mkSel.value = rec.market || '';
+            var dcSel = document.getElementById('stockDividendCycle'); if (dcSel) dcSel.value = rec.dividendCycle || '';
             set('stockName', rec.stockName); set('stockCode', rec.stockCode); set('stockAlias', rec.alias);
             set('stockTradeType', rec.tradeType); set('stockTradeDate', rec.tradeDate);
             set('stockTradePrice', rec.price); set('stockTradeQty', rec.qty);
@@ -4742,7 +4766,7 @@ body.kkul-admin #card2Content { display: block; }
             var c = calcStockAmounts(f);
             var rec = {
               id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-              group: f.group, market: f.market, stockName: f.stockName, stockCode: f.stockCode, alias: f.alias,
+              group: f.group, market: f.market, dividendCycle: f.dividendCycle, stockName: f.stockName, stockCode: f.stockCode, alias: f.alias,
               tradeType: f.tradeType, tradeDate: f.tradeDate,
               price: f.price, qty: f.qty, feeRate: f.feeRate, sellTaxRate: f.sellTaxRate,
               dividendAmount: f.dividendAmount, broker: f.broker, memo: f.memo,
@@ -19625,6 +19649,7 @@ const STOCK_FIELD_DEFAULTS = {
   stockName:  { label: '종목명', control: 'stockName' },
   stockCode:  { label: '종목코드', control: 'stockCode' },
   stockAlias: { label: '종목식별', control: 'stockAlias' },
+  dividendCycle: { label: '배당주기', control: 'stockDividendCycle', items: ['주배당', '월배당', '분기배당', '반기배당', '년배당', '배당없음'] },
   tradeType:  { label: '체결구분', control: 'stockTradeType', items: ['매수', '매도', '배당'] },
   tradeDate:  { label: '체결일자', control: 'stockTradeDate' },
   tradePrice: { label: '체결가격', control: 'stockTradePrice' },
@@ -19655,6 +19680,7 @@ function loadStockFieldsConfig() {
     const d = STOCK_FIELD_DEFAULTS[id];
     cfg.fields[id] = { label: d.label, items: d.items ? [...d.items] : undefined };
     if (id === 'market') { const ag = cfg.order.indexOf('groupName'); if (ag >= 0) { cfg.order.splice(ag + 1, 0, id); return; } }
+    if (id === 'dividendCycle') { const aa = cfg.order.indexOf('stockAlias'); if (aa >= 0) { cfg.order.splice(aa + 1, 0, id); return; } }
     const afterCode = id === 'stockAlias' ? cfg.order.indexOf('stockCode') : -1;
     if (afterCode >= 0) { cfg.order.splice(afterCode + 1, 0, id); return; }
     const at = cfg.order.indexOf('memo');
@@ -19875,6 +19901,7 @@ function applyStockFieldsToRegistration() {
     const wrap = ctl ? ctl.closest('.add-product-field') : null;
     if (wrap) wrap.remove();  // 삭제 = 화면에서 완전히 제거
   });
+  if (typeof stFixBrokerRow === 'function') stFixBrokerRow();
   container.querySelectorAll('[id^="stockCustom-"]').forEach(el => {
     const id = el.id.replace('stockCustom-', '');
     if (!stockFieldsConfig.fields[id]) {
