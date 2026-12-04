@@ -2761,7 +2761,8 @@ body.kkul-admin #card2Content { display: block; }
         var stockFilter = { group: 'all', year: 'all', holding: 'all', market: 'all', tradeType: 'all', keyword: '' };
 
         // 주식 식별: 그룹명 + 종목코드 + 종목식별 세 가지가 같으면 같은 주식 (종목명은 식별에 쓰지 않음)
-        function stIdKey(o) { return JSON.stringify([o.group || '', o.stockCode || '', o.alias || '']); }
+        // 주식 식별: 그룹명 + 종목식별만 사용 (종목코드는 시세 조회 전용)
+        function stIdKey(o) { return JSON.stringify([o.group || '', o.alias || '']); }
         function stSelKey(key) { return '[data-key="' + String(key).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]'; }
         function computeStockPositions(trades) {
           var map = {};
@@ -2861,6 +2862,13 @@ body.kkul-admin #card2Content { display: block; }
 
         // 주식 현재가·등락률: 구글 시트(stock_link)를 스크립트 방식(JSONP)으로 읽음 (휴대폰 파일 열기에서도 차단되지 않음)
         var PRICE_SHEET_BASE_URL = 'https://docs.google.com/spreadsheets/d/1HQmgTeb-1oXXFe_67rg0Q5nUSzKC-XA0hcZnFFfY2DA/gviz/tq';
+        // 종목코드 정규화: 거래소 접두어(KRX: · NYSEARCA: · Nasdaq: 등) 제거, 대문자 (005930 · VOO · NYSEARCA:VOO 모두 같은 키)
+        function stNormCode(x) {
+          var t = String(x == null ? '' : x).trim();
+          var i = t.lastIndexOf(':');
+          if (i >= 0) t = t.slice(i + 1);
+          return t.trim().toUpperCase();
+        }
         var stockPriceMap = null;
         var stockPriceLoading = false;
         var stockPriceError = null; // [진단용] 시세 불러오기 실패 사유
@@ -2888,8 +2896,8 @@ body.kkul-admin #card2Content { display: block; }
               var map = {};
               rows.forEach(function (r) {
                 var c = r.c || [];
-                var code = String((c[0] && c[0].v) || '').replace(/^KRX:/, '');
-                if (!/^\d{6}$/.test(code)) return;
+                var code = stNormCode((c[0] && c[0].v) || '');
+                if (!code) return;
                 var price = (c[2] && typeof c[2].v === 'number') ? c[2].v : null;
                 if (price === null) return;
                 var rate = (c[3] && typeof c[3].v === 'number') ? c[3].v : null;
@@ -4046,7 +4054,7 @@ body.kkul-admin #card2Content { display: block; }
             list.forEach(function (p) {
               if (p.holding) {
                 t.holdCount++; t.holdCost += p.cost;
-                var spx = stockPriceMap ? stockPriceMap[p.stockCode] : null;
+                var spx = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
                 if (spx) {
                   var sva = spx.price * p.qty, ssr = sellRatesFor(p);
                   t.pricedCount++; t.valAmt += sva; t.valCost += p.cost;
@@ -4120,7 +4128,7 @@ body.kkul-admin #card2Content { display: block; }
               row('배당받은 횟수', p.divCount + '회') +
               row('최초 체결일', p.firstDate || '-') +
               row('최근 체결일', p.lastDate || '-');
-            var px = stockPriceMap ? stockPriceMap[p.stockCode] : null;
+            var px = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
             var valAmt = (px && p.holding) ? px.price * p.qty : null;
             var valPL = null;
             if (valAmt !== null) {
@@ -4594,7 +4602,7 @@ body.kkul-admin #card2Content { display: block; }
               return { fee: fee === null ? 0.15 : fee, tax: tax === null ? 0.20 : tax };
             };
             var dp = pos || { qty: 0, holding: false, cost: 0, avgPrice: 0, divCount: 0, firstDate: '', lastDate: '' };
-            var dpx = stockPriceMap ? stockPriceMap[key.code] : null;
+            var dpx = stockPriceMap ? stockPriceMap[stNormCode(key.code)] : null;
             var dValAmt = (dpx && dp.holding) ? dpx.price * dp.qty : null;
             var dValPL = null;
             if (dValAmt !== null) {
