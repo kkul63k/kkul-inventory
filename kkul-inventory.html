@@ -4117,7 +4117,7 @@ body.kkul-admin #card2Content { display: block; }
               row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined);
             var profitBody = row('실현손익', pl(rs.realized), plColor(rs.realized)) +
               row('실현수익률', pct(rate), plColor(rate)) +
-              row('세후 배당금', won(rs.dividend)) +
+              row('세후배당금', won(rs.dividend)) +
               row('총수익(실현+배당)', pl(total), plColor(total)) +
               row('누적 수수료', won(rs.fee)) +
               row('누적 매도세', won(rs.tax));
@@ -4304,9 +4304,9 @@ body.kkul-admin #card2Content { display: block; }
           <input type="text" inputmode="decimal" class="add-product-input" id="stockSellTaxRate" placeholder="예) 0.20" data-filled="false">
         </div>
 
-        <!-- 세후 배당금 (배당 선택 시에만 표시, 받은 금액 그대로 입력) -->
+        <!-- 세후배당금 (배당 선택 시에만 표시, 받은 금액 그대로 입력) -->
         <div class="add-product-field" id="stockDividendField" style="display: none;">
-          <label class="add-product-label">세후 배당금</label>
+          <label class="add-product-label">세후배당금</label>
           <input type="text" inputmode="numeric" class="add-product-input" id="stockDividendAmount" placeholder="예) 12000" data-filled="false">
         </div>
 
@@ -4428,7 +4428,7 @@ body.kkul-admin #card2Content { display: block; }
             };
             var html = '';
             if (f.tradeType === '배당') {
-              html += line('세후 배당금', won(r.settlement), true);
+              html += line('세후배당금', won(r.settlement), true);
             } else if (f.tradeType === '매수') {
               html += line('체결금액', won(r.amount));
               html += line('수수료', won(r.fee));
@@ -4497,7 +4497,7 @@ body.kkul-admin #card2Content { display: block; }
             var detPct = function (n) { return (n > 0 ? '+' : '') + n.toFixed(2) + '%'; };
             var profitBody = tightRows(row('실현손익', pl(rs.realized), plColor(rs.realized)) +
               row('실현수익률', detPct(detRate), plColor(detRate)) +
-              row('세후 배당금', fmt(rs.dividend)) +
+              row('세후배당금', fmt(rs.dividend)) +
               row('총수익(실현+배당)', pl(rs.realized + rs.dividend), plColor(rs.realized + rs.dividend)) +
               row('누적 수수료', fmt(rs.fee)) +
               row('누적 매도세', fmt(rs.tax)));
@@ -4516,12 +4516,19 @@ body.kkul-admin #card2Content { display: block; }
               if (pk >= 0) head = head.slice(0, pk) + 'padding:2px 0 1px;' + head.slice(pk + 'padding:1px 0;'.length);
               return head + h.slice(k + B.length);
             };
+            // 체결 구분 배지: 매수(빨강 테두리·글자), 매도(파랑 테두리·글자), 배당(노란 배경·검정 테두리·글자), 보유중 배지와 같은 크기
+            var tradeTypeBadge = function (type) {
+              var st = type === '매수' ? { bg: '#FFFFFF', fg: '#FF0000', bd: '#FF0000' }
+                : type === '매도' ? { bg: '#FFFFFF', fg: '#7B2FBE', bd: '#7B2FBE' }
+                : { bg: '#FFEB3B', fg: '#000000', bd: '#000000' };
+              return '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:' + st.bg + '; color:' + st.fg + '; border:1px solid ' + st.bd + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + type + '</span>';
+            };
             var tradeCards = rows.map(function (r, n) {
               var t = r.t;
               var isSel = window.stockSelectedIndex === r.i;
-              var body = row('체결구분', t.tradeType, '#00A8A8') + row('체결일자', t.tradeDate);
+              var body = row('체결일자', t.tradeDate);
               if (t.tradeType === '배당') {
-                body += row('세후 배당금', fmt(t.dividendAmount));
+                body += row('세후배당금', fmt(t.dividendAmount));
               } else {
                 body += row('체결가격', fmt(t.price)) + row('체결수량', fmt(t.qty) + '주') +
                   row('체결금액', fmt(t.amount)) + row('수수료', fmt(t.fee));
@@ -4531,7 +4538,7 @@ body.kkul-admin #card2Content { display: block; }
               body += row('증권사', t.broker || '-').replace('font-size:14px; font-weight:700; color:#000000;', 'font-size:14px; font-weight:400; color:#000000;');
               if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#000000; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:400; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
               return '<div class="summary-card" style="margin-top:20px !important; margin-bottom:0 !important;">' + '<div class="stock-trade-card" data-index="' + r.i + '" onclick="selectStockTrade(this)" style="cursor:pointer; background-color:' + (isSel ? '#FFF4E5' : '#F5F5F5') + '; border:' + (isSel ? '3px solid #FF8C00' : '1px solid #E0E0E0') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' +
-                '<div style="font-size:16px; font-weight:700; padding-top:0; padding-bottom:9.6875px; color:#FF0000;">체결 ' + (n + 1) + ' · ' + t.tradeType + ' · ' + t.tradeDate + '</div>' + tradeBodyHTML(body, n) + '</div></div>';
+                '<div style="display:flex; align-items:center; justify-content:space-between; padding-top:0; padding-bottom:9.6875px;"><span style="font-size:16px; font-weight:700; color:#FF0000;">체결 ' + (n + 1) + '</span>' + tradeTypeBadge(t.tradeType) + '</div>' + tradeBodyHTML(body, n) + '</div></div>';
             }).reverse().join('');
 
             // 주식 목록카드와 같은 4개 중첩카드 (목록카드 내용을 그대로 복사)
@@ -4706,7 +4713,7 @@ body.kkul-admin #card2Content { display: block; }
             else if (!f.tradeType) msg = '체결구분을 선택해 주세요';
             else if (!f.tradeDate) msg = '날짜를 입력해 주세요';
             else if (f.tradeType === '배당') {
-              if (f.dividendAmount <= 0) msg = '세후 배당금을 입력해 주세요';
+              if (f.dividendAmount <= 0) msg = '세후배당금을 입력해 주세요';
             } else {
               if (f.price <= 0) msg = '체결가격을 입력해 주세요';
               else if (f.qty <= 0) msg = '체결수량을 입력해 주세요';
@@ -19624,7 +19631,7 @@ const STOCK_FIELD_DEFAULTS = {
   tradeQty:   { label: '체결수량', control: 'stockTradeQty' },
   feeRate:    { label: '수수료율(%)', control: 'stockFeeRate' },
   sellTaxRate:{ label: '매도세율(%)', control: 'stockSellTaxRate' },
-  dividendAmount: { label: '세후 배당금', control: 'stockDividendAmount' },
+  dividendAmount: { label: '세후배당금', control: 'stockDividendAmount' },
   broker:     { label: '증권사', control: 'stockBroker' },
   memo:       { label: '메모', control: 'stockMemo' }
 };
@@ -19634,6 +19641,7 @@ let stockFieldsConfig = null; // { order: [...], fields: { id: { label, items? }
 function loadStockFieldsConfig() {
   let cfg = null;
   try { cfg = JSON.parse(localStorage.getItem('stockFieldsConfig') || 'null'); } catch (e) { cfg = null; }
+  if (cfg && cfg.fields && cfg.fields.dividendAmount && cfg.fields.dividendAmount.label === '세후 배당금') cfg.fields.dividendAmount.label = '세후배당금';
   if (!cfg || !Array.isArray(cfg.order) || !cfg.fields) {
     cfg = { order: [...STOCK_FIELD_ORDER_DEFAULT], fields: {} };
     STOCK_FIELD_ORDER_DEFAULT.forEach(id => {
