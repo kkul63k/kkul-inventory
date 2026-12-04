@@ -4151,7 +4151,7 @@ body.kkul-admin #card2Content { display: block; }
                 row('누적 매도세', won(rs.tax)),
                 row('최초 체결일', p.firstDate || '-'),
                 row('최근 체결일', p.lastDate || '-')], 20);
-            return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" data-key="' + cfEsc(p.idKey) + '" onclick="openStockDetailFromCard(this)" style="background-color:#FFFFFF; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
+            return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" data-key="' + cfEsc(p.idKey) + '" onclick="openStockDetailFromCard(this)" style="background-color:' + (p.holding ? '#FFFFFF' : '#E8E8E8') + '; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
@@ -4175,6 +4175,7 @@ body.kkul-admin #card2Content { display: block; }
             summaryBody(allSum) + '</div>';
 
           var cardHtml = '';
+          // 그룹별 총괄 요약 (본인 → 배우자), 그다음 한 줄 목록
           var groups = {};
           shown.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
           // 고정 순서: 본인 → 배우자 → 그 외(추가 등록 순서 유지)
@@ -4185,8 +4186,11 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; justify-content:flex-start; align-items:center; gap:8px;"><div style="display:flex; align-items:center; gap:6px;"><span class="badge group-badge" data-group="' + g + '">' + g + '</span></div><div style="font-size:17px; font-weight:600; color:#00A8A8;">표출된 상품요약</div></div>' +
               summaryBody(sumOf(list)) +
               '</div>';
-            cardHtml += list.map(stockCard).join('');
           });
+          cardHtml = shown.slice().sort(function (a, b) {
+            if (!!a.holding !== !!b.holding) return a.holding ? -1 : 1;
+            return String(b.lastDate || '').localeCompare(String(a.lastDate || '')) || a.stockName.localeCompare(b.stockName);
+          }).map(stockCard).join('');
           if (cardHtml) {
             html += '<div style="margin-top:15px; display:flex; flex-direction:column; gap:13px;">' +
               '<div style="margin-bottom:3px; display:flex; align-items:center; gap:15px;"><span class="badge group-badge" style="background-color:#450909; color:#FFFFFF;">목록</span><span style="font-size:17px; font-weight:700; color:#000000;">주식목록</span></div>' +
