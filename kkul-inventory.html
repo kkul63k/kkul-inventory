@@ -2885,7 +2885,7 @@ body.kkul-admin #card2Content { display: block; }
           if (!stIsForeign(p)) return krwFmt(px.price);
           var fx = (stockPriceMap && stockPriceMap['USDKRW']) ? stockPriceMap['USDKRW'].price : null;
           var usd = stPriceUSD(px.price);
-          return fx === null ? usd : usd + ' / ' + krwFmt(px.price * fx);
+          return fx === null ? usd : usd + ' / <span style="font-weight:800;">' + krwFmt(px.price * fx) + '</span>';
         }
         var stockPriceMap = null;
         var stockPriceLoading = false;
@@ -4727,6 +4727,8 @@ body.kkul-admin #card2Content { display: block; }
             var idx = h.lastIndexOf('stock-list-page');
             if (idx !== -1) { h.splice(idx + 1); }
             else if (h[h.length - 1] === 'stock-detail-page') { h.pop(); }
+            // 수정 저장 후 닫기: 수정한 카드 위치로 이동
+            if (window.stockEditReturnKey) { window.kkulPendingScroll = '.stock-sub-card' + stSelKey(window.stockEditReturnKey); window.stockEditReturnKey = null; }
             navigateTo('stock-list-page');
           }
 
@@ -4841,6 +4843,7 @@ body.kkul-admin #card2Content { display: block; }
               window.stockEditIndex = null;
               window.stockDetailKey = { key: stIdKey(rec), group: rec.group, code: rec.stockCode };
               window.stockScrollToSelected = true;
+              window.stockEditReturnKey = stIdKey(rec);
               showNotification('✓ 수정되었습니다', 2000, 'apply', btn);
               navigateTo('stock-detail-page');
               return;
@@ -8880,7 +8883,12 @@ function stStockOptions() {
     if (!seen[t.stockCode]) { seen[t.stockCode] = { code: t.stockCode, name: t.stockName || t.stockCode, alias: '' }; out.push(seen[t.stockCode]); }
     if (t.alias) seen[t.stockCode].alias = t.alias;
   });
-  return out.map(function (s) { s.alias = s.alias || s.name; return s; });
+  out.forEach(function (s) { s.alias = s.alias || s.name; });
+  // 정렬: 영문(알파벳순) → 숫자(작은 숫자부터) → 한글(가나다순) → 그 밖의 글자
+  var colEn = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  var colKo = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' });
+  var rank = function (t) { var c = (t || '').charAt(0); return /[A-Za-z]/.test(c) ? 0 : (/[0-9]/.test(c) ? 1 : (/[\uAC00-\uD7A3]/.test(c) ? 2 : 3)); };
+  return out.sort(function (a, b) { var ra = rank(a.alias), rb = rank(b.alias); if (ra !== rb) return ra - rb; return ra === 2 ? colKo.compare(a.alias, b.alias) : colEn.compare(a.alias, b.alias); });
 }
 // 날짜순, 같은 날짜는 입력한 순서대로
 function stSortedRows() {
@@ -11562,6 +11570,11 @@ function goBack() {
           if (rec) anchorSel = '.stock-sub-card' + stSelKey(stIdKey(rec));
         }
         if (!anchorSel && leavingPage === 'card-registration-page' && window.cardEditingId) anchorSel = `#cardUsageContainer .summary-card[data-card-id="${window.cardEditingId}"]`;
+      }
+      // 개별 주식 카드 수정 저장 후 상세 → 목록으로 나갈 때 수정한 카드 위치로 이동
+      if (leavingPage === 'stock-detail-page') {
+        if (!anchorSel && prevPageId === 'stock-list-page' && window.stockEditReturnKey) anchorSel = '.stock-sub-card' + stSelKey(window.stockEditReturnKey);
+        window.stockEditReturnKey = null;
       }
       const keepListScroll = !!(anchorSel && document.querySelector(anchorSel));
       if (keepListScroll) {
