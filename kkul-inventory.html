@@ -2727,7 +2727,7 @@ body.kkul-admin #card2Content { display: block; }
       </div>
     </div>
 
-    <div id="stock-main-memo-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><textarea id="stMainMemoInput" style="width: 100%; box-sizing: border-box; min-height: 300px; padding: 8px; border: 1px solid #00A8A8; border-radius: 12px; outline: none; font-size: 14px; font-weight: 400; line-height: 20px; color: #000000; resize: vertical; font-family: inherit;"></textarea></div><div id="stMainMemoSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stMainMemoFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-save" onclick="stSaveMainMemo()">저장</button><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button></div></div>
+    <div id="stock-main-memo-page" class="page-content" style="padding-bottom: 0;"><div style="margin: 20px -6px 0; background-color: #FFFCF7; border: 1px solid #00A8A8; border-radius: 12px; padding: 4px 5px 8px; box-sizing: border-box;"><textarea id="stMainMemoInput" style="display: block; width: 100%; box-sizing: border-box; min-height: 300px; padding: 0; margin: 0; border: none; outline: none; background: transparent; font-size: 14px; font-weight: 400; line-height: 18px; color: #000000; white-space: pre-wrap; word-break: break-all; resize: none; font-family: inherit;"></textarea></div><div id="stMainMemoSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stMainMemoFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-save" onclick="stSaveMainMemo()">저장</button><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button></div></div>
 
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stockFilterBar"><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;group&#39;, this.value)"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;year&#39;, this.value)"><option value="all" selected="">년도 전체</option></select></div></div><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;tradeType&#39;, this.value)"><option value="all" selected="">구분 전체</option><option value="매수">매수</option><option value="매도">매도</option><option value="배당">배당</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;holding&#39;, this.value)"><option value="all" selected="">보유 전체</option><option value="holding">보유중</option><option value="closed">정리완료</option></select></div></div></div>
@@ -4211,7 +4211,7 @@ body.kkul-admin #card2Content { display: block; }
               (window.stDivCycleBadge(p.dividendCycle) || '') + status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
-              listBody + stMainMemoCard(p.idKey) +
+              listBody + stMainMemoCard(p.idKey, { list: true }) +
               '</div>';
           };
 
@@ -4250,6 +4250,7 @@ body.kkul-admin #card2Content { display: block; }
               '</div>' + cardHtml;
           }
           results.innerHTML = html;
+          setTimeout(stMemoMoreCheck, 0);
           stFitNameAlign();
           kwHighlight(results, stockFilter.keyword);
           if (window.stockJustSaved) {
@@ -4543,6 +4544,7 @@ body.kkul-admin #card2Content { display: block; }
           function renderStockDetail() {
             var box = document.getElementById('stockDetailContainer');
             if (!box) return;
+            setTimeout(stMemoMoreCheck, 0);
             var key = window.stockDetailKey;
             var trades = loadStockTradesSafe();
             var rows = [];
@@ -4616,7 +4618,7 @@ body.kkul-admin #card2Content { display: block; }
                 body += row('정산금액', fmt(t.settlement));
               }
               body += row('증권사', t.broker || '-').replace('font-size:14px; font-weight:700; color:#000000;', 'font-size:14px; font-weight:400; color:#000000;');
-              var memoCard = t.memo ? '<div class="stock-sub-card" style="background-color:#FFFFFF; border:1px solid #00A8A8; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:12px;"><div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메모</div><div style="width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:20px; color:#000; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere;">' + cfEsc(t.memo) + '</div></div>' : '';
+              var memoCard = t.memo ? '<div class="stock-sub-card" style="background-color:#FFFCF7; border:1px solid #00A8A8; border-radius:12px; box-shadow:none; margin:12px -6px 0; padding:4px 5px 8px;"><div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메모</div><div style="width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:18px; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</div></div>' : '';
               return '<div class="stock-trade-card" data-index="' + r.i + '" onclick="selectStockTrade(this)" style="cursor:pointer; background-color:' + (isSel ? '#FFF4E5' : '#F5F5F5') + '; border:' + (isSel ? '3px solid #FF8C00' : '1px solid #E0E0E0') + '; border-radius:12px; box-shadow:none; padding:4px 12px 12px; margin-top:20px !important; margin-bottom:0 !important;">' +
                 '<div style="display:flex; align-items:center; justify-content:space-between; padding-top:0; padding-bottom:9.6875px;"><span style="font-size:16px; font-weight:700; color:#FF0000;">체결 ' + (n + 1) + '</span>' + tradeTypeBadge(t.tradeType) + '</div>' + '<div class="stock-sub-card" style="background-color:#FFFFFF; border:1px solid #00A8A8; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' + tradeBodyHTML(body, n) + '</div>' + memoCard + '</div>';
             }).reverse().join('');
@@ -4710,9 +4712,18 @@ body.kkul-admin #card2Content { display: block; }
             var m = stMainMemoMap()[idKey] || '';
             var sel = !!opts.selected;
             var click = opts.click ? ' onclick="' + opts.click + '"' : '';
-            return '<div class="stock-sub-card stMainMemoCard" data-memo-key="' + cfEsc(idKey) + '"' + click + ' style="background-color:' + (sel ? '#FFF4E5' : '#FFFFFF') + '; border:' + (sel ? '3px solid #FF8C00' : '1px solid #00A8A8') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:20px;">' +
+            var clampStyle = opts.list ? 'display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; ' : '';
+            var more = opts.list ? '<div class="stMemoMore" style="display:none; text-align:right; margin-top:0;"><button type="button" onclick="event.stopPropagation(); openStockDetailFromCard(this.closest(\'[data-key]\'))" style="height:17px; min-width:58px; padding:0 8px; border-radius:30px; font-size:9px; font-weight:700; line-height:15px; cursor:pointer; background-color:#FFF30F; border:1px solid #000000; color:#000000;">더보기</button></div>' : '';
+            return '<div class="stock-sub-card stMainMemoCard" data-memo-key="' + cfEsc(idKey) + '"' + click + ' style="background-color:' + (sel ? '#FFF4E5' : '#FFFCF7') + '; border:' + (sel ? '3px solid #FF8C00' : '1px solid #00A8A8') + '; border-radius:12px; box-shadow:none; margin:20px -6px 0; padding:4px 5px 8px;">' +
               '<div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메인 메모</div>' +
-              '<div style="width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:20px; color:#000; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; min-height:20px;">' + cfEsc(m) + '</div></div>';
+              '<div class="stMemoClamp" style="' + clampStyle + 'width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:18px; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all; min-height:18px;">' + cfEsc(m) + '</div>' + more + '</div>';
+          }
+          // 목록: 5줄을 넘는 메인 메모만 더보기 표시
+          function stMemoMoreCheck() {
+            document.querySelectorAll('.stMemoClamp').forEach(function (el) {
+              var more = el.nextElementSibling;
+              if (more && more.classList.contains('stMemoMore')) more.style.display = (el.scrollHeight > el.clientHeight + 1) ? 'block' : 'none';
+            });
           }
           // 상세 화면: 메인 메모 선택 (다시 누르면 해제), 체결 선택과 서로 배타
           function selectStockMainMemo() {
@@ -4798,10 +4809,10 @@ body.kkul-admin #card2Content { display: block; }
             if (old) old.remove();
             var box = document.createElement('div');
             box.id = 'stSelectHint';
-            box.style.cssText = 'position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:50vw; aspect-ratio:1 / 1; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#FFF3E0; border:3px solid #FF9800; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:10001; font-size:18px; font-weight:700; color:#333333; line-height:1.5; padding:16px; transition:opacity 0.3s;';
-            box.innerHTML = '<div>메인메모나</div><div>체결번호를</div><div>선택하세요</div>';
+            box.style.cssText = 'position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:50vw; aspect-ratio:1 / 1; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#FFF3E0; border:3px solid #FF9800; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:10001; font-size:15px; font-weight:700; color:#333333; line-height:1.5; padding:16px; transition:opacity 0.3s;';
+            box.innerHTML = '<div>수정할</div><div>메인메모나</div><div>체결번호를</div><div>선택하세요</div>';
             document.body.appendChild(box);
-            setTimeout(function () { box.style.opacity = '0'; setTimeout(function () { box.remove(); }, 300); }, 2000);
+            setTimeout(function () { box.style.opacity = '0'; setTimeout(function () { box.remove(); }, 300); }, 2500);
           }
 
           function handleStockDetailEdit(btn) {
