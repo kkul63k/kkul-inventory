@@ -2727,6 +2727,8 @@ body.kkul-admin #card2Content { display: block; }
       </div>
     </div>
 
+    <div id="stock-main-memo-page" class="page-content" style="padding-bottom: 0;"><div style="margin-top: 20px;"><textarea id="stMainMemoInput" style="width: 100%; box-sizing: border-box; min-height: 300px; padding: 8px; border: 1px solid #00A8A8; border-radius: 12px; outline: none; font-size: 14px; font-weight: 400; line-height: 20px; color: #000000; resize: vertical; font-family: inherit;"></textarea></div><div id="stMainMemoSpacer" aria-hidden="true" style="height: 62px; flex-shrink: 0;"></div><div id="stMainMemoFooter" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 10px 14px; background-color: var(--color-bg-primary); border-top: 1px solid #E0E0E0;"><button type="button" class="honeypot-button-save" onclick="stSaveMainMemo()">저장</button><button type="button" class="honeypot-button-cancel" onclick="goBack()">취소</button></div></div>
+
     <div id="stock-list-page" class="page-content" style="padding-bottom: 41px;">
       <div id="stockFilterBar"><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;group&#39;, this.value)"><option value="all" selected="">그룹 전체</option><option value="본인">본인</option><option value="배우자">배우자</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;year&#39;, this.value)"><option value="all" selected="">년도 전체</option></select></div></div><div style="display:flex; gap:12px; margin-bottom:6px;"><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;tradeType&#39;, this.value)"><option value="all" selected="">구분 전체</option><option value="매수">매수</option><option value="매도">매도</option><option value="배당">배당</option></select></div><div style="flex:1; min-width:0;"><select class="add-product-input" style="width:100%; height:40px; box-sizing:border-box; border:1px solid #00A8A8 !important;" onchange="setStockFilter(&#39;holding&#39;, this.value)"><option value="all" selected="">보유 전체</option><option value="holding">보유중</option><option value="closed">정리완료</option></select></div></div></div>
       <!-- 키워드 검색 필드 (필터 아래 일렬, 주황색 테두리) -->
@@ -4722,40 +4724,23 @@ body.kkul-admin #card2Content { display: block; }
           function openStockMainMemoEditor() {
             var key = window.stockDetailKey && window.stockDetailKey.key;
             if (!key) return;
-            var old = document.getElementById('stMainMemoEditor');
-            if (old) old.remove();
-            var ov = document.createElement('div');
-            ov.id = 'stMainMemoEditor';
-            ov.style.cssText = 'position:fixed; left:0; top:0; right:0; bottom:0; background-color:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:10002;';
-            var box = document.createElement('div');
-            box.style.cssText = 'width:86vw; max-width:360px; box-sizing:border-box; background-color:#FFFFFF; border:1px solid #00A8A8; border-radius:12px; padding:16px;';
-            var title = document.createElement('div');
-            title.textContent = '메인 메모';
-            title.style.cssText = 'font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-bottom:8px;';
-            var ta = document.createElement('textarea');
-            ta.value = stMainMemoMap()[key] || '';
-            ta.style.cssText = 'width:100%; box-sizing:border-box; min-height:120px; padding:8px; border:1px solid #00A8A8; border-radius:4px; font-size:14px; font-weight:400; line-height:20px; color:#000; resize:vertical; font-family:inherit;';
-            var btns = document.createElement('div');
-            btns.style.cssText = 'display:flex; justify-content:flex-end; gap:8px; padding-top:12px;';
-            var mk = function (label, cls) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = cls; return b; };
-            var saveBtn = mk('저장', 'honeypot-button-save');
-            var cancelBtn = mk('취소', 'honeypot-button-cancel');
-            saveBtn.onclick = function () {
-              if (!stMainMemoSave(key, ta.value)) { showNotification('저장에 실패했습니다', 2000, 'default'); return; }
-              ov.remove();
-              window.stockMainMemoSelected = false;
-              showNotification('✓ 메인 메모가 저장되었습니다', 2000, 'save');
-              renderStockDetail();
-            };
-            cancelBtn.onclick = function () { ov.remove(); };
-            btns.appendChild(saveBtn);
-            btns.appendChild(cancelBtn);
-            box.appendChild(title);
-            box.appendChild(ta);
-            box.appendChild(btns);
-            ov.appendChild(box);
-            document.body.appendChild(ov);
-            ta.focus();
+            navigateTo('stock-main-memo-page');
+          }
+          // 메인메모 페이지 진입 시 현재 종목의 메모 채우기
+          function stPrepareMainMemo() {
+            var key = window.stockDetailKey && window.stockDetailKey.key;
+            var ta = document.getElementById('stMainMemoInput');
+            if (ta) ta.value = key ? (stMainMemoMap()[key] || '') : '';
+          }
+          // 메인메모 저장 후 상세 화면으로 돌아가기
+          function stSaveMainMemo() {
+            var key = window.stockDetailKey && window.stockDetailKey.key;
+            var ta = document.getElementById('stMainMemoInput');
+            if (!key || !ta) return;
+            if (!stMainMemoSave(key, ta.value)) { showNotification('저장에 실패했습니다', 2000, 'default'); return; }
+            window.stockMainMemoSelected = false;
+            showNotification('✓ 메인메모가 저장되었습니다', 2000, 'save');
+            goBack();
           }
 
           function selectStockTrade(el) {
@@ -11132,6 +11117,13 @@ const pageConfig = {
     renderFunctions: ['stRenderItemManage'],
     initFunctions: []
   },
+  'stock-main-memo-page': {
+    title: '메인메모',
+    showBackButton: true,
+    headerClass: '',
+    renderFunctions: ['stPrepareMainMemo'],
+    initFunctions: []
+  },
   'stock-item-edit-page': {
     title: '항목추가',
     showBackButton: true,
@@ -11308,6 +11300,7 @@ const FIXED_BAR_PAGES = [
   { page: 'stock-registration-page', footer: 'stockRegFooter', spacer: 'srSpacer', gap: 20 },
   { page: 'stock-item-manage-page', footer: 'stItemManageFooter', spacer: 'stItemManageSpacer' },
   { page: 'stock-item-edit-page', footer: 'stItemEditFooter', spacer: 'stItemEditSpacer' },
+  { page: 'stock-main-memo-page', footer: 'stMainMemoFooter', spacer: 'stMainMemoSpacer' },
   { page: 'stock-detail-page', footer: 'stockDetailFooter', spacer: 'sdSpacer', gap: 20 },
   { page: 'card-detail-page', footer: 'cardDetailFooter', spacer: 'crdSpacer', gap: 40 },
   { page: 'cashflow-items-page', footer: 'cfItemsFooter', spacer: 'cfItemsSpacer' },
