@@ -2885,7 +2885,7 @@ body.kkul-admin #card2Content { display: block; }
           if (!stIsForeign(p)) return krwFmt(px.price);
           var fx = (stockPriceMap && stockPriceMap['USDKRW']) ? stockPriceMap['USDKRW'].price : null;
           var usd = stPriceUSD(px.price);
-          return fx === null ? usd : usd + ' / <span style="font-size:14px; font-weight:700;">' + krwFmt(px.price * fx) + '</span>';
+          return fx === null ? usd : usd + ' / ' + krwFmt(px.price * fx);
         }
         var stockPriceMap = null;
         var stockPriceLoading = false;
@@ -4044,7 +4044,7 @@ body.kkul-admin #card2Content { display: block; }
           var won = function (n) { return fmt(n); };  // 금액: 천 단위 쉼표만, '원' 생략
           var pct = function (n) { n = n || 0; return (n > 0 ? '+' : '') + n.toFixed(2) + STK_PCT; };  // 이익 +, 손실 - (기호 자동)
           var pl = function (n) { n = Math.round(n || 0); return (n > 0 ? '+' : '') + fmt(n); };  // 이익 +, 손실 - (기호 자동), '원' 생략
-          var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#007BFF' : '#000000'); };
+          var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#0000FF' : '#000000'); };
           var row = function (label, value, color) {
             return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
               '<span style="font-size:14px; font-weight:400; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : '#000000') + ';">' + label + '</span>' +
@@ -4200,7 +4200,7 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
+              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#0000FF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#0000FF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
               (window.stDivCycleBadge(p.dividendCycle) || '') + status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
@@ -4545,7 +4545,7 @@ body.kkul-admin #card2Content { display: block; }
             }
             var fmt = function (n) { return Math.round(n || 0).toLocaleString('ko-KR'); };
             var pl = function (n) { return (n > 0 ? '+' : '') + fmt(n); };
-            var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#007BFF' : '#000000'); };
+            var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#0000FF' : '#000000'); };
             var row = function (label, value, color) {
               return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
                 '<span style="font-size:14px; font-weight:400; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : '#000000') + ';">' + label + '</span>' +
@@ -4669,7 +4669,7 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
+              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#0000FF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#0000FF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
               (pos ? window.stDivCycleBadge(pos.dividendCycle) : '') + (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(key.code) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc((pos && pos.alias) || '') + '</span></div>' +
