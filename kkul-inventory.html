@@ -6067,6 +6067,7 @@ body.kkul-admin #card2Content { display: block; }
         #cfTable tr.cf-past td { opacity: 0.4; }
         #cfTable tr.cf-past.cf-out td { background-color: transparent; }
         #cfTable tr.cf-past.cf-in td { background-color: transparent; }
+        #stTable tr.st-past td { opacity: 0.4; }
         #cfTable tr.cf-today td { background-color: #FFFF00; }
         #cfTable thead th { border-top-color: #00A8A8; }
         #cfTable thead th:first-child, #cfTable tbody td:first-child { border-left-color: #00A8A8; }
@@ -8852,7 +8853,7 @@ function stTableHtml() {
   var h = '<table id="stTable"><thead><tr><th style="width:88px;">년월일</th><th style="width:100px;">종목식별</th><th style="width:92px;">항목</th><th>내용</th></tr></thead><tbody>';
   if (!rows.length) return h + '<tr><td colspan="4" style="text-align:center; color:#666; padding:18px 0;">등록된 일정이 없습니다.</td></tr></tbody></table>';
   rows.forEach(function (r) {
-    var cls = (target !== null && r.date === target) ? 'cf-today' : '';
+    var cls = (target !== null && r.date === target) ? 'cf-today' : (r.date < today ? 'st-past' : '');
     h += '<tr class="' + cls + '" data-st-id="' + r.id + '" onclick="stOpenEntry(\'' + r.id + '\')">'
       + '<td>' + stFmtDate(r.date) + '</td><td><span class="stAliasFit" style="display:block; white-space:nowrap; word-break:break-all; line-height:1.1;">' + cfEsc(r.alias || r.stockName || '') + '</span></td>'
       + '<td>' + cfEsc(stItemLabel(r.itemId)) + '</td><td>' + cfEsc(r.content || '') + '</td></tr>';
@@ -8863,6 +8864,17 @@ function stRender() {
   var w = document.getElementById('stTableWrap');
   if (w) w.innerHTML = stTableHtml();
   stFitAliasCells();
+  setTimeout(stAlignTable, 50);
+}
+// 표 안 스크롤: 지난 일정은 위로 숨기고, 노란 강조 행(오늘 또는 오늘 이후 첫 일정)이 머리글 바로 아래에 오도록 맞춤
+function stAlignTable() {
+  var wrap = document.getElementById('stTableWrap');
+  if (!wrap || wrap.getClientRects().length === 0) return;
+  var tr = wrap.querySelector('tr.cf-today') || [].slice.call(wrap.querySelectorAll('tbody tr')).find(function (r) { return !r.classList.contains('st-past'); });
+  if (!tr) return;
+  var head = wrap.querySelector('thead');
+  var headH = head ? head.getBoundingClientRect().height : 0;
+  wrap.scrollTop += tr.getBoundingClientRect().top - wrap.getBoundingClientRect().top - headH;
 }
 // 종목 칸: 종목식별이 칸을 넘치면 글자 크기를 10px까지 줄이고, 그래도 넘치면 자동 줄바꿈 (줄간격 거의 없음, 행 높이가 늘어나 전부 표시)
 function stFitAliasCells() {
