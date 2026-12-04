@@ -4206,7 +4206,7 @@ body.kkul-admin #card2Content { display: block; }
               (window.stDivCycleBadge(p.dividendCycle) || '') + status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
-              listBody +
+              listBody + stMainMemoCard(p.idKey) +
               '</div>';
           };
 
@@ -4530,6 +4530,7 @@ body.kkul-admin #card2Content { display: block; }
           }
           function openStockDetailFromCard(el) {
             window.stockDetailKey = { key: el.getAttribute('data-key') || '', group: el.getAttribute('data-group') || '', code: el.getAttribute('data-code') || '' };
+            window.stockReturnKey = el.getAttribute('data-key') || null; // 닫기로 목록에 돌아갈 때 이 카드 위치로
             window.stockSelectedIndex = null;
             navigateTo('stock-detail-page');
           }
@@ -4664,7 +4665,8 @@ body.kkul-admin #card2Content { display: block; }
               dSect([row('누적 수수료', fmt(rs.fee)),
                 row('누적 매도세', fmt(rs.tax)),
                 row('최초 체결일', dp.firstDate || '-'),
-                row('최근 체결일', dp.lastDate || '-')], 20)
+                row('최근 체결일', dp.lastDate || '-')], 20) +
+              stMainMemoCard(pos.idKey, { click: 'selectStockMainMemo()', selected: !!window.stockMainMemoSelected })
             ) : '';
 
             box.innerHTML = '<div class="summary-card" style="margin-top:0 !important; margin-bottom:0 !important;">' +
@@ -4688,7 +4690,73 @@ body.kkul-admin #card2Content { display: block; }
             }
           }
 
+          // 메인 메모: 종목(종목식별) 단위 하나, 체결 메모와 별도 저장
+          function stMainMemoMap() {
+            try { return JSON.parse(localStorage.getItem('stockMainMemos') || '{}') || {}; } catch (e) { return {}; }
+          }
+          function stMainMemoSave(key, text) {
+            var m = stMainMemoMap();
+            m[key] = text;
+            try { localStorage.setItem('stockMainMemos', JSON.stringify(m)); return true; } catch (e) { return false; }
+          }
+          // 주식 카드 맨 아래 「메인 메모」 섹션 (체결 메모와 같은 형식)
+          function stMainMemoCard(idKey, opts) {
+            opts = opts || {};
+            var m = stMainMemoMap()[idKey] || '';
+            var sel = !!opts.selected;
+            var click = opts.click ? ' onclick="' + opts.click + '"' : '';
+            return '<div class="stock-sub-card stMainMemoCard" data-memo-key="' + cfEsc(idKey) + '"' + click + ' style="background-color:' + (sel ? '#FFF4E5' : '#FFFFFF') + '; border:' + (sel ? '3px solid #FF8C00' : '1px solid #00A8A8') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:20px;">' +
+              '<div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메인 메모</div>' +
+              '<div style="width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:20px; color:#000; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; min-height:20px;">' + cfEsc(m) + '</div></div>';
+          }
+          // 상세 화면: 메인 메모 선택 (다시 누르면 해제), 체결 선택과 서로 배타
+          function selectStockMainMemo() {
+            window.stockMainMemoSelected = !window.stockMainMemoSelected;
+            window.stockSelectedIndex = null;
+            renderStockDetail();
+          }
+          // 메인 메모 수정 팝업: 입력 후 저장하면 메인 메모만 저장
+          function openStockMainMemoEditor() {
+            var key = window.stockDetailKey && window.stockDetailKey.key;
+            if (!key) return;
+            var old = document.getElementById('stMainMemoEditor');
+            if (old) old.remove();
+            var ov = document.createElement('div');
+            ov.id = 'stMainMemoEditor';
+            ov.style.cssText = 'position:fixed; left:0; top:0; right:0; bottom:0; background-color:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:10002;';
+            var box = document.createElement('div');
+            box.style.cssText = 'width:86vw; max-width:360px; box-sizing:border-box; background-color:#FFFFFF; border:1px solid #00A8A8; border-radius:12px; padding:16px;';
+            var title = document.createElement('div');
+            title.textContent = '메인 메모';
+            title.style.cssText = 'font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-bottom:8px;';
+            var ta = document.createElement('textarea');
+            ta.value = stMainMemoMap()[key] || '';
+            ta.style.cssText = 'width:100%; box-sizing:border-box; min-height:120px; padding:8px; border:1px solid #00A8A8; border-radius:4px; font-size:14px; font-weight:400; line-height:20px; color:#000; resize:vertical; font-family:inherit;';
+            var btns = document.createElement('div');
+            btns.style.cssText = 'display:flex; justify-content:flex-end; gap:8px; padding-top:12px;';
+            var mk = function (label, cls) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = cls; return b; };
+            var saveBtn = mk('저장', 'honeypot-button-save');
+            var cancelBtn = mk('취소', 'honeypot-button-cancel');
+            saveBtn.onclick = function () {
+              if (!stMainMemoSave(key, ta.value)) { showNotification('저장에 실패했습니다', 2000, 'default'); return; }
+              ov.remove();
+              window.stockMainMemoSelected = false;
+              showNotification('✓ 메인 메모가 저장되었습니다', 2000, 'save');
+              renderStockDetail();
+            };
+            cancelBtn.onclick = function () { ov.remove(); };
+            btns.appendChild(saveBtn);
+            btns.appendChild(cancelBtn);
+            box.appendChild(title);
+            box.appendChild(ta);
+            box.appendChild(btns);
+            ov.appendChild(box);
+            document.body.appendChild(ov);
+            ta.focus();
+          }
+
           function selectStockTrade(el) {
+            window.stockMainMemoSelected = false;
             var idx = parseInt(el.getAttribute('data-index'), 10);
             if (window.stockSelectedIndex === idx) {
               window.stockSelectedIndex = null;
@@ -4731,13 +4799,28 @@ body.kkul-admin #card2Content { display: block; }
             else if (h[h.length - 1] === 'stock-detail-page') { h.pop(); }
             // 수정 저장 후 닫기: 수정한 카드 위치로 이동
             if (window.stockEditReturnKey) { window.kkulPendingScroll = '.stock-sub-card' + stSelKey(window.stockEditReturnKey); window.stockEditReturnKey = null; }
+            else if (window.stockReturnKey) { window.kkulPendingScroll = '.stock-sub-card' + stSelKey(window.stockReturnKey); }
+            window.stockReturnKey = null;
             navigateTo('stock-list-page');
           }
 
+          // 수정 시 선택 안내: 화면 가운데에 크게 떴다가 잠시 후 사라짐 (알림창 방식)
+          function showStockSelectHint() {
+            var old = document.getElementById('stSelectHint');
+            if (old) old.remove();
+            var box = document.createElement('div');
+            box.id = 'stSelectHint';
+            box.style.cssText = 'position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:50vw; aspect-ratio:1 / 1; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#FFF3E0; border:3px solid #FF9800; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:10001; font-size:18px; font-weight:700; color:#333333; line-height:1.5; padding:16px; transition:opacity 0.3s;';
+            box.innerHTML = '<div>메인메모나</div><div>체결번호를</div><div>선택하세요</div>';
+            document.body.appendChild(box);
+            setTimeout(function () { box.style.opacity = '0'; setTimeout(function () { box.remove(); }, 300); }, 2000);
+          }
+
           function handleStockDetailEdit(btn) {
+            if (window.stockMainMemoSelected) { openStockMainMemoEditor(); return; }
             var list = loadStockTradesSafe();
             var idx = window.stockSelectedIndex;
-            if (idx == null || !list[idx]) { showNotification('체결 번호를 선택하세요', 2000, 'default', btn); return; }
+            if (idx == null || !list[idx]) { showStockSelectHint(); return; }
             window.stockEditIndex = idx;
             window.stockEditPending = true;
             navigateTo('stock-registration-page');
@@ -11575,8 +11658,9 @@ function goBack() {
       }
       // 개별 주식 카드 수정 저장 후 상세 → 목록으로 나갈 때 수정한 카드 위치로 이동
       if (leavingPage === 'stock-detail-page') {
-        if (!anchorSel && prevPageId === 'stock-list-page' && window.stockEditReturnKey) anchorSel = '.stock-sub-card' + stSelKey(window.stockEditReturnKey);
+        if (!anchorSel && prevPageId === 'stock-list-page' && (window.stockEditReturnKey || window.stockReturnKey)) anchorSel = '.stock-sub-card' + stSelKey(window.stockEditReturnKey || window.stockReturnKey);
         window.stockEditReturnKey = null;
+        window.stockReturnKey = null;
       }
       const keepListScroll = !!(anchorSel && document.querySelector(anchorSel));
       if (keepListScroll) {
