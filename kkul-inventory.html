@@ -1668,6 +1668,18 @@ textarea.add-product-input[data-filled="true"] {
 #menu-settings-page button[onclick^="moveSubMenu"] { width: 13px !important; min-width: 13px !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box; }
 #menu-settings-page div[style*="min-width: 26px"] { width: 13px !important; min-width: 13px !important; }
 
+/* 필드 설정 3종(주식·카드·적금): 메뉴설정과 동일한 화살표 크기·위치 (화살표 13px, 줄 전체 사용, 입력칸·삭제 버튼은 오른쪽 정렬) */
+#stock-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"],
+#card-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"],
+#product-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"] { width: 100% !important; box-sizing: border-box; }
+#stock-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"] > input,
+#card-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"] > input,
+#product-field-settings-page div[style*="gap: 4px; margin-bottom: 12px"] > input { margin-left: auto !important; }
+#product-field-settings-page div[style*="min-width: 26px"] { width: 13px !important; min-width: 13px !important; }
+#stock-field-settings-page button[onclick^="moveStockField"], #stock-field-settings-page button[onclick^="moveStockOption"],
+#card-field-settings-page button[onclick^="moveCardField"], #card-field-settings-page button[onclick^="moveCardOption"],
+#product-field-settings-page button[onclick^="moveSelectField"], #product-field-settings-page button[onclick^="moveSelectFieldOption"] { width: 13px !important; min-width: 13px !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box; }
+
 /* 설정 페이지의 버튼은 기존 그라데이션 유지 (기본 설정의 적용·닫기 버튼은 단색 청록) */
 #settings-page .honeypot-button-save,
 #menu-settings-page .honeypot-button-save,
@@ -2329,7 +2341,7 @@ textarea.add-product-input[data-filled="true"] {
 #add-product-page .add-product-field { margin-top: 17px !important; }
 /* 주식등록 입력 필드 규격 (적금등록과 동일): 높이 40px, 안쪽 여백 위·아래 5px·좌우 7px, 라벨-필드 3px, 필드 아래~다음 라벨 17px, 메모 45px */
 #stock-registration-page .add-product-input { height: 40px !important; padding: 5px 7px !important; box-sizing: border-box; }
-#stock-registration-page textarea.add-product-input#stockMemo { height: auto !important; min-height: 45px; }
+#stock-registration-page textarea.add-product-input#stockMemo { height: auto !important; min-height: 45px;  line-height: 20px !important; }
 /* 조건/메모 입력칸: 입력된 줄 수만큼 높이가 자동으로 늘어남 (목록 메모 3종은 제외, 기존 유지) */
 #rtCond, #cfP_memo, #cfH_memo, #memo, #stockMemo { field-sizing: content; height: auto !important; }
 
@@ -4062,7 +4074,7 @@ body.kkul-admin #card2Content { display: block; }
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             return '<div class="stock-summary-body">' +
-              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#00A8A8;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">종목</span></span></div>',
+              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#FF0000;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#FF0000;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#FF0000;">종목</span></span></div>',
                 row('매수금액(보유분)', won(t.holdCost)),
                 row('평가금액', sAmt),
                 row('평가손익', sPL, allPriced && t.holdCount > 0 ? plColor(t.valPL) : undefined),
@@ -4101,7 +4113,7 @@ body.kkul-admin #card2Content { display: block; }
             ev.forEach(function (e) { rs.realized += e.realized; rs.basis += e.basis; rs.dividend += e.dividend; rs.fee += e.fee; rs.tax += e.tax; });
             var rate = rs.basis > 0 ? (rs.realized / rs.basis) * 100 : 0;
             var total = rs.realized + rs.dividend;
-            var status = p.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>';
+            var status = p.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>';
             var holdBody = row('보유수량', fmt(p.qty) + '주') +
               row('평균단가', p.holding ? won(p.avgPrice) : '-') +
               row('매수금액(보유분)', p.holding ? won(p.cost) : '-') +
@@ -4140,7 +4152,7 @@ body.kkul-admin #card2Content { display: block; }
               row('평가금액', valAmt !== null ? won(valAmt) : NA),
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined),
               row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined)];
-            var listBody = sect([stQtyRow(fmt(p.qty)), row('평균단가', p.holding ? won(p.avgPrice) : '-')].concat(curRows), 0) +
+            var listBody = sect([stQtyRow(fmt(p.qty), '#FF0000'), row('평균단가', p.holding ? won(p.avgPrice) : '-')].concat(curRows), 0) +
               sect([row('매수금액(보유분)', p.holding ? won(p.cost) : '-')].concat(evalRowsArr), 20) +
               sect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', pct(rate), plColor(rate)),
@@ -4155,7 +4167,7 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
+              (p.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (p.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + p.market + '</span>' : '') +
               (window.stDivCycleBadge(p.dividendCycle) || '') + status + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + p.stockName + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(p.stockCode) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc(p.alias || '') + '</span></div>' +
@@ -4548,7 +4560,7 @@ body.kkul-admin #card2Content { display: block; }
               var st = type === '매수' ? { bg: '#FFFFFF', fg: '#FF0000', bd: '#FF0000' }
                 : type === '매도' ? { bg: '#FFFFFF', fg: '#7B2FBE', bd: '#7B2FBE' }
                 : { bg: '#FFEB3B', fg: '#000000', bd: '#000000' };
-              return '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:' + st.bg + '; color:' + st.fg + '; border:1px solid ' + st.bd + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + type + '</span>';
+              return '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:' + st.bg + '; color:' + st.fg + '; border:1px solid ' + st.bd + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + type + '</span>';
             };
             var tradeCards = rows.map(function (r, n) {
               var t = r.t;
@@ -4563,9 +4575,9 @@ body.kkul-admin #card2Content { display: block; }
                 body += row('정산금액', fmt(t.settlement));
               }
               body += row('증권사', t.broker || '-').replace('font-size:14px; font-weight:700; color:#000000;', 'font-size:14px; font-weight:400; color:#000000;');
-              if (t.memo) body += '<div style="display:flex; align-items:flex-start; gap:12px; padding:4px 0;"><span style="font-size:14px; font-weight:400; color:#000000; flex-shrink:0;">메모</span><span style="flex:1; min-width:0; font-size:14px; font-weight:400; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all;">' + cfEsc(t.memo) + '</span></div>';
+              var memoCard = t.memo ? '<div class="stock-sub-card" style="background-color:#FFFFFF; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:12px;"><div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메모</div><div style="width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:20px; color:#000; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere;">' + cfEsc(t.memo) + '</div></div>' : '';
               return '<div class="summary-card" style="margin-top:20px !important; margin-bottom:0 !important;">' + '<div class="stock-trade-card" data-index="' + r.i + '" onclick="selectStockTrade(this)" style="cursor:pointer; background-color:' + (isSel ? '#FFF4E5' : '#F5F5F5') + '; border:' + (isSel ? '3px solid #FF8C00' : '1px solid #E0E0E0') + '; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' +
-                '<div style="display:flex; align-items:center; justify-content:space-between; padding-top:0; padding-bottom:9.6875px;"><span style="font-size:16px; font-weight:700; color:#FF0000;">체결 ' + (n + 1) + '</span>' + tradeTypeBadge(t.tradeType) + '</div>' + tradeBodyHTML(body, n) + '</div></div>';
+                '<div style="display:flex; align-items:center; justify-content:space-between; padding-top:0; padding-bottom:9.6875px;"><span style="font-size:16px; font-weight:700; color:#FF0000;">체결 ' + (n + 1) + '</span>' + tradeTypeBadge(t.tradeType) + '</div>' + '<div class="stock-sub-card" style="background-color:#FFFFFF; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:0;">' + tradeBodyHTML(body, n) + '</div>' + memoCard + '</div></div>';
             }).reverse().join('');
 
             // 주식 목록카드와 같은 4개 중첩카드 (목록카드 내용을 그대로 복사)
@@ -4605,7 +4617,7 @@ body.kkul-admin #card2Content { display: block; }
               row('평가손익', dValPL !== null ? pl(dValPL) : dNA, dValPL !== null ? plColor(dValPL) : undefined),
               row('평가수익률', dValPct !== null ? dPct(dValPct) : dNA, dValPct !== null ? plColor(dValPct) : undefined)];
             var detailCards = pos ? (
-              dSect([stQtyRow(fmt(dp.qty)), row('평균단가', dp.holding ? fmt(dp.avgPrice) : '-')].concat(dCurRows), 0) +
+              dSect([stQtyRow(fmt(dp.qty), '#FF0000'), row('평균단가', dp.holding ? fmt(dp.avgPrice) : '-')].concat(dCurRows), 0) +
               dSect([row('매수금액(보유분)', dp.holding ? fmt(dp.cost) : '-')].concat(dEvalArr), 20) +
               dSect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', dPct(dRate), plColor(dRate)),
@@ -4622,8 +4634,8 @@ body.kkul-admin #card2Content { display: block; }
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + key.group + '" style="flex-shrink:0;">' + key.group + '</span>' +
               '<div style="flex:1; min-width:0;"></div>' +
-              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
-              (pos ? window.stDivCycleBadge(pos.dividendCycle) : '') + (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 1.5px 4px rgba(0,0,0,0.175), 0px 2.5px 6px rgba(0,0,0,0.075), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
+              (pos && pos.market ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; border:1px solid ' + (pos.market === '외국' ? '#FF00FF' : '#007BFF') + '; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">' + pos.market + '</span>' : '') +
+              (pos ? window.stDivCycleBadge(pos.dividendCycle) : '') + (pos && pos.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>') + '</div>' +
               '<div style="margin-top:5px; font-size:14px; font-weight:700; color:#1A1A1A; text-align:left;"><span class="stNameRow" style="display:block; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.15;">' + name + '</span></div>' +
               '<div style="margin:2px 0 5px 0; font-size:13px; font-weight:500; line-height:normal; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:left;">' + cfEsc(key.code) + '</span><span class="stAliasCard" style="min-width:0; display:block; word-break:break-all; line-height:1.1; color:#FF0000; text-align:right;">' + cfEsc((pos && pos.alias) || '') + '</span></div>' +
               detailCards + '</div>' + tradeCards;              detailCards + '</div>' + tradeCards;
@@ -8632,10 +8644,11 @@ function stFitAliasCards() {
   });
 }
 // 주식 카드 보유수량 줄: 제목·숫자 청록 굵게, '주'는 12px 굵게, 숫자 바로 뒤 오른쪽 정렬 (목록·상세 공통)
-function stQtyRow(n) {
+function stQtyRow(n, color) {
+  var c = color || '#00A8A8';
   return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
-    '<span style="font-size:14px; font-weight:700; color:#00A8A8;">보유수량</span>' +
-    '<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#00A8A8;">' + n + '</span><span style="font-size:12px; font-weight:700; color:#00A8A8;">주</span></span></div>';
+    '<span style="font-size:14px; font-weight:700; color:' + c + ';">보유수량</span>' +
+    '<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:' + c + ';">' + n + '</span><span style="font-size:12px; font-weight:700; color:' + c + ';">주</span></span></div>';
 }
 // 주식 카드 종목명: 14px에서 넘치면 0.5px씩 줄여 12px까지, 그래도 넘치면 줄바꿈
 function stFitNameRows() {
@@ -9040,12 +9053,12 @@ function stCalDay(iso) {
   ov.id = 'stCalDayPop';
   ov.setAttribute('style', 'position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center;');
   ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
-  var rows = list.length ? list.map(function (r) {
-    return '<div onclick="stCalDayEdit(\'' + r.id + '\')" style="border-top:1px solid #8ED8D8; border-bottom:1px solid #8ED8D8; padding:8px 0; margin-bottom:12px; cursor:pointer;">'
+  var rows = list.length ? list.map(function (r, i) {
+    return '<div onclick="stCalDayEdit(\'' + r.id + '\')" style="border-top:' + (i === 0 ? '1px solid #8ED8D8' : 'none') + '; border-bottom:1px solid #8ED8D8; padding:8px 0; cursor:pointer;">'
       + '<div style="display:flex; align-items:baseline; gap:8px; line-height:1.1; min-width:0;">'
       + '<span style="font-size:14px; color:#FF00FF; min-width:0; word-break:break-all;">' + cfEsc(r.alias || r.stockName || '') + '</span>'
       + '<span style="font-size:14px; font-weight:700; color:#FF00FF; flex-shrink:0;">' + cfEsc(stItemLabel(r.itemId)) + '</span></div>'
-      + (r.content ? '<div style="font-size:14px; color:#FF00FF; line-height:1.1; word-break:break-all; margin-top:2px;">' + cfEsc(r.content) + '</div>' : '')
+      + (r.content ? '<div style="font-size:14px; color:#FF00FF; line-height:1.1; word-break:break-all; margin-top:5px;">' + cfEsc(r.content) + '</div>' : '')
       + '</div>';
   }).join('') : '<div style="font-size:14px; color:#888; padding:10px 0;">일정이 없습니다.</div>';
   ov.innerHTML = '<div style="background:#FFFFFF; border-radius:12px; width:calc(100% - 28px); max-width:424px; max-height:70vh; overflow-y:auto; padding:14px; box-sizing:border-box;">'
@@ -9338,7 +9351,7 @@ function cfRenderCalViewer() {
     #cfCalViewer .stc-item.stc-line .stc-txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     #cfCalViewer .stc-txt { display:block; word-break:break-all; }
     #cfCalViewer .stc-item .cfc-dot { display:inline-block; width:4px; height:4px; vertical-align:middle; margin-right:3px; }
-    #cfCalDay { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; }
+    #cfCalDay { position:fixed; inset:0; z-index:3100; background:#859796; display:flex; align-items:center; justify-content:center; }
     #cfCalDay .cfc-box { background:#FFFFFF; border-radius:12px; width:calc(100% - 28px); max-width:424px; max-height:70vh; overflow-y:auto; padding:14px; }
   </style>
   <div class="cfc-head">
@@ -9368,7 +9381,7 @@ function cfCalDay(iso) {
   document.body.appendChild(amtProbe);
   const amtW = Math.ceil(amtProbe.getBoundingClientRect().width) + 2;
   amtProbe.remove();
-  const rows = list.length ? list.map(r => {
+  const rows = list.length ? list.map((r, i) => {
     const c = r.dir === 'in' ? '#E60012' : '#007BFF';
     const grp = r.group ? (r.group === '본인' ? '● ' : '■ ') : '';
     // 항목명: 14px로 시작하고, 항목명 칸을 넘칠 때만 자동으로 줄임
@@ -9377,7 +9390,7 @@ function cfCalDay(iso) {
     const amt = cfMoney(r.amount);
     const aLen = Array.from(amt).length;
     const aSize = aLen > 0 ? 14 : 14; // 금액은 고정 칸 안에 들어갈 때만 14px, 넘칠 때만 자동으로 줄임
-    return '<div style="display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #8ED8D8;">'
+    return '<div style="display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px 0; border-top:' + (i === 0 ? '1px solid #8ED8D8' : 'none') + '; border-bottom:1px solid #8ED8D8;">'
       + '<span style="font-size:14px; font-weight:700; color:' + c + '; flex-shrink:0; margin-right:-4px;">' + (r.dir === 'in' ? '수입' : '지출') + '</span>'
       + '<span style="min-width:0; margin-right:-10px; display:flex; align-items:center; gap:0; overflow:hidden; color:' + c + ';">'
       + (grp ? '<span style="flex-shrink:0; font-size:14px;">' + grp + '</span>' : '')
@@ -19728,24 +19741,25 @@ function renderStockFieldsManager() {
     const btnDel = 'background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const btnItemMove = 'background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
     const btnItemDel = 'background: #FF4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
+    const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     html += `
       <div id="stock-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            ${idx > 0 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'up')" style="${btnMove}">↑</button>` : ''}
-            ${idx < order.length - 1 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'down')" style="${btnMove}">↓</button>` : ''}
+            ${idx > 0 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'up')" style="${btnMove}">↑</button>` : slotHtml}
+            ${idx < order.length - 1 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'down')" style="${btnMove}">↓</button>` : slotHtml}
             <input type="text" value="${f.label}" data-stock-field="${id}" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
-            ${id === 'tradeType' ? '' : `<button onclick="deleteStockField('${id}')" style="${btnDel}">삭제</button>`}
+            <button onclick="deleteStockField('${id}')" style="${btnDel}">삭제</button>
           </div>
         </div>
         ${hasItems ? `
         <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
           ${f.items.map((item, i) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-              ${i > 0 ? `<button onclick="moveStockOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : ''}
-              ${i < f.items.length - 1 ? `<button onclick="moveStockOption('${id}', ${i}, 'down')" style="${btnItemMove}">↓</button>` : ''}
+              ${i > 0 ? `<button onclick="moveStockOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : slotHtml}
+              ${i < f.items.length - 1 ? `<button onclick="moveStockOption('${id}', ${i}, 'down')" style="${btnItemMove}">↓</button>` : slotHtml}
               <input type="text" value="${item}" data-stock-item="${id}" data-index="${i}" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
-              ${id === 'tradeType' ? '' : `<button onclick="removeStockOption('${id}', ${i})" style="${btnItemDel}">삭제</button>`}
+              <button onclick="removeStockOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
         </div>
         <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
@@ -19804,7 +19818,7 @@ function moveStockField(id, dir) {
 function deleteStockField(id) {
   const f = stockFieldsConfig.fields[id];
   if (!f) return;
-  if (id === 'tradeType') { showNotification('체결구분은 필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
+  if (id === 'tradeType') { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
   showConfirmModal(`"${f.label}" 필드를 삭제하시겠습니까?`, () => {
     delete stockFieldsConfig.fields[id];
     stockFieldsConfig.order = stockFieldsConfig.order.filter(x => x !== id);
@@ -19829,6 +19843,7 @@ function addStockOption(id, btn) {
 }
 
 function removeStockOption(id, idx) {
+  if (id === 'tradeType') { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
   showConfirmModal('이 항목을 삭제하시겠습니까?', () => {
     stockFieldsConfig.fields[id].items.splice(idx, 1);
     saveStockFieldsConfig();
@@ -19994,22 +20009,23 @@ function renderCardFieldsManager() {
     const btnDel = 'background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const btnItemMove = 'background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
     const btnItemDel = 'background: #FF4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
+    const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     const required = CARD_FIELD_REQUIRED.includes(id) || id === 'cardSubAlias';
     html += `
       <div id="card-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            ${idx > 0 ? `<button onclick="moveCardField('${id}', 'up')" style="${btnMove}">↑</button>` : ''}
-            ${idx < order.length - 1 ? `<button onclick="moveCardField('${id}', 'down')" style="${btnMove}">↓</button>` : ''}
-            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">            ${required ? '' : `<button onclick="deleteCardField('${id}')" style="${btnDel}">삭제</button>`}
+            ${idx > 0 ? `<button onclick="moveCardField('${id}', 'up')" style="${btnMove}">↑</button>` : slotHtml}
+            ${idx < order.length - 1 ? `<button onclick="moveCardField('${id}', 'down')" style="${btnMove}">↓</button>` : slotHtml}
+            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">            <button onclick="deleteCardField('${id}')" style="${btnDel}">삭제</button>
           </div>
         </div>
         ${hasItems ? `
         <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
           ${f.items.map((item, i) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-              ${i > 0 ? `<button onclick="moveCardOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : ''}
-              ${i < f.items.length - 1 ? `<button onclick="moveCardOption('${id}', ${i}, 'down')" style="${btnItemMove}">↓</button>` : ''}
+              ${i > 0 ? `<button onclick="moveCardOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : slotHtml}
+              ${i < f.items.length - 1 ? `<button onclick="moveCardOption('${id}', ${i}, 'down')" style="${btnItemMove}">↓</button>` : slotHtml}
               <input type="text" value="${item}" data-card-item="${id}" data-index="${i}" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
               <button onclick="removeCardOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
@@ -20067,7 +20083,7 @@ function moveCardField(id, dir) {
 function deleteCardField(id) {
   const f = cardFieldsConfig.fields[id];
   if (!f) return;
-  if (CARD_FIELD_REQUIRED.includes(id)) { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
+  if (CARD_FIELD_REQUIRED.includes(id) || id === 'cardSubAlias') { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
   showConfirmModal(`"${f.label}" 필드를 삭제하시겠습니까?`, () => {
     delete cardFieldsConfig.fields[id];
     cardFieldsConfig.order = cardFieldsConfig.order.filter(x => x !== id);
@@ -28127,7 +28143,7 @@ function showDdayAlertModal(product, kind = 'payment') {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: #FF0000;">${monthDateStr}</strong>${kind === 'maturity' ? `/${bankLabel}/${productLabel}/ 만기일입니다` : `은<br>${bankLabel}<br>${productLabel}<br><strong style="color: #FF0000;">${amountStr}</strong> 납입일입니다`}</p>
+          "><strong style="color: #FF0000;">${monthDateStr}</strong>${kind === 'maturity' ? `/${bankLabel}/${productLabel}/ <span style="color: #FF0000;">만기일</span><span style="color: #000000;">입니다</span>` : `은<br>${bankLabel}<br>${productLabel}<br><strong style="color: #FF0000;">${amountStr}</strong> <span style="color: #FF0000;">납입일</span><span style="color: #000000;">입니다</span>`}</p>
         </div>
       </div>
     </div>
@@ -28328,7 +28344,7 @@ function showCfAlertModal(r, idx) {
   const amountStr = new Intl.NumberFormat('ko-KR').format(Number(r.amount) || 0) + '원';
   const isIn = r.dir === 'in';
   const title = isIn ? '수입일 알림' : '지출일 알림';
-  const suffix = isIn ? '수입일입니다' : '지출일입니다';
+  const suffixWord = isIn ? '수입일' : '지출일';
   const hl = isIn ? '#FF0000' : '#007BFF';
   const modalId = 'cfAlertModal_' + idx;
   const modalHTML = `
@@ -28384,7 +28400,7 @@ function showCfAlertModal(r, idx) {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: ${hl};">${dateStr}</strong>은<br>${cfEsc(String(r.name))}<br><strong style="color: ${hl};">${amountStr}</strong> ${suffix}</p>
+          "><strong style="color: ${hl};">${dateStr}</strong>은<br>${cfEsc(String(r.name))}<br><strong style="color: ${hl};">${amountStr}</strong> <span style="color: ${hl};">${suffixWord}</span><span style="color: #000000;">입니다</span></p>
         </div>
       </div>
     </div>
@@ -28408,7 +28424,8 @@ function showStAlertModal(r, idx) {
   const parts = String(r.date).split('-').map(Number);
   const dateStr = parts[1] + '월 ' + parts[2] + '일';
   const modalId = 'stAlertModal_' + idx;
-  const label = cfEsc(String(r.alias || r.stockName || '')) + ' ' + cfEsc(stItemLabel(r.itemId));
+  const aliasTxt = cfEsc(String(r.alias || r.stockName || ''));
+  const eventTxt = cfEsc(stItemLabel(r.itemId));
   const modalHTML = `
     <div id="${modalId}" style="
       position: fixed;
@@ -28462,7 +28479,7 @@ function showStAlertModal(r, idx) {
             color: #333333;
             text-align: center;
             font-family: 'Noto Sans CJK KR', 'Pretendard', sans-serif;
-          "><strong style="color: #00A8A8;">${dateStr}</strong>은<br>${label}<br>일정입니다</p>
+          "><strong style="color: #00A8A8;">${dateStr}</strong>은<br>${aliasTxt} <span style="color: #FF0000;">${eventTxt}</span><br><span style="color: #000000;">입니다</span></p>
         </div>
       </div>
     </div>
