@@ -6130,7 +6130,7 @@ body.kkul-admin #card2Content { display: block; }
           <button type="button" onclick="cfSearchGo(document.getElementById('cfSearch').value)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background-color: #FF8C00; color: white; border: none; border-radius: 3px; width: 52px; height: 28px; padding: 0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; z-index: 2;">확인</button>
         </div>
 
-        <div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: 5px 0 0 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
+        <div style="font-size: 12px; font-weight: 500; color: #FF0000; margin: -3.5px 0 -8.5px 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; vertical-align:-2px; margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>각 행을 누르면 일정을 수정할 수 있습니다.</div>
 
         <!-- 표 -->
         <div class="summary-card" style="padding: 10px 10px 20px 10px !important; margin: 5px 0 0 0 !important; overflow: hidden; background-color: #FFFFFF;">
@@ -9224,11 +9224,11 @@ function cfCalPaneHtml(y, m) {
     const dw = new Date(y, m - 1, d).getDay();
     const numColor = (cfIsHoliday(iso) || dw === 0) ? '#E60012' : (dw === 6 ? '#007BFF' : '#000000');
     const list = byDate[iso] || [];
-    // 일정 1개: 전체 이름을 줄 바꿔서 표시 / 2개 이상: 한 줄씩 표시하고 뒤는 잘림
-    const one = list.length === 1;
+    // 칸 규칙(주식 달력과 동일): 1건은 최대 5줄 / 2건은 각 2줄 / 3건 이상은 한 줄씩, 글자 11px, 넘치면 9px까지 줄이고 나머지는 …
+    const kind = list.length === 1 ? 'stc-clamp5' : (list.length === 2 ? 'stc-clamp2' : 'stc-line');
     let items = list.slice(0, 3).map(r => {
       const c = r.dir === 'in' ? '#E60012' : '#007BFF';
-      return '<div class="cfc-item' + (one ? ' cfc-one' : '') + '"><span class="cfc-dot" style="background:' + c + ';"></span><span class="cfc-name' + (one ? ' cfc-wrap' : '') + '" style="color:' + c + ';">' + cfEsc(String(r.name)) + '</span></div>';
+      return '<div class="stc-item ' + kind + '" style="color:' + c + ';"><span class="stc-txt"><span class="cfc-dot" style="background:' + c + ';"></span>' + cfEsc(String(r.name)) + '</span></div>';
     }).join('');
     if (list.length > 3) items += '<div class="cfc-more">+' + (list.length - 3) + '</div>';
     const cls = 'cfc-cell' + (iso === today ? ' cfc-today' : '');
@@ -9330,7 +9330,7 @@ function cfCalDay(iso) {
     const amt = cfMoney(r.amount);
     const aLen = Array.from(amt).length;
     const aSize = aLen > 0 ? 14 : 14; // 금액은 고정 칸 안에 들어갈 때만 14px, 넘칠 때만 자동으로 줄임
-    return '<div style="display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #EEEEEE;">'
+    return '<div style="display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #8ED8D8;">'
       + '<span style="font-size:14px; font-weight:700; color:' + c + '; flex-shrink:0; margin-right:-4px;">' + (r.dir === 'in' ? '수입' : '지출') + '</span>'
       + '<span style="min-width:0; margin-right:-10px; display:flex; align-items:center; gap:0; overflow:hidden; color:' + c + ';">'
       + (grp ? '<span style="flex-shrink:0; font-size:14px;">' + grp + '</span>' : '')
