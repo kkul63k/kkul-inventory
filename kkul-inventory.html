@@ -4137,7 +4137,7 @@ body.kkul-admin #card2Content { display: block; }
               if (fee === null && t.feeRate !== undefined && t.feeRate !== null && !isNaN(Number(t.feeRate))) fee = Number(t.feeRate);
               if (tax === null && t.tradeType === '매도' && t.sellTaxRate !== undefined && t.sellTaxRate !== null && !isNaN(Number(t.sellTaxRate))) tax = Number(t.sellTaxRate);
             });
-            return { fee: fee === null ? 0.15 : fee, tax: tax === null ? 0.20 : tax };
+            return { fee: fee === null ? (stIsForeign(p) ? 0.25 : 0.15) : fee, tax: tax === null ? (stIsForeign(p) ? 0 : 0.20) : tax };
           };
           // 배당주기 배지: 보유중 배지 바로 왼쪽에 표시 (주배당·월배당·분기배당·반기배당·년배당·배당없음)
           window.stDivCycleBadge = function (c) {
@@ -4636,7 +4636,7 @@ body.kkul-admin #card2Content { display: block; }
                 if (fee === null && t.feeRate !== undefined && t.feeRate !== null && !isNaN(Number(t.feeRate))) fee = Number(t.feeRate);
                 if (tax === null && t.tradeType === '매도' && t.sellTaxRate !== undefined && t.sellTaxRate !== null && !isNaN(Number(t.sellTaxRate))) tax = Number(t.sellTaxRate);
               });
-              return { fee: fee === null ? 0.15 : fee, tax: tax === null ? 0.20 : tax };
+              return { fee: fee === null ? (stIsForeign(p) ? 0.25 : 0.15) : fee, tax: tax === null ? (stIsForeign(p) ? 0 : 0.20) : tax };
             };
             var dp = pos || { qty: 0, holding: false, cost: 0, avgPrice: 0, divCount: 0, firstDate: '', lastDate: '' };
             var dpx = stockPriceMap ? stockPriceMap[stNormCode(key.code)] : null;
