@@ -20186,7 +20186,7 @@ function renderCardFieldsManager() {
       <div id="card-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">            <button onclick="deleteCardField('${id}')" style="${btnDel}">삭제</button>
+            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
           </div>
         </div>
         ${hasItems ? `
@@ -20294,6 +20294,8 @@ function applyCardField(id, btn) {
   showNotification('✓ 적용되었습니다', 2000, 'apply', btn || null);
 }
 
+// 적금 설정: 항목 추가가 필요 없는 직접 입력 필드 (새 항목 추가 영역을 표시하지 않음)
+const PRODUCT_FREE_INPUT_FIELDS = ['bankName', 'productName', 'paymentPeriod', 'subscriptionAmount', 'interestRate', 'subscriptionDate', 'maturityDate', 'extendedMaturityDate', 'earlyTerminationDate', 'earlyTerminationBeforeTaxInterest', 'earlyTerminationAfterTaxInterest', 'accountNumber', 'memo'];
 function renderSelectFieldsManager() {
   console.log('🔧 renderSelectFieldsManager() 호출됨');
   const manager = document.getElementById('selectFieldsManager');
@@ -20331,11 +20333,13 @@ function renderSelectFieldsManager() {
           `).join('')}
         </div>
 
+        ${PRODUCT_FREE_INPUT_FIELDS.includes(fieldId) ? '' : `
         <!-- 새 항목 추가 -->
         <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
           <input type="text" id="new-item-${fieldId}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
           <button onclick="addSelectFieldOption('${fieldId}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
         </div>
+        `}
 
         <!-- 적용 버튼과 안내 텍스트 -->
         <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
