@@ -19934,10 +19934,7 @@ function renderStockFieldsManager() {
       <div id="stock-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            ${idx > 0 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'up')" style="${btnMove}">↑</button>` : slotHtml}
-            ${idx < order.length - 1 && id !== 'memo' ? `<button onclick="moveStockField('${id}', 'down')" style="${btnMove}">↓</button>` : slotHtml}
             <input type="text" value="${f.label}" data-stock-field="${id}" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
-            <button onclick="deleteStockField('${id}')" style="${btnDel}">삭제</button>
           </div>
         </div>
         ${hasItems ? `
@@ -19960,19 +19957,6 @@ function renderStockFieldsManager() {
         </div>
       </div>`;
   });
-  // 필드 추가 영역 (맨 아래)
-  html += `
-      <div id="stock-field-add" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
-        <div style="margin-bottom: 0px; display: flex; flex-direction: column; align-items: flex-end;">
-          <div style="display: flex; gap: 9px; margin-bottom: 12px; align-items: center; justify-content: flex-end;">
-            <input type="text" id="stock-new-field-name" placeholder="새 필드명 입력" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
-            <button onclick="addStockField(this)" style="background: #00A8A8; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
-          </div>
-        </div>
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: flex-start; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">새 필드는 사용자 입력으로 주식등록필드 맨 아래에<br>추가됩니다</span>
-        </div>
-      </div>`;
   manager.innerHTML = html;
 }
 
@@ -20006,7 +19990,6 @@ function moveStockField(id, dir) {
 function deleteStockField(id) {
   const f = stockFieldsConfig.fields[id];
   if (!f) return;
-  if (id === 'tradeType') { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
   showConfirmModal(`"${f.label}" 필드를 삭제하시겠습니까?`, () => {
     delete stockFieldsConfig.fields[id];
     stockFieldsConfig.order = stockFieldsConfig.order.filter(x => x !== id);
@@ -20203,8 +20186,6 @@ function renderCardFieldsManager() {
       <div id="card-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
         <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            ${idx > 0 ? `<button onclick="moveCardField('${id}', 'up')" style="${btnMove}">↑</button>` : slotHtml}
-            ${idx < order.length - 1 ? `<button onclick="moveCardField('${id}', 'down')" style="${btnMove}">↓</button>` : slotHtml}
             <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">            <button onclick="deleteCardField('${id}')" style="${btnDel}">삭제</button>
           </div>
         </div>
@@ -20228,18 +20209,7 @@ function renderCardFieldsManager() {
         </div>
       </div>`;
   });
-  html += `
-      <div id="card-field-add" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
-        <div style="margin-bottom: 0px; display: flex; flex-direction: column; align-items: flex-end;">
-          <div style="display: flex; gap: 9px; margin-bottom: 12px; align-items: center; justify-content: flex-end;">
-            <input type="text" id="card-new-field-name" placeholder="새 필드명 입력" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
-            <button onclick="addCardField(this)" style="background: #00A8A8; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
-          </div>
-        </div>
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: flex-start; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">새 필드는 사용자 입력으로 카드등록필드 맨 아래에<br>추가됩니다</span>
-        </div>
-      </div>`;
+  
   manager.innerHTML = html;
 }
 
@@ -20271,7 +20241,6 @@ function moveCardField(id, dir) {
 function deleteCardField(id) {
   const f = cardFieldsConfig.fields[id];
   if (!f) return;
-  if (CARD_FIELD_REQUIRED.includes(id) || id === 'cardSubAlias') { showNotification('필수 항목이라 삭제할 수 없습니다', 2000, 'delete'); return; }
   showConfirmModal(`"${f.label}" 필드를 삭제하시겠습니까?`, () => {
     delete cardFieldsConfig.fields[id];
     cardFieldsConfig.order = cardFieldsConfig.order.filter(x => x !== id);
@@ -20346,10 +20315,7 @@ function renderSelectFieldsManager() {
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-${fieldIndex}" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            ${fieldIndex > 0 ? `<button onclick="moveSelectField('${fieldId}', 'up')" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
-            ${fieldIndex < selectFieldsConfigOrder.length - 1 ? `<button onclick="moveSelectField('${fieldId}', 'down')" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
             <input type="text" value="${config.label}" data-field-id="${fieldId}" onchange="autoSaveFieldLabel('${fieldId}')" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
-            <button onclick="removeSelectField('${fieldId}')" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
 
@@ -20438,7 +20404,7 @@ function removeSelectFieldOption(fieldId, index) {
       return;
     }
 
-    if (selectFieldsConfig[fieldId].items.length > 1) {
+    if (selectFieldsConfig[fieldId].items.length >= 1) {
       const itemValue = selectFieldsConfig[fieldId].items[index];
       showConfirmModal(
         `"${itemValue}"를 삭제하시겠습니까?`,
@@ -20552,10 +20518,6 @@ function applySelectFieldChanges(fieldId, buttonEl) {
       if (value) items.push(value);
     });
 
-    if (items.length === 0) {
-      showNotification('최소 1개 이상의 항목이 필요합니다');
-      return;
-    }
 
     selectFieldsConfig[fieldId].items = items;
     if (selectFieldsConfigBackup && selectFieldsConfigBackup[fieldId]) {
@@ -20619,10 +20581,6 @@ function applyFieldChange(fieldId) {
       if (value) items.push(value);
     });
 
-    if (items.length === 0) {
-      showNotification('최소 1개 이상의 항목이 필요합니다');
-      return;
-    }
 
     selectFieldsConfig[fieldId].items = items;
     if (selectFieldsConfigBackup && selectFieldsConfigBackup[fieldId]) {
