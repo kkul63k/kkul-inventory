@@ -4673,7 +4673,7 @@ body.kkul-admin #card2Content { display: block; }
                 row('누적 매도세', fmt(rs.tax)),
                 row('최초 체결일', dp.firstDate || '-'),
                 row('최근 체결일', dp.lastDate || '-')], 20) +
-              stMainMemoCard(pos.idKey, { click: 'selectStockMainMemo()', selected: !!window.stockMainMemoSelected })
+              stMainMemoCard(pos.idKey, { click: 'selectStockMainMemo(this)', selected: !!window.stockMainMemoSelected })
             ) : '';
 
             box.innerHTML = '<div class="summary-card" style="margin-top:0 !important; margin-bottom:0 !important;">' +
@@ -4726,9 +4726,10 @@ body.kkul-admin #card2Content { display: block; }
             });
           }
           // 상세 화면: 메인 메모 선택 (다시 누르면 해제), 체결 선택과 서로 배타
-          function selectStockMainMemo() {
+          function selectStockMainMemo(el) {
             window.stockMainMemoSelected = !window.stockMainMemoSelected;
             window.stockSelectedIndex = null;
+            if (window.stockMainMemoSelected && el) showNotification('선택되었습니다', 2500, 'apply', el);
             renderStockDetail();
           }
           // 메인 메모 수정 팝업: 입력 후 저장하면 메인 메모만 저장
@@ -9065,7 +9066,7 @@ function stOpenEntry(arg) {
   var field = function (label, html) { return '<div class="form-group"><label class="form-label">' + label + '</label>' + html + '</div>'; };
   var body = '<div style="margin: 0 -6px; padding: 7px 0 12px; box-sizing: border-box;">'
     + field('날짜', '<input type="date" class="form-input" id="stDate" value="' + (cur ? cur.date : presetDate) + '" onclick="try{this.showPicker()}catch(e){}" style="cursor:pointer;">')
-    + field('종목식별', '<select class="form-select" id="stStock">' + stockOpts + '</select>')
+    + field('종목식별', '<select class="form-select" id="stStock" style="font-size:15px; font-weight:500; line-height:20px;">' + stockOpts + '</select>')
     + field('항목', '<select class="form-select" id="stItem">' + itemOpts + '</select>')
     + field('내용', '<input type="text" class="form-input" id="stContent" value="' + cfEsc(cur ? (cur.content || '') : '') + '" placeholder="내용을 입력하세요">')
     + '</div>';
