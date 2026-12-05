@@ -9065,7 +9065,9 @@ function stStockPick(el) {
   document.querySelectorAll('#stStockList .stStockDot').forEach(function (d) {
     d.style.backgroundColor = '#FFFFFF';
     d.style.borderColor = '#9E9E9E';
+    d.parentElement.style.fontWeight = '500';
   });
+  el.style.fontWeight = '700';
   var dot = el.querySelector('.stStockDot');
   if (dot) { dot.style.backgroundColor = '#000000'; dot.style.borderColor = '#000000'; }
   var l = document.getElementById('stStockList');
@@ -9084,7 +9086,7 @@ function stOpenEntry(arg) {
   var field = function (label, html) { return '<div class="form-group"><label class="form-label">' + label + '</label>' + html + '</div>'; };
   var curAlias = '선택하세요';
   var pickRow = function (code, label, on) {
-    return '<div class="stStockItem" data-code="' + cfEsc(code) + '" onclick="stStockPick(this)" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4.5px 14px; font-size:15px; font-weight:500; line-height:20px; color:#000000; border-bottom:1px solid #E0E0E0; cursor:pointer;">'
+    return '<div class="stStockItem" data-code="' + cfEsc(code) + '" onclick="stStockPick(this)" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6.5px 14px; font-size:15px; font-weight:' + (on ? '700' : '500') + '; line-height:20px; color:#000000; border-bottom:1px solid #E0E0E0; cursor:pointer;">'
       + '<span style="min-width:0; overflow-wrap:anywhere;">' + cfEsc(label) + '</span>'
       + '<span class="stStockDot" style="flex-shrink:0; width:18px; height:18px; border-radius:50%; box-sizing:border-box; border:2px solid ' + (on ? '#000000' : '#9E9E9E') + '; background-color:' + (on ? '#000000' : '#FFFFFF') + ';"></span></div>';
   };
