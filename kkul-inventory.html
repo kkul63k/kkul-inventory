@@ -2875,7 +2875,7 @@ body.kkul-admin #card2Content { display: block; }
           return t.trim().toUpperCase();
         }
         // 주식 화면 퍼센트 기호: 11px
-        var STK_PCT = '<span style="font-size:11px;">%</span>';
+        var STK_PCT = '<span style="font-size:11px; font-weight:400;">%</span>';
         // 외국 주식: 시세(달러) × 보유수량 × 실시간 환율(시트 kkul_price의 USDKRW 행) = 원화 평가금액
         function stIsForeign(p) { return !!(p && p.market === '외국'); }
         function stValueKRW(p, px) {
@@ -2884,7 +2884,7 @@ body.kkul-admin #card2Content { display: block; }
           var fx = (stockPriceMap && stockPriceMap['USDKRW']) ? stockPriceMap['USDKRW'].price : null;
           return fx === null ? null : px.price * p.qty * fx;
         }
-        function stPriceUSD(v) { return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '<span style="font-size:11px;">$</span>'; }
+        function stPriceUSD(v) { return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '<span style="font-size:11px; font-weight:400;">$</span>'; }
         // 현재가 표시: 외국 주식은 「달러 / 원화환산」, 국내 주식은 원화만
         function stPriceDual(p, px, krwFmt) {
           if (!stIsForeign(p)) return krwFmt(px.price);
@@ -4050,9 +4050,10 @@ body.kkul-admin #card2Content { display: block; }
           var pct = function (n) { n = n || 0; return (n > 0 ? '+' : '') + n.toFixed(2) + STK_PCT; };  // 이익 +, 손실 - (기호 자동)
           var pl = function (n) { n = Math.round(n || 0); return (n > 0 ? '+' : '') + fmt(n); };  // 이익 +, 손실 - (기호 자동), '원' 생략
           var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#0000FF' : '#000000'); };
+          var curPriceColor = function (p, px) { if (!px || !p.holding || !(p.qty > 0)) return undefined; var kv = stValueKRW(p, px); if (kv === null) return undefined; var now = Math.round(kv / p.qty); var avg = Math.round(p.avgPrice || 0); return now > avg ? '#E60012' : (now < avg ? '#0000FF' : '#000000'); };
           var row = function (label, value, color) {
             return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
-              '<span style="font-size:14px; font-weight:400; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : '#000000') + ';">' + label + '</span>' +
+              '<span style="font-size:14px; font-weight:400; color:#000000;">' + label + '</span>' +
               '<span style="font-size:14px; font-weight:700; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : (color || '#000000')) + ';">' + value + '</span></div>';
           };
           var subCard = function (title, body) {
@@ -4111,18 +4112,18 @@ body.kkul-admin #card2Content { display: block; }
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             return '<div class="stock-summary-body">' +
-              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#FF0000;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#FF0000;">' + t.holdCount + '</span><span style="font-size:12px; font-weight:700; color:#FF0000;">종목</span></span></div>',
+              sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#FF0000;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#FF0000;">' + t.holdCount + '</span><span style="font-size:11px; font-weight:400; color:#FF0000;">종목</span></span></div>',
                 row('매수금액(보유분)', won(t.holdCost)),
-                row('평가금액', sAmt),
+                row('평가금액', sAmt, allPriced && t.holdCount > 0 ? (t.valAmt > t.holdCost ? '#E60012' : (t.valAmt < t.holdCost ? '#0000FF' : '#000000')) : undefined),
                 row('예상매도비용', sCost, allPriced && t.holdCount > 0 ? '#0000FF' : undefined),
                 row('평가손익', sPL, allPriced && t.holdCount > 0 ? plColor(t.valPL) : undefined),
                 row('평가수익률', sPct, allPriced && t.holdCount > 0 && t.valCost > 0 ? plColor(t.valPL) : undefined)], 12) +
               sect([row('실현손익', pl(t.realized), plColor(t.realized)),
                 row('실현수익률', rPct, plColor(t.realized)),
-                row('세후배당수익', won(t.dividend)),
+                row('세후배당수익', won(t.dividend), '#E60012'),
                 row('총수익(실현+배당)', pl(t.totalProfit), plColor(t.totalProfit))], 20) +
-              sect([row('누적 수수료', won(t.fee)),
-                row('누적 매도세', won(t.tax))], 20) +
+              sect([row('누적수수료', won(t.fee)),
+                row('누적매도세', won(t.tax))], 20) +
               '</div>';
           };
 
@@ -4152,12 +4153,12 @@ body.kkul-admin #card2Content { display: block; }
             var rate = rs.basis > 0 ? (rs.realized / rs.basis) * 100 : 0;
             var total = rs.realized + rs.dividend;
             var status = p.holding ? '<span class="badge" style="flex-shrink:0; width:38px; height:20px; min-width:38px; max-width:38px; padding:1px 0 0; font-size:11px; font-weight:700; background-color:#FFFFFF; color:#00A8A8; border:1px solid #00A8A8; box-shadow:0px 0.75px 2px rgba(0,0,0,0.0875), 0px 1.25px 3px rgba(0,0,0,0.0375), inset 0px 0.5px 1.5px rgba(255,255,255,0.225);">보유중</span>' : '<span class="badge" style="flex-shrink:0; width:42px; min-width:42px; max-width:42px; background-color:#888888; color:#FFFFFF;">정리완료</span>';
-            var holdBody = row('보유수량', fmt(p.qty) + '주') +
+            var holdBody = row('보유수량', fmt(p.qty) + '<span style="font-size:11px; font-weight:400;">주</span>') +
               row('평균단가', p.holding ? won(p.avgPrice) : '-') +
               row('매수금액(보유분)', p.holding ? won(p.cost) : '-') +
-              row('배당받은 횟수', p.divCount + '회') +
-              row('최초 체결일', p.firstDate || '-') +
-              row('최근 체결일', p.lastDate || '-');
+              row('배당받은 횟수', p.divCount + '<span style="font-size:11px; font-weight:400;">회</span>') +
+              row('최초체결일', p.firstDate || '-') +
+              row('최근체결일', p.lastDate || '-');
             var px = stockPriceMap ? stockPriceMap[stNormCode(p.stockCode)] : null;
             var valAmt = (px && p.holding) ? stValueKRW(p, px) : null;
             var valPL = null;
@@ -4170,7 +4171,7 @@ body.kkul-admin #card2Content { display: block; }
             var priceBody = (px
                 ? row('현재가', stPriceDual(p, px, won)) + row('당일 등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + STK_PCT), px.rate === null ? '#000000' : plColor(px.rate))
                 : row('현재가', PENDING) + row('당일 등락률', PENDING)) +
-              row('평가금액', valAmt !== null ? won(valAmt) : NA) +
+              row('평가금액', valAmt !== null ? won(valAmt) : NA, valAmt !== null && p.holding ? (valAmt > p.cost ? '#E60012' : (valAmt < p.cost ? '#0000FF' : '#000000')) : undefined) +
               row('예상매도비용', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined) +
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined) +
               row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined);
@@ -4178,17 +4179,17 @@ body.kkul-admin #card2Content { display: block; }
               row('실현수익률', pct(rate), plColor(rate)) +
               row('세후배당금', won(rs.dividend)) +
               row('총수익(실현+배당)', pl(total), plColor(total)) +
-              row('누적 수수료', won(rs.fee)) +
-              row('누적 매도세', won(rs.tax));
+              row('누적수수료', won(rs.fee)) +
+              row('누적매도세', won(rs.tax));
             var curRows = px
-              ? [row('현재가격', stPriceDual(p, px, won)), row('당일등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + STK_PCT), px.rate === null ? '#000000' : plColor(px.rate))]
+              ? [row('현재가격', stPriceDual(p, px, won), curPriceColor(p, px)), row('당일등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + STK_PCT), px.rate === null ? '#000000' : plColor(px.rate))]
               : [row('현재가격', PENDING), row('당일등락률', PENDING)];
             var sect = function (arr, mt) {
               var h = arr.map(function (x, i) { return i === arr.length - 1 ? x.replace('border-bottom:1px solid #E0E0E0;', '') : x; }).join('');
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             var evalRowsArr = [
-              row('평가금액', valAmt !== null ? won(valAmt) : NA),
+              row('평가금액', valAmt !== null ? won(valAmt) : NA, valAmt !== null && p.holding ? (valAmt > p.cost ? '#E60012' : (valAmt < p.cost ? '#0000FF' : '#000000')) : undefined),
               row('예상매도비용', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined),
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined),
               row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined)];
@@ -4196,13 +4197,13 @@ body.kkul-admin #card2Content { display: block; }
               sect([row('매수금액(보유분)', p.holding ? won(p.cost) : '-')].concat(evalRowsArr), 20) +
               sect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', pct(rate), plColor(rate)),
-                row('배당받은횟수', p.divCount + '회'),
-                row('세후배당수익', won(rs.dividend)),
+                row('배당받은횟수', p.divCount + '<span style="font-size:11px; font-weight:400;">회</span>'),
+                row('세후배당수익', won(rs.dividend), '#E60012'),
                 row('총수익(실현+배당)', pl(total), plColor(total))], 20) +
-              sect([row('누적 수수료', won(rs.fee)),
-                row('누적 매도세', won(rs.tax)),
-                row('최초 체결일', p.firstDate || '-'),
-                row('최근 체결일', p.lastDate || '-')], 20);
+              sect([row('누적수수료', won(rs.fee)),
+                row('누적매도세', won(rs.tax)),
+                row('최초체결일', p.firstDate || '-'),
+                row('최근체결일', p.lastDate || '-')], 20);
             return '<div class="stock-sub-card" data-group="' + p.group + '" data-code="' + p.stockCode + '" data-key="' + cfEsc(p.idKey) + '" onclick="openStockDetailFromCard(this)" style="background-color:' + (p.holding ? '#FFFFFF' : '#E8E8E8') + '; border:1px solid #C5E5EB; border-radius:12px; box-shadow:none; padding:12px 14px; margin-top:20px; cursor:pointer;">' +
               '<div style="display:flex; align-items:center; gap:5px;">' +
               '<span class="badge group-badge" data-group="' + p.group + '" style="flex-shrink:0;">' + p.group + '</span>' +
@@ -4556,9 +4557,10 @@ body.kkul-admin #card2Content { display: block; }
             var fmt = function (n) { return Math.round(n || 0).toLocaleString('ko-KR'); };
             var pl = function (n) { return (n > 0 ? '+' : '') + fmt(n); };
             var plColor = function (n) { return n > 0 ? '#E60012' : (n < 0 ? '#0000FF' : '#000000'); };
+            var curPriceColor = function (p, px) { if (!px || !p.holding || !(p.qty > 0)) return undefined; var kv = stValueKRW(p, px); if (kv === null) return undefined; var now = Math.round(kv / p.qty); var avg = Math.round(p.avgPrice || 0); return now > avg ? '#E60012' : (now < avg ? '#0000FF' : '#000000'); };
             var row = function (label, value, color) {
               return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
-                '<span style="font-size:14px; font-weight:400; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : '#000000') + ';">' + label + '</span>' +
+                '<span style="font-size:14px; font-weight:400; color:#000000;">' + label + '</span>' +
                 '<span style="font-size:14px; font-weight:700; color:' + (/수수료|매도세/.test(label) ? '#0000FF' : (color || '#000000')) + ';">' + value + '</span></div>';
             };
             var tightRows = function (html) { return html.replace(/padding:6\.75px 0;/g, 'padding:1px 0;'); };
@@ -4572,7 +4574,7 @@ body.kkul-admin #card2Content { display: block; }
             var rs = { realized: 0, dividend: 0, basis: 0, fee: 0, tax: 0 };
             if (pos) pos.events.forEach(function (e) { rs.realized += e.realized; rs.dividend += e.dividend; rs.basis += e.basis; rs.fee += e.fee; rs.tax += e.tax; });
             var name = (pos && pos.stockName) || rows[0].t.stockName || '';
-            var holdBody = pos ? tightRows(row('보유수량', fmt(pos.qty) + '주') + row('평균단가', pos.holding ? fmt(pos.avgPrice) : '-') + row('매수금액(보유분)', pos.holding ? fmt(pos.cost) : '-') + row('배당받은 횟수', pos.divCount + '회') + row('최초 체결일', pos.firstDate || '-') + row('최근 체결일', pos.lastDate || '-')) : '';
+            var holdBody = pos ? tightRows(row('보유수량', fmt(pos.qty) + '<span style="font-size:11px; font-weight:400;">주</span>') + row('평균단가', pos.holding ? fmt(pos.avgPrice) : '-') + row('매수금액(보유분)', pos.holding ? fmt(pos.cost) : '-') + row('배당받은 횟수', pos.divCount + '<span style="font-size:11px; font-weight:400;">회</span>') + row('최초체결일', pos.firstDate || '-') + row('최근체결일', pos.lastDate || '-')) : '';
 
 
             var detRate = rs.basis > 0 ? (rs.realized / rs.basis) * 100 : 0;
@@ -4581,8 +4583,8 @@ body.kkul-admin #card2Content { display: block; }
               row('실현수익률', detPct(detRate), plColor(detRate)) +
               row('세후배당금', fmt(rs.dividend)) +
               row('총수익(실현+배당)', pl(rs.realized + rs.dividend), plColor(rs.realized + rs.dividend)) +
-              row('누적 수수료', fmt(rs.fee)) +
-              row('누적 매도세', fmt(rs.tax)));
+              row('누적수수료', fmt(rs.fee)) +
+              row('누적매도세', fmt(rs.tax)));
 
 
 
@@ -4612,7 +4614,7 @@ body.kkul-admin #card2Content { display: block; }
               if (t.tradeType === '배당') {
                 body += row('세후배당금', fmt(t.dividendAmount));
               } else {
-                body += row('체결가격', fmt(t.price)) + row('체결수량', fmt(t.qty) + '주') +
+                body += row('체결가격', fmt(t.price)) + row('체결수량', fmt(t.qty) + '<span style="font-size:11px; font-weight:400;">주</span>') +
                   row('체결금액', fmt(t.amount)) + row('수수료', fmt(t.fee));
                 if (t.tradeType === '매도') body += row('매도세', fmt(t.tax));
                 body += row('정산금액', fmt(t.settlement));
@@ -4650,14 +4652,14 @@ body.kkul-admin #card2Content { display: block; }
             var dRate = rs.basis > 0 ? (rs.realized / rs.basis) * 100 : 0;
             var dTotal = rs.realized + rs.dividend;
             var dCurRows = dpx
-              ? [row('현재가격', stPriceDual(dp, dpx, fmt)), row('당일등락률', dpx.rate === null ? '-' : ((dpx.rate > 0 ? '+' : '') + dpx.rate.toFixed(2) + STK_PCT), dpx.rate === null ? '#000000' : plColor(dpx.rate))]
+              ? [row('현재가격', stPriceDual(dp, dpx, fmt), curPriceColor(dp, dpx)), row('당일등락률', dpx.rate === null ? '-' : ((dpx.rate > 0 ? '+' : '') + dpx.rate.toFixed(2) + STK_PCT), dpx.rate === null ? '#000000' : plColor(dpx.rate))]
               : [row('현재가격', dPENDING), row('당일등락률', dPENDING)];
             var dSect = function (arr, mt) {
               var h = arr.map(function (x, i) { return i === arr.length - 1 ? x.replace('border-bottom:1px solid #E0E0E0;', '') : x; }).join('');
               return '<div class="stock-sub-card" style="background-color:#F5F5F5; border:1px solid #E0E0E0; border-radius:12px; box-shadow:none; padding:4px 12px 8px; margin-top:' + mt + 'px;">' + tightRows(h) + '</div>';
             };
             var dEvalArr = [
-              row('평가금액', dValAmt !== null ? fmt(dValAmt) : dNA),
+              row('평가금액', dValAmt !== null ? fmt(dValAmt) : dNA, dValAmt !== null && dp.holding ? (dValAmt > dp.cost ? '#E60012' : (dValAmt < dp.cost ? '#0000FF' : '#000000')) : undefined),
               row('예상매도비용', dSellCost !== null ? fmt(dSellCost) : dNA, dSellCost !== null ? '#0000FF' : undefined),
               row('평가손익', dValPL !== null ? pl(dValPL) : dNA, dValPL !== null ? plColor(dValPL) : undefined),
               row('평가수익률', dValPct !== null ? dPct(dValPct) : dNA, dValPct !== null ? plColor(dValPct) : undefined)];
@@ -4666,13 +4668,13 @@ body.kkul-admin #card2Content { display: block; }
               dSect([row('매수금액(보유분)', dp.holding ? fmt(dp.cost) : '-')].concat(dEvalArr), 20) +
               dSect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
                 row('실현수익률', dPct(dRate), plColor(dRate)),
-                row('배당받은횟수', dp.divCount + '회'),
-                row('세후배당수익', fmt(rs.dividend)),
+                row('배당받은횟수', dp.divCount + '<span style="font-size:11px; font-weight:400;">회</span>'),
+                row('세후배당수익', fmt(rs.dividend), '#E60012'),
                 row('총수익(실현+배당)', pl(dTotal), plColor(dTotal))], 20) +
-              dSect([row('누적 수수료', fmt(rs.fee)),
-                row('누적 매도세', fmt(rs.tax)),
-                row('최초 체결일', dp.firstDate || '-'),
-                row('최근 체결일', dp.lastDate || '-')], 20) +
+              dSect([row('누적수수료', fmt(rs.fee)),
+                row('누적매도세', fmt(rs.tax)),
+                row('최초체결일', dp.firstDate || '-'),
+                row('최근체결일', dp.lastDate || '-')], 20) +
               stMainMemoCard(pos.idKey, { click: 'selectStockMainMemo(this)', selected: !!window.stockMainMemoSelected })
             ) : '';
 
@@ -8712,7 +8714,7 @@ function stQtyRow(n, color) {
   var c = color || '#00A8A8';
   return '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +
     '<span style="font-size:14px; font-weight:700; color:' + c + ';">보유수량</span>' +
-    '<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:' + c + ';">' + n + '</span><span style="font-size:12px; font-weight:700; color:' + c + ';">주</span></span></div>';
+    '<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:' + c + ';">' + n + '</span><span style="font-size:11px; font-weight:400; color:' + c + ';">주</span></span></div>';
 }
 // 주식 카드 종목명: 14px에서 넘치면 0.5px씩 줄여 12px까지, 그래도 넘치면 줄바꿈
 function stFitNameRows() {
