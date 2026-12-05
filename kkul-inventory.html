@@ -7249,13 +7249,13 @@ body.kkul-admin #card2Content { display: block; }
         <div class="summary-card">
           <!-- 상품 필드 관리 -->
           <div id="selectFieldsManager">
-      <div id="field-section-groupName" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-groupName" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-0" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <div style="min-width: 26px; flex-shrink: 0;"></div>
             <button onclick="moveSelectField(&#39;groupName&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="그룹명" data-field-id="groupName" onchange="autoSaveFieldLabel(&#39;groupName&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="그룹명" data-field-id="groupName" onchange="autoSaveFieldLabel(&#39;groupName&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;groupName&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7286,20 +7286,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;groupName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;groupName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-bankName" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-bankName" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-1" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;bankName&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;bankName&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="은행명" data-field-id="bankName" onchange="autoSaveFieldLabel(&#39;bankName&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="은행명" data-field-id="bankName" onchange="autoSaveFieldLabel(&#39;bankName&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;bankName&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7316,20 +7313,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;bankName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;bankName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-productName" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-productName" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-2" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;productName&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;productName&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="상품명" data-field-id="productName" onchange="autoSaveFieldLabel(&#39;productName&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="상품명" data-field-id="productName" onchange="autoSaveFieldLabel(&#39;productName&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;productName&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7346,20 +7340,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;productName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;productName&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-productType" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-productType" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-3" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;productType&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;productType&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="상품유형" data-field-id="productType" onchange="autoSaveFieldLabel(&#39;productType&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="상품유형" data-field-id="productType" onchange="autoSaveFieldLabel(&#39;productType&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;productType&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7390,20 +7381,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;productType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;productType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-paymentCycle" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-paymentCycle" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-4" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;paymentCycle&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;paymentCycle&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="납입주기" data-field-id="paymentCycle" onchange="autoSaveFieldLabel(&#39;paymentCycle&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="납입주기" data-field-id="paymentCycle" onchange="autoSaveFieldLabel(&#39;paymentCycle&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;paymentCycle&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7441,20 +7429,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;paymentCycle&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;paymentCycle&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-paymentPeriod" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-paymentPeriod" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-5" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;paymentPeriod&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;paymentPeriod&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="납입기간" data-field-id="paymentPeriod" onchange="autoSaveFieldLabel(&#39;paymentPeriod&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="납입기간" data-field-id="paymentPeriod" onchange="autoSaveFieldLabel(&#39;paymentPeriod&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;paymentPeriod&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7471,20 +7456,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;paymentPeriod&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;paymentPeriod&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-subscriptionAmount" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-subscriptionAmount" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-6" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;subscriptionAmount&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;subscriptionAmount&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="가입금액" data-field-id="subscriptionAmount" onchange="autoSaveFieldLabel(&#39;subscriptionAmount&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="가입금액" data-field-id="subscriptionAmount" onchange="autoSaveFieldLabel(&#39;subscriptionAmount&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;subscriptionAmount&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7501,20 +7483,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;subscriptionAmount&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;subscriptionAmount&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-interestRate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-interestRate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-7" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;interestRate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;interestRate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="금리" data-field-id="interestRate" onchange="autoSaveFieldLabel(&#39;interestRate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="금리" data-field-id="interestRate" onchange="autoSaveFieldLabel(&#39;interestRate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;interestRate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7531,20 +7510,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;interestRate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;interestRate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-interestType" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-interestType" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-8" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;interestType&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;interestType&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="이자방식" data-field-id="interestType" onchange="autoSaveFieldLabel(&#39;interestType&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="이자방식" data-field-id="interestType" onchange="autoSaveFieldLabel(&#39;interestType&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;interestType&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7589,20 +7565,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;interestType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;interestType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-taxRate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-taxRate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-9" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;taxRate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;taxRate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="세율방식(%)" data-field-id="taxRate" onchange="autoSaveFieldLabel(&#39;taxRate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="세율방식(%)" data-field-id="taxRate" onchange="autoSaveFieldLabel(&#39;taxRate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;taxRate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7633,20 +7606,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;taxRate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;taxRate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-lowTaxRateValue" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-lowTaxRateValue" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-10" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;lowTaxRateValue&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;lowTaxRateValue&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="저율" data-field-id="lowTaxRateValue" onchange="autoSaveFieldLabel(&#39;lowTaxRateValue&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="저율" data-field-id="lowTaxRateValue" onchange="autoSaveFieldLabel(&#39;lowTaxRateValue&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;lowTaxRateValue&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7691,20 +7661,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;lowTaxRateValue&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;lowTaxRateValue&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-interestPayment" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-interestPayment" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-11" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;interestPayment&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;interestPayment&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="이자지급" data-field-id="interestPayment" onchange="autoSaveFieldLabel(&#39;interestPayment&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="이자지급" data-field-id="interestPayment" onchange="autoSaveFieldLabel(&#39;interestPayment&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;interestPayment&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7735,20 +7702,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;interestPayment&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;interestPayment&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-paymentMethod" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-paymentMethod" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-12" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;paymentMethod&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;paymentMethod&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="납입방식" data-field-id="paymentMethod" onchange="autoSaveFieldLabel(&#39;paymentMethod&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="납입방식" data-field-id="paymentMethod" onchange="autoSaveFieldLabel(&#39;paymentMethod&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;paymentMethod&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7779,20 +7743,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;paymentMethod&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;paymentMethod&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-prepaymentType" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-prepaymentType" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-13" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;prepaymentType&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;prepaymentType&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="선납방식" data-field-id="prepaymentType" onchange="autoSaveFieldLabel(&#39;prepaymentType&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="선납방식" data-field-id="prepaymentType" onchange="autoSaveFieldLabel(&#39;prepaymentType&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;prepaymentType&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7830,20 +7791,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;prepaymentType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;prepaymentType&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-subscriptionDate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-subscriptionDate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-14" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;subscriptionDate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;subscriptionDate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="가입일자" data-field-id="subscriptionDate" onchange="autoSaveFieldLabel(&#39;subscriptionDate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="가입일자" data-field-id="subscriptionDate" onchange="autoSaveFieldLabel(&#39;subscriptionDate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;subscriptionDate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7860,20 +7818,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;subscriptionDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;subscriptionDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-maturityDate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-maturityDate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-15" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;maturityDate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;maturityDate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="원만기일" data-field-id="maturityDate" onchange="autoSaveFieldLabel(&#39;maturityDate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="원만기일" data-field-id="maturityDate" onchange="autoSaveFieldLabel(&#39;maturityDate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;maturityDate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7890,20 +7845,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;maturityDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;maturityDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-extendedMaturityDate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-extendedMaturityDate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-16" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;extendedMaturityDate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;extendedMaturityDate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="이연만기일" data-field-id="extendedMaturityDate" onchange="autoSaveFieldLabel(&#39;extendedMaturityDate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="이연만기일" data-field-id="extendedMaturityDate" onchange="autoSaveFieldLabel(&#39;extendedMaturityDate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;extendedMaturityDate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7920,20 +7872,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;extendedMaturityDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;extendedMaturityDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-status" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-status" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-17" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;status&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;status&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="상태" data-field-id="status" onchange="autoSaveFieldLabel(&#39;status&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="상태" data-field-id="status" onchange="autoSaveFieldLabel(&#39;status&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;status&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7964,20 +7913,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;status&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;status&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-earlyTerminationDate" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-earlyTerminationDate" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-18" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;earlyTerminationDate&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;earlyTerminationDate&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="중도해지일" data-field-id="earlyTerminationDate" onchange="autoSaveFieldLabel(&#39;earlyTerminationDate&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="중도해지일" data-field-id="earlyTerminationDate" onchange="autoSaveFieldLabel(&#39;earlyTerminationDate&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;earlyTerminationDate&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -7994,20 +7940,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;earlyTerminationDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;earlyTerminationDate&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-earlyTerminationBeforeTaxInterest" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-earlyTerminationBeforeTaxInterest" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-19" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;earlyTerminationBeforeTaxInterest&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;earlyTerminationBeforeTaxInterest&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="중도해지 세전이자" data-field-id="earlyTerminationBeforeTaxInterest" onchange="autoSaveFieldLabel(&#39;earlyTerminationBeforeTaxInterest&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="중도해지 세전이자" data-field-id="earlyTerminationBeforeTaxInterest" onchange="autoSaveFieldLabel(&#39;earlyTerminationBeforeTaxInterest&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;earlyTerminationBeforeTaxInterest&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -8024,20 +7967,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;earlyTerminationBeforeTaxInterest&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;earlyTerminationBeforeTaxInterest&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-earlyTerminationAfterTaxInterest" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-earlyTerminationAfterTaxInterest" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-20" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;earlyTerminationAfterTaxInterest&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;earlyTerminationAfterTaxInterest&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="중도해지 세후이자" data-field-id="earlyTerminationAfterTaxInterest" onchange="autoSaveFieldLabel(&#39;earlyTerminationAfterTaxInterest&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="중도해지 세후이자" data-field-id="earlyTerminationAfterTaxInterest" onchange="autoSaveFieldLabel(&#39;earlyTerminationAfterTaxInterest&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;earlyTerminationAfterTaxInterest&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -8054,20 +7994,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;earlyTerminationAfterTaxInterest&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;earlyTerminationAfterTaxInterest&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-accountNumber" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-accountNumber" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-21" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;accountNumber&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <button onclick="moveSelectField(&#39;accountNumber&#39;, &#39;down&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>
-            <input type="text" value="계좌번호" data-field-id="accountNumber" onchange="autoSaveFieldLabel(&#39;accountNumber&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="계좌번호" data-field-id="accountNumber" onchange="autoSaveFieldLabel(&#39;accountNumber&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;accountNumber&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -8084,20 +8021,17 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;accountNumber&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;accountNumber&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     
-      <div id="field-section-memo" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-memo" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
         <div id="fields-22" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <button onclick="moveSelectField(&#39;memo&#39;, &#39;up&#39;)" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>
             <div style="min-width: 26px; flex-shrink: 0;"></div>
-            <input type="text" value="메모" data-field-id="memo" onchange="autoSaveFieldLabel(&#39;memo&#39;)" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="메모" data-field-id="memo" onchange="autoSaveFieldLabel(&#39;memo&#39;)" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
             <button onclick="removeSelectField(&#39;memo&#39;)" style="background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">삭제</button>
           </div>
         </div>
@@ -8114,10 +8048,7 @@ body.kkul-admin #card2Content { display: block; }
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges(&#39;memo&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span></div><button onclick="applySelectFieldChanges(&#39;memo&#39;, this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     </div>
@@ -19925,16 +19856,17 @@ function renderStockFieldsManager() {
     const f = stockFieldsConfig.fields[id];
     if (!f) return;
     const hasItems = Array.isArray(f.items);
+    const guideTxt = '수정' + (hasItems ? ', 추가' : '') + (hasItems && f.items.length ? ', 삭제' : '') + ' 후 적용 버튼을 누르세요';
     const btnMove = 'background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
     const btnDel = 'background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const btnItemMove = 'background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
     const btnItemDel = 'background: #FF4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     html += `
-      <div id="stock-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
-        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
+      <div id="stock-field-section-${id}" style="padding-bottom: 0; margin-bottom: 64px;">
+        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            <input type="text" value="${f.label}" data-stock-field="${id}" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
+            <input type="text" value="${f.label}" data-stock-field="${id}" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
           </div>
         </div>
         ${hasItems ? `
@@ -19947,14 +19879,14 @@ function renderStockFieldsManager() {
               <button onclick="removeStockOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
         </div>
-        <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
-          <input type="text" id="stock-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
-          <button onclick="addStockOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
+        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+          <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
+            <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
+            <input type="text" id="stock-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
+            <button onclick="addStockOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
+          </div>
         </div>` : ''}
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applyStockField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyStockField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
       </div>`;
   });
   manager.innerHTML = html;
@@ -20176,6 +20108,7 @@ function renderCardFieldsManager() {
     const f = cardFieldsConfig.fields[id];
     if (!f) return;
     const hasItems = Array.isArray(f.items);
+    const guideTxt = '수정' + (hasItems ? ', 추가' : '') + (hasItems && f.items.length ? ', 삭제' : '') + ' 후 적용 버튼을 누르세요';
     const btnMove = 'background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
     const btnDel = 'background: #E60012; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const btnItemMove = 'background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;';
@@ -20183,10 +20116,10 @@ function renderCardFieldsManager() {
     const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     const required = CARD_FIELD_REQUIRED.includes(id) || id === 'cardSubAlias';
     html += `
-      <div id="card-field-section-${id}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
-        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
+      <div id="card-field-section-${id}" style="padding-bottom: 0; margin-bottom: 64px;">
+        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
+            <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
           </div>
         </div>
         ${hasItems ? `
@@ -20199,14 +20132,14 @@ function renderCardFieldsManager() {
               <button onclick="removeCardOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
         </div>
-        <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
-          <input type="text" id="card-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
-          <button onclick="addCardOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
+        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+          <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
+            <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
+            <input type="text" id="card-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
+            <button onclick="addCardOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
+          </div>
         </div>` : ''}
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applyCardField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyCardField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
       </div>`;
   });
   
@@ -20311,13 +20244,14 @@ function renderSelectFieldsManager() {
   selectFieldsConfigOrder.forEach((fieldId, fieldIndex) => {
     const config = selectFieldsConfig[fieldId];
     if (!config) return;
+    const guideTxt = '수정' + (PRODUCT_FREE_INPUT_FIELDS.includes(fieldId) ? '' : ', 추가') + (config.items.length ? ', 삭제' : '') + ' 후 적용 버튼을 누르세요';
 
     html += `
-      <div id="field-section-${fieldId}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="field-section-${fieldId}" style="padding-bottom: 0; margin-bottom: 64px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
-        <div id="fields-${fieldIndex}" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div id="fields-${fieldIndex}" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
-            <input type="text" value="${config.label}" data-field-id="${fieldId}" onchange="autoSaveFieldLabel('${fieldId}')" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
+            <input type="text" value="${config.label}" data-field-id="${fieldId}" onchange="autoSaveFieldLabel('${fieldId}')" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
           </div>
         </div>
 
@@ -20335,17 +20269,17 @@ function renderSelectFieldsManager() {
 
         ${PRODUCT_FREE_INPUT_FIELDS.includes(fieldId) ? '' : `
         <!-- 새 항목 추가 -->
-        <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
-          <input type="text" id="new-item-${fieldId}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
-          <button onclick="addSelectFieldOption('${fieldId}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap; width:63px; height:30px; padding:0; font-size:14px; font-weight:700; box-sizing:border-box;">추가</button>
+        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+          <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
+            <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
+            <input type="text" id="new-item-${fieldId}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
+            <button onclick="addSelectFieldOption('${fieldId}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
+          </div>
         </div>
         `}
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applySelectFieldChanges('${fieldId}', this)" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
-        </div>
+        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applySelectFieldChanges('${fieldId}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     `;
