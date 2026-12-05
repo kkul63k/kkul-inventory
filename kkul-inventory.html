@@ -7225,7 +7225,7 @@ body.kkul-admin #card2Content { display: block; }
 
       </div>
     
-    <div style="display: flex; gap: 9px; margin-bottom: 18px; justify-content: flex-end;">
+    <div style="display: flex; gap: 4px; margin-bottom: 18px; justify-content: flex-end;">
       <input type="text" id="new-menu-input" placeholder="새 메인 메뉴 입력" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; flex-shrink: 0;">
       <button onclick="addNewMenuFromInput()" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
     </div>
@@ -19863,14 +19863,14 @@ function renderStockFieldsManager() {
     const btnItemDel = 'background: #FF4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;';
     const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     html += `
-      <div id="stock-field-section-${id}" style="padding-bottom: 0; margin-bottom: 64px;">
-        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
+      <div id="stock-field-section-${id}" style="padding-bottom: 32px; border-bottom: 2px solid #00A8A8; margin-bottom: 32px;">
+        <div style="margin-bottom: 0; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <input type="text" value="${f.label}" data-stock-field="${id}" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
           </div>
         </div>
         ${hasItems ? `
-        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           ${f.items.map((item, i) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
               ${i > 0 ? `<button onclick="moveStockOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : slotHtml}
@@ -19879,14 +19879,14 @@ function renderStockFieldsManager() {
               <button onclick="removeStockOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
         </div>
-        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
             <input type="text" id="stock-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
             <button onclick="addStockOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
           </div>
         </div>` : ''}
-        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyStockField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
+        <div style="display: flex; gap: 9px; margin: 0 6px; justify-content: flex-end; align-items: flex-end; margin-bottom: 0;"><div><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyStockField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
       </div>`;
   });
   manager.innerHTML = html;
@@ -20116,14 +20116,14 @@ function renderCardFieldsManager() {
     const slotHtml = '<div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>';
     const required = CARD_FIELD_REQUIRED.includes(id) || id === 'cardSubAlias';
     html += `
-      <div id="card-field-section-${id}" style="padding-bottom: 0; margin-bottom: 64px;">
-        <div style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
+      <div id="card-field-section-${id}" style="padding-bottom: 32px; border-bottom: 2px solid #00A8A8; margin-bottom: 32px;">
+        <div style="margin-bottom: 0; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <input type="text" value="${f.label}" data-card-field="${id}" ${id === 'cardSubAlias' ? 'readonly' : ''} style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0;">
           </div>
         </div>
         ${hasItems ? `
-        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           ${f.items.map((item, i) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
               ${i > 0 ? `<button onclick="moveCardOption('${id}', ${i}, 'up')" style="${btnItemMove}">↑</button>` : slotHtml}
@@ -20132,14 +20132,14 @@ function renderCardFieldsManager() {
               <button onclick="removeCardOption('${id}', ${i})" style="${btnItemDel}">삭제</button>
             </div>`).join('')}
         </div>
-        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
             <input type="text" id="card-new-item-${id}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
             <button onclick="addCardOption('${id}', this)" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
           </div>
         </div>` : ''}
-        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyCardField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
+        <div style="display: flex; gap: 9px; margin: 0 6px; justify-content: flex-end; align-items: flex-end; margin-bottom: 0;"><div><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applyCardField('${id}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
       </div>`;
   });
   
@@ -20247,16 +20247,16 @@ function renderSelectFieldsManager() {
     const guideTxt = '수정' + (PRODUCT_FREE_INPUT_FIELDS.includes(fieldId) ? '' : ', 추가') + (config.items.length ? ', 삭제' : '') + ' 후 적용 버튼을 누르세요';
 
     html += `
-      <div id="field-section-${fieldId}" style="padding-bottom: 0; margin-bottom: 64px;">
+      <div id="field-section-${fieldId}" style="padding-bottom: 32px; border-bottom: 2px solid #00A8A8; margin-bottom: 32px;">
         <!-- 필드명 수정 필드 (메뉴 관리와 동일) -->
-        <div id="fields-${fieldIndex}" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: center;">
+        <div id="fields-${fieldIndex}" style="margin-bottom: 0; display: flex; flex-direction: column; align-items: center;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <input type="text" value="${config.label}" data-field-id="${fieldId}" onchange="autoSaveFieldLabel('${fieldId}')" style="margin-left: auto !important; margin-right: auto !important; width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; background-color: white;">
           </div>
         </div>
 
         <!-- 필드 항목들 (서브항목처럼) -->
-        <div id="items-${fieldId}" style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div id="items-${fieldId}" style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           ${config.items.map((item, idx) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
               ${idx > 0 ? `<button onclick="moveSelectFieldOption('${fieldId}', ${idx}, 'up')" style="background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
@@ -20269,7 +20269,7 @@ function renderSelectFieldsManager() {
 
         ${PRODUCT_FREE_INPUT_FIELDS.includes(fieldId) ? '' : `
         <!-- 새 항목 추가 -->
-        <div style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div style="margin-bottom: 0; margin: 0 6px; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             <div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div><div style="width: 13px; min-width: 13px; flex-shrink: 0;"></div>
             <input type="text" id="new-item-${fieldId}" placeholder="새 항목 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
@@ -20279,7 +20279,7 @@ function renderSelectFieldsManager() {
         `}
 
         <!-- 적용 버튼과 안내 텍스트 -->
-        <div style="display: flex; gap: 9px; margin-left: 12px; justify-content: flex-end; align-items: flex-end; margin-bottom: -1px;"><div style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8;"><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applySelectFieldChanges('${fieldId}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
+        <div style="display: flex; gap: 9px; margin: 0 6px; justify-content: flex-end; align-items: flex-end; margin-bottom: 0;"><div><span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">${guideTxt}</span></div><button onclick="applySelectFieldChanges('${fieldId}', this)" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button></div>
 
       </div>
     `;
@@ -26516,9 +26516,9 @@ function renderMenuManager() {
     // 카드관리, 계정관리 섹션은 본인(관리자)에게만 보임
     if ((menu.id === 'card-management' || menu.id === 'account-management') && !window.kkulIsAdmin) return;
     html += `
-      <div id="menu-section-${index}" style="padding-bottom: 4px; border-bottom: 2px solid #00A8A8; margin-bottom: 64px;">
+      <div id="menu-section-${index}" style="padding-bottom: 32px; border-bottom: 2px solid #00A8A8; margin-bottom: 32px;">
         <!-- 메뉴명 수정 필드 -->
-        <div id="menus-${index}" style="margin-bottom: 18px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div id="menus-${index}" style="margin-bottom: 0; display: flex; flex-direction: column; align-items: flex-end;">
           <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
             ${index > 0 ? `<button onclick="moveMenu(${index}, 'up')" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
             ${index < menuStructure.length - 1 ? `<button onclick="moveMenu(${index}, 'down')" style="background: #666; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↓</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
@@ -26528,7 +26528,7 @@ function renderMenuManager() {
         </div>
 
         <!-- 서브메뉴 배열 관리 -->
-        <div id="submenu-${index}" style="margin-bottom: 18px; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
+        <div id="submenu-${index}" style="margin-bottom: 0; margin-left: 12px; display: flex; flex-direction: column; align-items: flex-end;">
           ${menu.submenu && menu.submenu.length > 0 ? menu.submenu.map((sub, subIdx) => `
             <div style="display: flex; gap: 4px; margin-bottom: 12px; align-items: center;">
               ${subIdx > 0 ? `<button onclick="moveSubMenu(${index}, ${subIdx}, 'up')" style="background: #999; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; min-width: 26px; flex-shrink: 0;">↑</button>` : '<div style="min-width: 26px; flex-shrink: 0;"></div>'}
@@ -26540,15 +26540,15 @@ function renderMenuManager() {
         </div>
 
         <!-- 새 서브메뉴 추가 필드 -->
-        <div style="display: flex; gap: 9px; margin-bottom: 18px; margin-left: 12px; justify-content: flex-end;">
+        <div style="display: flex; gap: 4px; margin-bottom: 12px; margin-left: 12px; justify-content: flex-end;">
           <input type="text" id="new-submenu-${index}" placeholder="새 서브메뉴 입력" style="width: 140px; padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 12px; flex-shrink: 0; background-color: #f9f9f9;">
           <button onclick="addSubMenu(${index})" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
         </div>
 
         <!-- 적용 버튼과 안내 텍스트 (이자분석필드관리와 동일) -->
-        <div style="display: flex; gap: 9px; margin-bottom: -1px; margin-left: 12px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-size: 10px; color: #FF0000; font-weight: 500;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
-          <button onclick="applyMenuChanges(${index})" style="background: #FF8C00; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 12px; flex-shrink: 0; white-space: nowrap;">적용</button>
+        <div style="display: flex; gap: 9px; margin-bottom: 0; margin-left: 12px; justify-content: flex-end; align-items: flex-end;">
+          <span style="font-size: 10px; color: #FF0000; font-weight: 500; white-space: nowrap;">수정, 추가, 삭제 후 적용 버튼을 누르세요</span>
+          <button onclick="applyMenuChanges(${index})" style="background: #FF8C00; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">적용</button>
         </div>
 
       </div>
@@ -26557,7 +26557,7 @@ function renderMenuManager() {
 
   // 새 메뉴 추가 입력 필드
   html += `
-    <div style="display: flex; gap: 9px; margin-bottom: 18px; justify-content: flex-end;">
+    <div style="display: flex; gap: 4px; margin-bottom: 18px; justify-content: flex-end;">
       <input type="text" id="new-menu-input" placeholder="새 메인 메뉴 입력" style="width: 140px; padding: 10px 8px; border: 2px solid #00A8A8; border-radius: 4px; font-size: 12px; flex-shrink: 0;">
       <button onclick="addNewMenuFromInput()" style="background: #00A8A8; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 11px; flex-shrink: 0; white-space: nowrap;">추가</button>
     </div>
