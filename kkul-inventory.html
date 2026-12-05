@@ -4712,11 +4712,11 @@ body.kkul-admin #card2Content { display: block; }
             var m = stMainMemoMap()[idKey] || '';
             var sel = !!opts.selected;
             var click = opts.click ? ' onclick="' + opts.click + '"' : '';
-            var clampStyle = opts.list ? 'display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; ' : '';
+            var clampStyle = opts.list ? 'display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:7; overflow:hidden; ' : '';
             var more = opts.list ? '<div class="stMemoMore" style="display:none; text-align:right; margin-top:0;"><button type="button" onclick="event.stopPropagation(); openStockDetailFromCard(this.closest(\'[data-key]\'))" style="height:17px; min-width:58px; padding:0 8px; border-radius:30px; font-size:9px; font-weight:700; line-height:15px; cursor:pointer; background-color:#FFF30F; border:1px solid #000000; color:#000000;">더보기</button></div>' : '';
             return '<div class="stock-sub-card stMainMemoCard" data-memo-key="' + cfEsc(idKey) + '"' + click + ' style="background-color:' + (sel ? '#FFF4E5' : '#FFFCF7') + '; border:' + (sel ? '3px solid #FF8C00' : '1px solid #00A8A8') + '; border-radius:12px; box-shadow:none; margin:20px -6px 0; padding:4px 5px 8px;">' +
               '<div style="font-size:14px; font-weight:700; color:#00A8A8; text-align:left; padding-top:0; padding-bottom:4px;">메인 메모</div>' +
-              '<div class="stMemoClamp" style="' + clampStyle + 'width:100%; margin:0; padding:0 0 4px; font-size:14px; font-weight:400; line-height:18px; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all; min-height:18px;">' + cfEsc(m) + '</div>' + more + '</div>';
+              '<div class="stMemoClamp" style="' + clampStyle + 'width:100%; margin:0; padding:' + (opts.list ? '0' : '0 0 4px') + '; font-size:14px; font-weight:400; line-height:18px; color:#000; text-align:left; white-space:pre-wrap; word-break:break-all; min-height:18px;">' + cfEsc(m) + '</div>' + more + '</div>';
           }
           // 목록: 5줄을 넘는 메인 메모만 더보기 표시
           function stMemoMoreCheck() {
@@ -4754,6 +4754,16 @@ body.kkul-admin #card2Content { display: block; }
             goBack();
           }
 
+          // 주식상세: 선택 카드(체결·메인메모) 밖의 바탕을 누르면 선택 해제
+          document.addEventListener('click', function (e) {
+            var box = document.getElementById('stockDetailContainer');
+            if (!box || !box.contains(e.target)) return;
+            if (e.target.closest('.stock-trade-card, .stMainMemoCard')) return;
+            if (window.stockSelectedIndex == null && !window.stockMainMemoSelected) return;
+            window.stockSelectedIndex = null;
+            window.stockMainMemoSelected = false;
+            renderStockDetail();
+          });
           function selectStockTrade(el) {
             window.stockMainMemoSelected = false;
             var idx = parseInt(el.getAttribute('data-index'), 10);
