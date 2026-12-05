@@ -4086,7 +4086,7 @@ body.kkul-admin #card2Content { display: block; }
                   var sc = sva * (ssr.fee + ssr.tax) / 100;
                   t.pricedCount++; t.valAmt += sva; t.valCost += p.cost;
                   t.sellCost += sc;
-                  t.valPL += sva - p.cost - sc;
+                  t.valPL += sva - p.cost;
                 }
               }
               eventsFor(p, f).forEach(function (e) {
@@ -4115,9 +4115,9 @@ body.kkul-admin #card2Content { display: block; }
               sect(['<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6.75px 0; border-bottom:1px solid #E0E0E0;">' +'<span style="font-size:14px; font-weight:700; color:#FF0000;">보유종목</span>' +'<span style="white-space:nowrap;"><span style="font-size:14px; font-weight:700; color:#FF0000;">' + t.holdCount + '</span><span style="font-size:11px; font-weight:400; color:#FF0000;">종목</span></span></div>',
                 row('매수금액(보유분)', won(t.holdCost)),
                 row('평가금액', sAmt, allPriced && t.holdCount > 0 ? (t.valAmt > t.holdCost ? '#E60012' : (t.valAmt < t.holdCost ? '#0000FF' : '#000000')) : undefined),
-                row('예상매도비용', sCost, allPriced && t.holdCount > 0 ? '#0000FF' : undefined),
                 row('평가손익', sPL, allPriced && t.holdCount > 0 ? plColor(t.valPL) : undefined),
-                row('평가수익률', sPct, allPriced && t.holdCount > 0 && t.valCost > 0 ? plColor(t.valPL) : undefined)], 12) +
+                row('평가수익률', sPct, allPriced && t.holdCount > 0 && t.valCost > 0 ? plColor(t.valPL) : undefined),
+                row('매도예상비용(차후)', sCost, allPriced && t.holdCount > 0 ? '#0000FF' : undefined)], 12) +
               sect([row('실현손익', pl(t.realized), plColor(t.realized)),
                 row('실현수익률', rPct, plColor(t.realized)),
                 row('세후배당수익', won(t.dividend), '#E60012'),
@@ -4164,7 +4164,7 @@ body.kkul-admin #card2Content { display: block; }
             var valPL = null;
             if (valAmt !== null) {
               var sr = sellRatesFor(p);
-              valPL = valAmt - p.cost - valAmt * (sr.fee + sr.tax) / 100;
+              valPL = valAmt - p.cost;
             }
             var valPct = (valPL !== null && p.cost > 0) ? (valPL / p.cost) * 100 : null;
             var NA = px ? '-' : PENDING;
@@ -4172,9 +4172,9 @@ body.kkul-admin #card2Content { display: block; }
                 ? row('현재가', stPriceDual(p, px, won)) + row('당일 등락률', px.rate === null ? '-' : ((px.rate > 0 ? '+' : '') + px.rate.toFixed(2) + STK_PCT), px.rate === null ? '#000000' : plColor(px.rate))
                 : row('현재가', PENDING) + row('당일 등락률', PENDING)) +
               row('평가금액', valAmt !== null ? won(valAmt) : NA, valAmt !== null && p.holding ? (valAmt > p.cost ? '#E60012' : (valAmt < p.cost ? '#0000FF' : '#000000')) : undefined) +
-              row('예상매도비용', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined) +
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined) +
-              row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined);
+              row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined) +
+              row('매도예상비용(차후)', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined);
             var profitBody = row('실현손익', pl(rs.realized), plColor(rs.realized)) +
               row('실현수익률', pct(rate), plColor(rate)) +
               row('세후배당금', won(rs.dividend)) +
@@ -4190,9 +4190,9 @@ body.kkul-admin #card2Content { display: block; }
             };
             var evalRowsArr = [
               row('평가금액', valAmt !== null ? won(valAmt) : NA, valAmt !== null && p.holding ? (valAmt > p.cost ? '#E60012' : (valAmt < p.cost ? '#0000FF' : '#000000')) : undefined),
-              row('예상매도비용', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined),
               row('평가손익', valPL !== null ? pl(valPL) : NA, valPL !== null ? plColor(valPL) : undefined),
-              row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined)];
+              row('평가수익률', valPct !== null ? pct(valPct) : NA, valPct !== null ? plColor(valPct) : undefined),
+              row('매도예상비용(차후)', valAmt !== null ? won(valAmt * (sellRatesFor(p).fee + sellRatesFor(p).tax) / 100) : NA, valAmt !== null ? '#0000FF' : undefined)];
             var listBody = sect([stQtyRow(fmt(p.qty), '#FF0000'), row('평균단가', p.holding ? won(p.avgPrice) : '-')].concat(curRows), 0) +
               sect([row('매수금액(보유분)', p.holding ? won(p.cost) : '-')].concat(evalRowsArr), 20) +
               sect([row('실현손익', pl(rs.realized), plColor(rs.realized)),
@@ -4645,7 +4645,7 @@ body.kkul-admin #card2Content { display: block; }
             if (dValAmt !== null) {
               var dsr = dSellRates(dp);
               dSellCost = dValAmt * (dsr.fee + dsr.tax) / 100;
-              dValPL = dValAmt - dp.cost - dSellCost;
+              dValPL = dValAmt - dp.cost;
             }
             var dValPct = (dValPL !== null && dp.cost > 0) ? (dValPL / dp.cost) * 100 : null;
             var dNA = dpx ? '-' : dPENDING;
@@ -4660,9 +4660,9 @@ body.kkul-admin #card2Content { display: block; }
             };
             var dEvalArr = [
               row('평가금액', dValAmt !== null ? fmt(dValAmt) : dNA, dValAmt !== null && dp.holding ? (dValAmt > dp.cost ? '#E60012' : (dValAmt < dp.cost ? '#0000FF' : '#000000')) : undefined),
-              row('예상매도비용', dSellCost !== null ? fmt(dSellCost) : dNA, dSellCost !== null ? '#0000FF' : undefined),
               row('평가손익', dValPL !== null ? pl(dValPL) : dNA, dValPL !== null ? plColor(dValPL) : undefined),
-              row('평가수익률', dValPct !== null ? dPct(dValPct) : dNA, dValPct !== null ? plColor(dValPct) : undefined)];
+              row('평가수익률', dValPct !== null ? dPct(dValPct) : dNA, dValPct !== null ? plColor(dValPct) : undefined),
+              row('매도예상비용(차후)', dSellCost !== null ? fmt(dSellCost) : dNA, dSellCost !== null ? '#0000FF' : undefined)];
             var detailCards = pos ? (
               dSect([stQtyRow(fmt(dp.qty), '#FF0000'), row('평균단가', dp.holding ? fmt(dp.avgPrice) : '-')].concat(dCurRows), 0) +
               dSect([row('매수금액(보유분)', dp.holding ? fmt(dp.cost) : '-')].concat(dEvalArr), 20) +
