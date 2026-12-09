@@ -4311,7 +4311,7 @@ body.kkul-admin #card2Content { display: block; }
         <!-- 종목명 (예시는 흐리게) -->
         <div class="add-product-field">
           <label class="add-product-label">종목명</label>
-          <input type="text" class="add-product-input" id="stockName" placeholder="예) 삼성전자" data-filled="false">
+          <input type="text" inputmode="text" class="add-product-input" id="stockName" placeholder="예) 삼성전자" data-filled="false">
         </div>
 
         <!-- 종목코드 (예시는 흐리게) -->
@@ -4323,7 +4323,7 @@ body.kkul-admin #card2Content { display: block; }
         <!-- 종목식별 (종목코드 오른쪽, 다른 종목과 중복 불가) -->
         <div class="add-product-field">
           <label class="add-product-label">종목식별</label>
-          <input type="text" class="add-product-input" id="stockAlias" placeholder="예) 배당주1" data-filled="false">
+          <input type="text" inputmode="text" class="add-product-input" id="stockAlias" placeholder="예) 배당주1" data-filled="false">
         </div>
 
         <!-- 배당주기 (종목식별 오른쪽) -->
@@ -4393,7 +4393,7 @@ body.kkul-admin #card2Content { display: block; }
         <!-- 증권사 (직접 입력, 미리보기 위) -->
         <div class="add-product-field" id="stockBrokerField">
           <label class="add-product-label">증권사</label>
-          <input type="text" class="add-product-input" id="stockBroker" placeholder="예) 한국투자증권" data-filled="false">
+          <input type="text" inputmode="text" class="add-product-input" id="stockBroker" placeholder="예) 한국투자증권" data-filled="false">
         </div>
 
         <script>
@@ -10407,12 +10407,20 @@ function kyungConfirmDelete(idx) {
 // 앱 전체 입력칸: 숫자로 입력하는 칸은 숫자 키패드, 글자 칸은 기본(한글) 키보드 (이미 지정된 칸은 그대로 둠)
 document.addEventListener('focusin', function (e) {
   var el = e.target;
-  if (!el || el.tagName !== 'INPUT' || el.hasAttribute('inputmode')) return;
+  if (!el || el.tagName !== 'INPUT') return;
   if (el.type && el.type !== 'text') return;
+  var auto = el.getAttribute('data-auto-kp') === '1';
+  if (el.hasAttribute('inputmode') && !auto) return;
   var ph = (el.getAttribute('placeholder') || '').replace(/^예\)\s*/, '');
   var numPh = /^[0-9][0-9.,\-]*$/.test(ph);
   var numV = el.value !== '' && /^[0-9.,\-]+$/.test(el.value);
-  if (numPh || numV) el.setAttribute('inputmode', 'decimal');
+  if (numPh || numV) {
+    el.setAttribute('inputmode', 'decimal');
+    el.setAttribute('data-auto-kp', '1');
+  } else if (auto) {
+    el.removeAttribute('inputmode');
+    el.removeAttribute('data-auto-kp');
+  }
 });
 // 금리조견추가: 파킹통장추가와 같은 입력 형식 (저장 연결은 아직 없음)
 const RT2_KEY = 'rateBaseItems';
