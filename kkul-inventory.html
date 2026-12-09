@@ -9149,6 +9149,7 @@ function stConfirmItemDelete(id) {
 function stOpenCal() {
   window.cfCalSourceLock = true;
   window.cfCalSource = 'stock';
+  cfCalViewerYM = cfTodayISO().slice(0, 7);
   cfOpenCalViewer();
 }
 // 주식일정 달력: 날짜를 누르면 그날 일정 팝업 (일정마다 구분선 박스: 1줄 종목식별+굵은 항목, 2줄 내용), 항목을 누르면 수정
@@ -9247,7 +9248,7 @@ function stCalFitItems(root) {
 }
 let cfCalViewerYM = null;
 function cfOpenCalViewer() {
-  if (!window.cfCalSourceLock) window.cfCalSource = 'cash';
+  if (!window.cfCalSourceLock) { window.cfCalSource = 'cash'; cfCalViewerYM = cfTodayISO().slice(0, 7); }
   window.cfCalSourceLock = false;
   if (!cfCalViewerYM) cfCalViewerYM = cfTodayISO().slice(0, 7);
   if (!document.getElementById('cfCalViewer')) {
