@@ -8752,6 +8752,7 @@ function cfApplySearch() {
   document.querySelectorAll('#cfTable tbody tr').forEach(tr => {
     const hit = !!kw && tr.textContent.toLowerCase().indexOf(kw) >= 0;
     tr.classList.toggle('cf-hit', hit);
+    tr.style.display = (!kw || hit) ? '' : 'none';
     if (hit && !first) first = tr;
   });
   return first;
@@ -8947,6 +8948,7 @@ function stTableHtml() {
 function stRender() {
   var w = document.getElementById('stTableWrap');
   if (w) w.innerHTML = stTableHtml();
+  stApplySearch();
   stFitAliasCells();
   setTimeout(stAlignTable, 50);
 }
@@ -8954,7 +8956,7 @@ function stRender() {
 function stAlignTable() {
   var wrap = document.getElementById('stTableWrap');
   if (!wrap || wrap.getClientRects().length === 0) return;
-  var tr = wrap.querySelector('tr.cf-today') || [].slice.call(wrap.querySelectorAll('tbody tr')).find(function (r) { return !r.classList.contains('st-past'); });
+  var tr = wrap.querySelector('tr.cf-today') || [].slice.call(wrap.querySelectorAll('tbody tr')).find(function (r) { return !r.classList.contains('st-past') && r.style.display !== 'none'; });
   if (!tr) return;
   var head = wrap.querySelector('thead');
   var headH = head ? head.getBoundingClientRect().height : 0;
@@ -8973,15 +8975,23 @@ function stFitAliasCells() {
   });
 }
 window.addEventListener('resize', function () { stFitAliasCells(); });
-function stSearchGo(kw) {
-  kw = (kw || '').trim().toLowerCase();
-  var rows = document.querySelectorAll('#stTable tbody tr[data-st-id]');
+// 주식 일정 키워드 검색: 일치하는 줄만 빨간색으로 표시하고 나머지 줄은 숨김 (빈칸이면 전체 표시)
+window.stKw = '';
+function stApplySearch() {
+  var kw = window.stKw || '';
   var first = null;
-  rows.forEach(function (tr) {
+  document.querySelectorAll('#stTable tbody tr[data-st-id]').forEach(function (tr) {
     var hit = !!kw && tr.textContent.toLowerCase().indexOf(kw) >= 0;
     tr.classList.toggle('st-hit', hit);
+    tr.style.display = (!kw || hit) ? '' : 'none';
     if (hit && !first) first = tr;
   });
+  stFitAliasCells();
+  return first;
+}
+function stSearchGo(kw) {
+  window.stKw = (kw || '').trim().toLowerCase();
+  var first = stApplySearch();
   if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
