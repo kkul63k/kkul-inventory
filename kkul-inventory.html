@@ -3534,6 +3534,17 @@ body.kkul-admin #card2Content { display: block; }
             return Object.assign({}, r, { deduct: autoDeductOf(r) });
           });
         }
+        // 저장 시각(ISO, UTC)을 한국 시간(UTC+9)의 'YYYY-MM'으로 바꾼다
+        function cuKstYM(iso) {
+          const t = new Date(String(iso || ''));
+          if (isNaN(t.getTime())) return '';
+          return new Date(t.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+        }
+        // 사용일이 없는 내역(예: 통신요금 문자)은 문자가 들어온 시각(createdAt)의 한국 시간 월로 집계한다
+        function cuMonthKey(r) {
+          const d = String(r.date || '');
+          return /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : cuKstYM(r.createdAt);
+        }
         // 필터(그룹·카드·공제·연도·월) 조건에 맞는 카드와 사용 내역
         function getCardUsageScope() {
           const val = function (id) { const el = document.getElementById(id); return el ? el.value : 'all'; };
@@ -3549,11 +3560,11 @@ body.kkul-admin #card2Content { display: block; }
           });
           const ids = new Set(cards.map(function (c) { return c.id; }));
           const recs = loadCardUsageRecords().filter(function (r) {
-            const d = String(r.date || '');
+            const mk = cuMonthKey(r);
             return ids.has(r.cardId)
               && (ded === 'all' || r.deduct === ded)
-              && (yr === 'all' || d.slice(0, 4) === yr)
-              && (mo === 'all' || parseInt(d.slice(5, 7), 10) === Number(mo));
+              && (yr === 'all' || mk.slice(0, 4) === yr)
+              && (mo === 'all' || parseInt(mk.slice(5, 7), 10) === Number(mo));
           });
           return { cards: cards, recs: recs };
         }
@@ -3596,8 +3607,8 @@ body.kkul-admin #card2Content { display: block; }
           try { records = JSON.parse(localStorage.getItem('cardUsage') || '[]'); } catch (e) { records = []; }
           const keys = new Set();
           records.forEach(r => {
-            const d = String(r.date || '');
-            if (/^\d{4}-\d{2}/.test(d)) keys.add(d.slice(0, 4) + '-' + d.slice(5, 7));
+            const mk = cuMonthKey(r);
+            if (/^\d{4}-\d{2}$/.test(mk)) keys.add(mk);
           });
           const years = [...new Set([...keys].map(k => parseInt(k.slice(0, 4), 10)))].sort((x, y) => x - y);
           const months = [...new Set([...keys].map(k => parseInt(k.slice(5, 7), 10)))].sort((x, y) => x - y);
@@ -3806,7 +3817,7 @@ body.kkul-admin #card2Content { display: block; }
           // 필터와 무관: 전체 카드·전체 그룹·전체 월, 당해 연도 내역만
           const cards = loadCardRegistry();
           const yr = String(new Date().getFullYear());
-          const recs = loadCardUsageRecords().filter(r => cards.some(c => c.id === r.cardId) && String(r.date || '').slice(0, 4) === yr);
+          const recs = loadCardUsageRecords().filter(r => cards.some(c => c.id === r.cardId) && cuMonthKey(r).slice(0, 4) === yr);
           slot.innerHTML = cardSummaryCardHTML('<span class="badge group-badge" style="background-color:#450909; color:#FFFFFF;">총괄</span>', cardTotalRed(cardSummaryRows(cards, recs), true), '0px', '(' + new Date().getFullYear() + '년도)');
         };
         window.openCardDetail = function (id) {
@@ -3940,8 +3951,7 @@ body.kkul-admin #card2Content { display: block; }
           list.forEach(function (r) {
             const d = String(r.date || '');
             // 날짜가 없는 내역은 저장된 시각(createdAt)의 월에 넣고, 날짜 칸에는 '날짜없음'으로 표시한다
-            const monthSrc = /^\d{4}-\d{2}/.test(d) ? d : String(r.createdAt || '');
-            const key = monthSrc.slice(0, 7);
+            const key = cuMonthKey(r);
             if (!/^\d{4}-\d{2}$/.test(key)) return;
             (groups[key] = groups[key] || []).push({
               date: (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(5, 10) : '날짜없음') + (r.time ? ' ' + r.time : ''),
