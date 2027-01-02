@@ -14337,8 +14337,14 @@ function parsePaymentPattern(patternStr, totalMonths) {
       //   짝수 개월(n 홀수): A = ceil(n/2), C = floor(n/2)  예) 12→6-1-5, 24→12-1-11
       //   홀수 개월(n 짝수): A = C = n/2                    예) 13→6-1-6, 25→12-1-12
       const n1 = totalMonths - scaledB;
-      scaledA = Math.ceil(n1 / 2);
-      scaledC = n1 - scaledA;
+      if (totalMonths % 2 === 1) {
+        // 홀수 개월: 앞(A)은 절반+1, 뒤(C)는 절반-1 (A > C 보장, 같거나 작으면 계산 불가)
+        scaledA = n1 / 2 + 1;
+        scaledC = n1 / 2 - 1;
+      } else {
+        scaledA = Math.ceil(n1 / 2);
+        scaledC = n1 - scaledA;
+      }
       console.log(`✅ 패턴 정규화 (6-1-5): "${patternStr}" → [${scaledA}, ${scaledB}, ${scaledC}] (${totalMonths}개월, 6:5 비율)`);
       return [scaledA, scaledB, scaledC];
 
@@ -14350,8 +14356,14 @@ function parsePaymentPattern(patternStr, totalMonths) {
       //   짝수 개월(n 홀수): B = ceil(n/2), C = floor(n/2)  예) 12→1-6-5, 24→1-12-11
       //   홀수 개월(n 짝수): B = C = n/2                    예) 13→1-6-6, 25→1-12-12
       const n2 = totalMonths - scaledA;
-      scaledB = Math.ceil(n2 / 2);
-      scaledC = n2 - scaledB;
+      if (totalMonths % 2 === 1) {
+        // 홀수 개월: 앞(B)은 절반+1, 뒤(C)는 절반-1 (B > C 보장, 같거나 작으면 계산 불가)
+        scaledB = n2 / 2 + 1;
+        scaledC = n2 / 2 - 1;
+      } else {
+        scaledB = Math.ceil(n2 / 2);
+        scaledC = n2 - scaledB;
+      }
       console.log(`✅ 패턴 정규화 (1-6-5): "${patternStr}" → [${scaledA}, ${scaledB}, ${scaledC}] (${totalMonths}개월, 6:5 비율)`);
       return [scaledA, scaledB, scaledC];
 
